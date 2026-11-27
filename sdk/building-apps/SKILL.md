@@ -285,12 +285,15 @@ secrets:
   - key: HF_TOKEN
     description: HuggingFace token for gated models
     optional: false
+    hosts: [huggingface.co]   # where it is sent; always list them
 
 credentials:
   - key: google.sheets
     description: Access to Google Sheets
     optional: true
 ```
+
+Every `secrets:` entry the app sends somewhere lists `hosts:`. The app holds only a placeholder and the gateway adds the value toward allowed hosts; declared hosts can be allowed by a vault manager before any run, and `belt app deploy` warns about a required secret without them.
 
 ### Resource Units
 

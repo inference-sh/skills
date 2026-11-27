@@ -9,6 +9,7 @@ secrets:
   - key: OPENAI_API_KEY
     description: OpenAI API key
     optional: false
+    hosts: [api.openai.com]
 
   - key: WEBHOOK_SECRET
     description: Optional webhook secret
@@ -20,6 +21,9 @@ secrets:
 | `key` | string | Environment variable name |
 | `description` | string | Shown to users |
 | `optional` | boolean | If false, app won't run without it |
+| `hosts` | string[] | Where the secret is sent: `api.example.com`, `db.example.com:5432`, or `.example.com` for every host under a domain; never `*` |
+
+Always write `hosts:` for a secret the app sends. The app only ever holds a placeholder; the egress gateway adds the value toward hosts the owner allowed. Declared hosts let a vault manager allow them at setup, before any run; without them each new host is asked mid-run and the deploy warns.
 
 ## Accessing Secrets
 
@@ -57,6 +61,7 @@ export class App {
 secrets:
   - key: HF_TOKEN
     description: HuggingFace token for gated models
+    hosts: [huggingface.co]
 ```
 
 ```javascript

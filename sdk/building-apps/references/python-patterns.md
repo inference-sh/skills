@@ -64,6 +64,7 @@ Add HF_TOKEN to secrets:
 secrets:
   - key: HF_TOKEN
     description: HuggingFace token for gated models
+    hosts: [huggingface.co]
 ```
 
 ### "File not found" After Download

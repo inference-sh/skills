@@ -1,0 +1,18 @@
+# Runs the org PR checks (secret scans; dependency and Go vulnerability
+# reports) on PRs into any branch except main. PRs into main already get the
+# same workflow from the org ruleset "Protect main branch".
+name: checks
+
+on:
+  pull_request:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-checks:
+    uses: inference-sh/.github/.github/workflows/pr-checks.yml@main
+    with:
+      base_sha: ${{ github.event.pull_request.base.sha }}
+      head_sha: ${{ github.event.pull_request.head.sha }}

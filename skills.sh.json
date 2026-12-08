@@ -89,6 +89,7 @@
         "agent-tools",
         "agent-browser",
         "python-executor",
+        "cloud-sandbox",
         "related-skill"
       ]
     },

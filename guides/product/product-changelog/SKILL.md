@@ -1,10 +1,10 @@
 ---
 name: product-changelog
 description: "Product changelog and release notes that users actually read. Covers categorization, user-facing language, visuals, and distribution. Use for: release notes, changelogs, product updates, feature announcements, versioning. Triggers: changelog, release notes, product update, version notes, what's new, feature announcement, product changelog, update log, release announcement, version release, product release, ship notes"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Product Changelog
 
@@ -12,13 +12,13 @@ Write changelogs and release notes that users read and care about via [inference
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a feature announcement visual
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "clean product UI screenshot mockup, modern dashboard interface showing a new analytics chart feature, light mode, minimal design, professional SaaS product",
   "width": 1248,
   "height": 832
@@ -151,25 +151,25 @@ Best for SaaS products with continuous deployment.
 
 ```bash
 # Feature screenshot (if you have the app running, use agent browser)
-belt app run infsh/agent-browser --input '{
+maku app run infsh/agent-browser --input '{
   "url": "https://your-app.com/new-feature"
 }'
 
 # Before/after comparison
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "before-screenshot.png",
   "image2": "after-screenshot.png",
   "orientation": "horizontal"
 }'
 
 # Annotated screenshot with callout
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "add a red circle highlight around the export button in the top right area",
   "images": ["screenshot.png"]
 }'
 
 # Feature announcement banner
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "clean modern product announcement banner, gradient blue to purple background, abstract geometric shapes, professional SaaS aesthetic, wide format",
   "width": 1248,
   "height": 832
@@ -268,5 +268,5 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@prompt-engineering
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

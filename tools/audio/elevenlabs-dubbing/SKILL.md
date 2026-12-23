@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-dubbing
 description: "ElevenLabs automatic dubbing - translate and dub audio/video into 29 languages while preserving speaker voice via inference.sh CLI. Capabilities: auto speaker detection, voice-preserving translation, video dubbing, audio localization. Use for: content localization, video translation, multilingual content, international distribution. Triggers: dubbing, dub video, translate audio, video translation, audio translation, localize content, elevenlabs dubbing, eleven labs dub, multilingual dub, voice translation, auto dub, language dub, content localization"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Dubbing
 
@@ -14,13 +14,13 @@ Automatically dub audio and video into 29 languages via [inference.sh](https://i
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Dub English video to Spanish
-belt app run elevenlabs/dubbing --input '{
+maku app run elevenlabs/dubbing --input '{
   "audio": "https://video.mp4",
   "target_lang": "es"
 }'
@@ -56,7 +56,7 @@ belt app run elevenlabs/dubbing --input '{
 ### Dub Video to Spanish
 
 ```bash
-belt app run elevenlabs/dubbing --input '{
+maku app run elevenlabs/dubbing --input '{
   "audio": "https://english-video.mp4",
   "target_lang": "es"
 }'
@@ -65,7 +65,7 @@ belt app run elevenlabs/dubbing --input '{
 ### Dub Audio to French
 
 ```bash
-belt app run elevenlabs/dubbing --input '{
+maku app run elevenlabs/dubbing --input '{
   "audio": "https://podcast-episode.mp3",
   "target_lang": "fr"
 }'
@@ -75,7 +75,7 @@ belt app run elevenlabs/dubbing --input '{
 
 ```bash
 # Skip auto-detection, specify source
-belt app run elevenlabs/dubbing --input '{
+maku app run elevenlabs/dubbing --input '{
   "audio": "https://german-video.mp4",
   "source_lang": "de",
   "target_lang": "en"
@@ -87,7 +87,7 @@ belt app run elevenlabs/dubbing --input '{
 ```bash
 # Dub to multiple languages
 for lang in es fr de ja ko; do
-  belt app run elevenlabs/dubbing --input "{
+  maku app run elevenlabs/dubbing --input "{
     \"audio\": \"https://video.mp4\",
     \"target_lang\": \"$lang\"
   }" > "dubbed_${lang}.json"
@@ -107,19 +107,19 @@ done
 ```bash
 # 1. Start with original video
 # 2. Dub to target language
-belt app run elevenlabs/dubbing --input '{
+maku app run elevenlabs/dubbing --input '{
   "audio": "https://original-video.mp4",
   "target_lang": "es"
 }' > dubbed.json
 
 # 3. Add subtitles in target language
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "<dubbed-audio-url>",
   "language_code": "spa"
 }' > transcript.json
 
 # 4. Caption the dubbed video
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "<dubbed-video-url>",
   "segments": [{"start": 0.0, "end": 2.5, "text": "<text-from-transcript>"}]
 }'
@@ -150,4 +150,4 @@ npx skills add inference-sh/skills@elevenlabs-voice-changer
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

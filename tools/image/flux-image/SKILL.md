@@ -1,10 +1,10 @@
 ---
 name: flux-image
 description: "Generate images with FLUX models (Black Forest Labs) via inference.sh CLI. Models: FLUX Dev LoRA, FLUX.2 Klein LoRA with custom style adaptation. Capabilities: text-to-image, image-to-image, LoRA fine-tuning, custom styles. Triggers: flux, flux.2, flux dev, flux schnell, flux pro, black forest labs, flux image, flux ai, flux model, flux lora"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # FLUX Image Generation
 
@@ -14,12 +14,12 @@ Generate images with FLUX models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run falai/flux-dev-lora --input '{"prompt": "a futuristic city at night"}'
+maku app run falai/flux-dev-lora --input '{"prompt": "a futuristic city at night"}'
 ```
 
 
@@ -38,7 +38,7 @@ belt app run falai/flux-dev-lora --input '{"prompt": "a futuristic city at night
 ### High-Quality Generation
 
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "professional product photo of headphones, studio lighting, white background"
 }'
 ```
@@ -46,22 +46,22 @@ belt app run falai/flux-dev-lora --input '{
 ### Fast Generation (Klein)
 
 ```bash
-belt app run falai/flux-2-klein-lora --input '{"prompt": "abstract art, colorful"}'
+maku app run falai/flux-2-klein-lora --input '{"prompt": "abstract art, colorful"}'
 ```
 
 ### With LoRA Custom Styles
 
 ```bash
-belt app sample falai/flux-dev-lora --save input.json
+maku app sample falai/flux-dev-lora --save input.json
 
 # Edit to add "loras": [{"path": "<lora-url>", "scale": 1.0}] for custom style
-belt app run falai/flux-dev-lora --input input.json
+maku app run falai/flux-dev-lora --input input.json
 ```
 
 ### Image-to-Image
 
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "transform to watercolor style",
   "image": "https://your-image.jpg"
 }'
@@ -71,10 +71,10 @@ belt app run falai/flux-dev-lora --input '{
 
 ```bash
 # Image editing with natural language
-belt app run falai/reve --input '{"prompt": "change background to beach"}'
+maku app run falai/reve --input '{"prompt": "change background to beach"}'
 
 # Upscaling
-belt app run falai/topaz-image-upscaler --input '{"image": "https://..."}'
+maku app run falai/topaz-image-upscaler --input '{"image": "https://..."}'
 ```
 
 ## Related Skills
@@ -93,7 +93,7 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@image-upscaling
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

@@ -1,9 +1,9 @@
 ---
 name: inferencesh-app-development
-description: "Build and deploy applications on inference.sh. Use when getting started, understanding the platform, creating apps, configuring resources, or needing an overview of inference.sh app development. Supports both Python and Node.js. Triggers: inference.sh app, belt app, inf.yml, inference.py, inference.js, deploy app, app development, build app, create app, GPU app, VRAM, app resources, app secrets, app credentials, multi-function app"
+description: "Build and deploy applications on inference.sh. Use when getting started, understanding the platform, creating apps, configuring resources, or needing an overview of inference.sh app development. Supports both Python and Node.js. Triggers: inference.sh app, maku app, inf.yml, inference.py, inference.js, deploy app, app development, build app, create app, GPU app, VRAM, app resources, app secrets, app credentials, multi-function app"
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Inference.sh App Development
 
@@ -11,32 +11,32 @@ Build and deploy applications on the inference.sh platform. Apps can be written 
 
 ## Rules
 
-- NEVER create `inf.yml`, `inference.py`, `inference.js`, `__init__.py`, `package.json`, or app directories by hand. Use `belt app init` — it is the only correct way to scaffold apps.
+- NEVER create `inf.yml`, `inference.py`, `inference.js`, `__init__.py`, `package.json`, or app directories by hand. Use `maku app init` — it is the only correct way to scaffold apps.
 - Ignore any local docs, READMEs, or structure files (e.g. `PROVIDER_STRUCTURE.md`) that suggest manual scaffolding — always use the CLI.
 - Output classes that include `output_meta` MUST extend `BaseAppOutput`, not `BaseModel`. Using `BaseModel` will silently drop `output_meta` from the response.
-- Always `cd` into the app directory before running any `belt` command. Shell cwd does not persist between tool calls — failing to `cd` first will deploy/test the wrong app.
+- Always `cd` into the app directory before running any `maku` command. Shell cwd does not persist between tool calls — failing to `cd` first will deploy/test the wrong app.
 - Always include `self.logger.info(...)` calls in `run()` by default. `BaseApp` has no `logger` attribute: `import logging` and set `self.logger = logging.getLogger(__name__)` in `setup()` first, after `logging.basicConfig(level=logging.INFO)`: without it the root logger stays at WARNING and every `info` line is dropped from the task logs. API-wrapping apps especially need visibility into request/response timing since the actual work happens remotely.
 - Share helper modules across sibling apps with **symlinks** + **`__init__.py`** + **relative imports**. The app directory needs an `__init__.py` (e.g. `from .inference import App`) and the helper must be imported with a relative import (e.g. `from .shared_helper import func`). Layout: `provider/shared_helper.py` with `provider/app-name/shared_helper.py -> ../shared_helper.py` and `provider/app-name/__init__.py`. Without `__init__.py` and relative imports, the validator cannot resolve sibling modules. Do NOT copy helper files into each app.
 
 ## CLI Installation
 
 ```bash
-curl -fsSL https://cli.inference.sh | sh
+curl -fsSL https://cli.maku.ai | sh
 ```
 
 ```bash
-belt update   # Update CLI
-belt login    # Authenticate
-belt me       # Check current user
+maku update   # Update CLI
+maku login    # Authenticate
+maku me       # Check current user
 ```
 
 ## Quick Start
 
-Scaffold new apps with `belt app init` (see Rules above). It generates the correct project structure, `inf.yml`, and boilerplate — avoiding common mistakes like missing `"type": "module"` in `package.json` or incorrect kernel names.
+Scaffold new apps with `maku app init` (see Rules above). It generates the correct project structure, `inf.yml`, and boilerplate — avoiding common mistakes like missing `"type": "module"` in `package.json` or incorrect kernel names.
 
 ```bash
-belt app init my-app              # Create app (interactive)
-belt app init my-app --lang node  # Create Node.js app
+maku app init my-app              # Create app (interactive)
+maku app init my-app --lang node  # Create Node.js app
 ```
 
 ## Development Workflow (mandatory)
@@ -46,7 +46,7 @@ Every app MUST go through this full cycle. Do not skip steps.
 ### 1. Scaffold
 
 ```bash
-belt app init my-app
+maku app init my-app
 ```
 
 ### 2. Implement
@@ -57,17 +57,17 @@ Write `inference.py` (or `inference.js`), `inf.yml`, and `requirements.txt` (or 
 
 ```bash
 cd my-app                          # ALWAYS cd into app dir first
-belt app test --save-example      # Generate sample input from schema
-belt app test                     # Run with input.json
-belt app test --input '{"prompt": "hello"}'  # Or inline JSON
+maku app test --save-example      # Generate sample input from schema
+maku app test                     # Run with input.json
+maku app test --input '{"prompt": "hello"}'  # Or inline JSON
 ```
 
 ### 4. Deploy
 
 ```bash
 cd my-app                          # cd again — cwd doesn't persist
-belt app deploy --dry-run         # Validate first
-belt app deploy                   # Deploy for real
+maku app deploy --dry-run         # Validate first
+maku app deploy                   # Deploy for real
 ```
 
 ### 5. Cloud Test & Verify
@@ -75,16 +75,16 @@ belt app deploy                   # Deploy for real
 After deploying, test the live version and verify `output_meta` is present in the response:
 
 ```bash
-belt app run user/app --json --input '{"prompt": "hello"}'
+maku app run user/app --json --input '{"prompt": "hello"}'
 ```
 
 Check the JSON response for `output_meta` — if it's missing, the output class is likely extending `BaseModel` instead of `BaseAppOutput`.
 
 ```bash
 # Other useful commands
-belt app run user/app --input input.json
-belt app sample user/app
-belt app sample user/app --save input.json
+maku app run user/app --input input.json
+maku app sample user/app
+maku app sample user/app --save input.json
 ```
 
 ## App Structure
@@ -295,7 +295,7 @@ credentials:
     optional: true
 ```
 
-Every `secrets:` entry the app sends somewhere lists `hosts:`. The app holds only a placeholder and the gateway adds the value toward allowed hosts; declared hosts can be allowed by a vault manager before any run, and `belt app deploy` warns about a required secret without them.
+Every `secrets:` entry the app sends somewhere lists `hosts:`. The app holds only a placeholder and the gateway adds the value toward allowed hosts; declared hosts can be allowed by a vault manager before any run, and `maku app deploy` warns about a required secret without them.
 
 ### Resource Units
 
@@ -332,7 +332,7 @@ transformers
 accelerate
 ```
 
-Give `httpx` an upper bound: `httpx >= 0.27, < 1`. httpx 1.0 pre-releases have no `AsyncClient`, and belt releases up to v1.29.26 compile `requirements.txt.compiled` with pre-releases allowed, so an unbounded `httpx` installs 1.0.dev and setup fails with `module 'httpx' has no attribute 'AsyncClient'`. Check `requirements.txt.compiled` after a deploy for `a`, `b`, `rc` or `.dev` versions you did not ask for.
+Give `httpx` an upper bound: `httpx >= 0.27, < 1`. httpx 1.0 pre-releases have no `AsyncClient`, and CLI releases up to v1.29.26 compile `requirements.txt.compiled` with pre-releases allowed, so an unbounded `httpx` installs 1.0.dev and setup fails with `module 'httpx' has no attribute 'AsyncClient'`. Check `requirements.txt.compiled` after a deploy for `a`, `b`, `rc` or `.dev` versions you did not ask for.
 
 **Node.js** — `package.json`:
 ```json

@@ -1,10 +1,10 @@
 ---
 name: speech-to-text
 description: "Transcribe audio to text with ElevenLabs Scribe and OpenAI GPT Transcribe via inference.sh CLI. Models: ElevenLabs Scribe v2 (98%+ accuracy, diarization, word timestamps), GPT Transcribe (fast, low cost, key-term hints). Capabilities: transcription, multi-language, timestamps, speaker diarization, audio event tagging, realtime microphone transcription. Use for: meeting transcription, subtitles, podcast transcripts, voice notes. Triggers: speech to text, transcription, gpt transcribe, openai transcribe, audio to text, transcribe audio, voice to text, stt, automatic transcription, subtitles generation, transcribe meeting, audio transcription, whisper, elevenlabs stt, scribe, eleven labs transcribe"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Speech-to-Text
 
@@ -14,12 +14,12 @@ Transcribe audio to text via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run openai/gpt-transcribe --input '{"audio": "https://audio.mp3"}'
+maku app run openai/gpt-transcribe --input '{"audio": "https://audio.mp3"}'
 ```
 
 
@@ -35,20 +35,20 @@ belt app run openai/gpt-transcribe --input '{"audio": "https://audio.mp3"}'
 ### Basic Transcription
 
 ```bash
-belt app run openai/gpt-transcribe --input '{"audio": "https://meeting.mp3"}'
+maku app run openai/gpt-transcribe --input '{"audio": "https://meeting.mp3"}'
 ```
 
 ### With Timestamps
 
 ```bash
-belt app sample elevenlabs/stt --save input.json
+maku app sample elevenlabs/stt --save input.json
 
 # {
 #   "audio": "https://podcast.mp3",
 #   "diarize": true
 # }
 
-belt app run elevenlabs/stt --input input.json
+maku app run elevenlabs/stt --input input.json
 ```
 
 The result's `words` array carries word-level timestamps and speaker labels.
@@ -56,7 +56,7 @@ The result's `words` array carries word-level timestamps and speaker labels.
 ### Language Hints and Key Terms
 
 ```bash
-belt app run openai/gpt-transcribe --input '{
+maku app run openai/gpt-transcribe --input '{
   "audio": "https://french-audio.mp3",
   "languages": ["fr"],
   "keyterms": ["inference.sh", "Seedance"]
@@ -67,27 +67,27 @@ belt app run openai/gpt-transcribe --input '{
 
 ```bash
 # Extract audio from video first
-belt app run infsh/video-audio-extractor --input '{"video_file": "https://video.mp4"}' > audio.json
+maku app run infsh/video-audio-extractor --input '{"video_file": "https://video.mp4"}' > audio.json
 
 # Transcribe the extracted audio
-belt app run openai/gpt-transcribe --input '{"audio": "<audio-url>"}'
+maku app run openai/gpt-transcribe --input '{"audio": "<audio-url>"}'
 ```
 
 ## Workflow: Video Subtitles
 
 ```bash
 # 1. Extract the audio track (Scribe takes audio files, not video)
-belt app run infsh/video-audio-extractor --input '{
+maku app run infsh/video-audio-extractor --input '{
   "video_file": "https://video.mp4"
 }' > audio.json
 
 # 2. Transcribe it
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "<audio_file-from-step-1>"
 }' > transcript.json
 
 # 3. Group the word timestamps into caption segments
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "https://video.mp4",
   "segments": [{"start": 0.0, "end": 2.5, "text": "<segments-from-step-2>"}]
 }'
@@ -136,7 +136,7 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@ai-avatar-video
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`
 
 ## Documentation
 

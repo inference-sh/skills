@@ -1,10 +1,10 @@
 ---
 name: heygen
 description: "HeyGen avatar videos, photo animation, lipsync, video translation, TTS and voice cloning via inference.sh CLI. Apps: heygen/avatar-video (Avatar IV/V engines, up to 4K), heygen/create-avatar (digital twin, photo or prompt avatars), heygen/photo-video, heygen/lipsync, heygen/video-agent (prompt to finished video), heygen/video-translate (30+ languages with voice cloning and lip-sync), heygen/text-to-speech (Starfish), heygen/voice-clone (instant clone). Use for: AI presenters, digital twins, talking photos, dubbing and localizing videos, re-syncing lips to new audio, custom voices, prompt-to-video explainers. Triggers: heygen, heygen avatar, heygen api, digital twin, avatar iv, avatar v, photo avatar, talking photo, video translate, video translation, translate video, dub video, heygen lipsync, lip sync, heygen tts, starfish tts, voice clone, instant voice clone, video agent, ai spokesperson, ai presenter"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # HeyGen
 
@@ -12,13 +12,13 @@ Create avatar videos, animate photos, translate and lipsync videos, and generate
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Animate a portrait photo into a talking video
-belt app run heygen/photo-video --input '{
+maku app run heygen/photo-video --input '{
   "image": "https://portrait.jpg",
   "audio_url": "https://speech.mp3"
 }'
@@ -55,7 +55,7 @@ belt app run heygen/photo-video --input '{
 ### Avatar Video
 
 ```bash
-belt app run heygen/avatar-video --input '{
+maku app run heygen/avatar-video --input '{
   "avatar_id": "<avatar-look-id>",
   "script": "Welcome to our quarterly update. Here are three things that changed.",
   "engine": "avatar_iv",
@@ -73,7 +73,7 @@ belt app run heygen/avatar-video --input '{
 List available avatars and voices with the `list_resources` function:
 
 ```bash
-belt app run heygen/avatar-video --function list_resources --input '{
+maku app run heygen/avatar-video --function list_resources --input '{
   "resource_type": "both",
   "limit": 10
 }'
@@ -86,7 +86,7 @@ belt app run heygen/avatar-video --function list_resources --input '{
 With a script and voice:
 
 ```bash
-belt app run heygen/photo-video --input '{
+maku app run heygen/photo-video --input '{
   "image": "https://portrait.jpg",
   "script": "Hi, I am excited to show you what we built.",
   "voice_id": "<voice-id>",
@@ -102,21 +102,21 @@ belt app run heygen/photo-video --input '{
 
 ```bash
 # From a photo
-belt app run heygen/create-avatar --input '{
+maku app run heygen/create-avatar --input '{
   "type": "photo",
   "name": "Product Presenter",
   "file": "https://portrait.jpg"
 }'
 
 # From a text prompt
-belt app run heygen/create-avatar --input '{
+maku app run heygen/create-avatar --input '{
   "type": "prompt",
   "name": "Friendly Teacher",
   "prompt": "a friendly middle-aged teacher in a bright classroom, warm smile"
 }'
 
 # Digital twin from video footage
-belt app run heygen/create-avatar --input '{
+maku app run heygen/create-avatar --input '{
   "type": "digital_twin",
   "name": "My Twin",
   "file": "https://footage-of-me.mp4"
@@ -128,7 +128,7 @@ The output has `avatar.id` (the look ID to pass as `avatar_id` in `heygen/avatar
 ### Video Agent (Prompt to Video)
 
 ```bash
-belt app run heygen/video-agent --input '{
+maku app run heygen/video-agent --input '{
   "prompt": "A 45-second explainer about how solar panels convert sunlight into electricity, friendly presenter, simple diagrams",
   "orientation": "landscape"
 }'
@@ -139,7 +139,7 @@ belt app run heygen/video-agent --input '{
 ### Lip Sync
 
 ```bash
-belt app run heygen/lipsync --input '{
+maku app run heygen/lipsync --input '{
   "video": "https://original.mp4",
   "audio": "https://new-voiceover.mp3",
   "mode": "precision"
@@ -151,7 +151,7 @@ belt app run heygen/lipsync --input '{
 ### Text to Speech
 
 ```bash
-belt app run heygen/text-to-speech --input '{
+maku app run heygen/text-to-speech --input '{
   "text": "Thanks for watching. See you next week.",
   "voice_id": "<voice-id>",
   "speed": 1.1,
@@ -166,7 +166,7 @@ belt app run heygen/text-to-speech --input '{
 ### Voice Clone
 
 ```bash
-belt app run heygen/voice-clone --input '{
+maku app run heygen/voice-clone --input '{
   "audio": "https://my-voice-60s.mp3",
   "text": "This sentence is spoken in my cloned voice.",
   "voice_name": "My Voice",
@@ -181,8 +181,8 @@ belt app run heygen/voice-clone --input '{
 Manage cloned voices:
 
 ```bash
-belt app run heygen/voice-clone --function list_voices --input '{"voice_type": "private", "limit": 20}'
-belt app run heygen/voice-clone --function delete_voice --input '{"voice_id": "<voice-id>"}'
+maku app run heygen/voice-clone --function list_voices --input '{"voice_type": "private", "limit": 20}'
+maku app run heygen/voice-clone --function delete_voice --input '{"voice_id": "<voice-id>"}'
 ```
 
 `voice_type`: `private` (this workspace's clones) or `public` (HeyGen catalog).
@@ -193,14 +193,14 @@ belt app run heygen/voice-clone --function delete_voice --input '{"voice_id": "<
 
 ```bash
 # 1. Create a photo avatar (one-time, $1.00)
-belt app run heygen/create-avatar --input '{
+maku app run heygen/create-avatar --input '{
   "type": "photo",
   "name": "Brand Host",
   "file": "https://host-portrait.jpg"
 }' -o avatar.json
 
 # 2. Use avatar.id from step 1 as avatar_id
-belt app run heygen/avatar-video --input '{
+maku app run heygen/avatar-video --input '{
   "avatar_id": "<avatar.id-from-step-1>",
   "script": "Here is what is new this week.",
   "aspect_ratio": "9:16",
@@ -213,7 +213,7 @@ Reuse the same `avatar_id` for every future video. Check `avatar.supported_engin
 ### Translate a Video
 
 ```bash
-belt app run heygen/video-translate --input '{
+maku app run heygen/video-translate --input '{
   "video": "https://original-english.mp4",
   "output_language": "Spanish (Spain)",
   "mode": "precision",
@@ -232,13 +232,13 @@ belt app run heygen/video-translate --input '{
 
 ```bash
 # 1. Clone and keep the voice
-belt app run heygen/voice-clone --input '{
+maku app run heygen/voice-clone --input '{
   "audio": "https://my-voice-60s.mp3",
   "voice_name": "Founder Voice"
 }' -o voice.json
 
 # 2. Use voice_id from step 1 in an avatar video
-belt app run heygen/avatar-video --input '{
+maku app run heygen/avatar-video --input '{
   "avatar_id": "<avatar-look-id>",
   "voice_id": "<voice_id-from-step-1>",
   "script": "A quick message from our founder."
@@ -251,13 +251,13 @@ With no `text`, the clone is kept automatically and only the `voice_id` is retur
 
 ```bash
 # 1. Generate new speech
-belt app run heygen/text-to-speech --input '{
+maku app run heygen/text-to-speech --input '{
   "text": "Our new pricing starts today.",
   "voice_id": "<voice-id>"
 }' -o speech.json
 
 # 2. Re-sync the presenter's lips to the new audio
-belt app run heygen/lipsync --input '{
+maku app run heygen/lipsync --input '{
   "video": "https://presenter.mp4",
   "audio": "<audio-url-from-step-1>",
   "mode": "precision"
@@ -266,7 +266,7 @@ belt app run heygen/lipsync --input '{
 
 ## Tips
 
-- Check pricing with `belt app pricing heygen/<app>`; use `--estimate` before long or 4K renders.
+- Check pricing with `maku app pricing heygen/<app>`; use `--estimate` before long or 4K renders.
 - `precision` mode in lipsync and video-translate costs about twice `speed` mode.
 
 ## Related Skills
@@ -291,7 +291,7 @@ npx skills add inference-sh/skills@ai-voice-cloning
 npx skills add inference-sh/skills@ai-video-generation
 ```
 
-Browse all HeyGen apps: `belt app search "heygen"`
+Browse all HeyGen apps: `maku app search "heygen"`
 
 ## Documentation
 

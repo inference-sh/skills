@@ -1,10 +1,10 @@
 ---
 name: gpt-image
 description: "Generate and edit images with OpenAI GPT-Image-2.6 via inference.sh CLI. Models: GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst. Capabilities: text-to-image, image editing, inpainting, mask-based editing, multi-image reference, batch generation, transparent backgrounds. Use for: product mockups, marketing visuals, image editing, concept art, inpainting, photo manipulation. Triggers: gpt image, gpt-image-2.6, gpt image 2.6, flare, sunburst, gpt-image-2, openai image, chatgpt image, dall-e, dalle, openai image generation, gpt image edit, gpt inpainting, openai dall-e, gpt 4o image, transparent background, transparent png, remove background"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # GPT-Image
 
@@ -21,12 +21,12 @@ Both share the same input schema, including `xhigh` and `max` quality tiers.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run openai/gpt-image-2-6-flare --input '{"prompt": "a cat astronaut floating in space"}'
+maku app run openai/gpt-image-2-6-flare --input '{"prompt": "a cat astronaut floating in space"}'
 ```
 
 
@@ -49,7 +49,7 @@ Every GPT-Image app supports text-to-image generation, image editing with refere
 ### Text-to-Image
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "professional product photo of sneakers on a white background, studio lighting",
   "quality": "high"
 }'
@@ -58,7 +58,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Multiple Images
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "minimalist logo design for a coffee shop",
   "n": 4,
   "quality": "medium"
@@ -68,7 +68,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Image Editing with Reference
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "change the background to a beach at sunset",
   "images": ["https://your-image.jpg"]
 }'
@@ -79,7 +79,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 Sunburst is built to change only what you ask for and preserve the rest.
 
 ```bash
-belt app run openai/gpt-image-2-6-sunburst --input '{
+maku app run openai/gpt-image-2-6-sunburst --input '{
   "prompt": "change the jacket to red leather, keep the person, pose and background unchanged",
   "images": ["https://your-photo.jpg"],
   "quality": "high"
@@ -89,7 +89,7 @@ belt app run openai/gpt-image-2-6-sunburst --input '{
 ### Maximum Detail
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "macro photo of a dragonfly wing, intricate veins, morning dew",
   "quality": "max"
 }'
@@ -98,7 +98,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Multi-Image Reference
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "combine these two characters into one scene",
   "images": ["https://character1.jpg", "https://character2.jpg"]
 }'
@@ -107,7 +107,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Inpainting with Mask
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "replace with a red sports car",
   "images": ["https://street-scene.jpg"],
   "mask": "https://car-mask.png"
@@ -119,7 +119,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 Prompt for an isolated subject — describing a scene or backdrop makes the model draw one. Requires `png` (default) or `webp` output.
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "a single red apple with a green leaf, isolated subject",
   "background": "transparent"
 }'
@@ -128,7 +128,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Custom Resolution
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "wide cinematic landscape, mountains at golden hour",
   "width": 1920,
   "height": 1080,
@@ -139,7 +139,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### Fast Drafts
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "quick concept sketch of a robot",
   "quality": "low"
 }'
@@ -155,7 +155,7 @@ Token-based pricing. Flare and Sunburst cost the same.
 | Image input | $8.00 |
 | Image output | $30.00 |
 
-Higher quality and larger resolutions use more output tokens. Edits add image input tokens per reference image. See `belt app pricing openai/gpt-image-2-6-flare` for full pricing details.
+Higher quality and larger resolutions use more output tokens. Edits add image input tokens per reference image. See `maku app pricing openai/gpt-image-2-6-flare` for full pricing details.
 
 ## Parameters
 
@@ -188,7 +188,7 @@ npx skills add inference-sh/skills@flux-image
 npx skills add inference-sh/skills@p-image
 ```
 
-Browse all image apps: `belt app list --category image`
+Browse all image apps: `maku app list --category image`
 
 ## Documentation
 

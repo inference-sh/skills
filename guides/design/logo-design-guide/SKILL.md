@@ -1,10 +1,10 @@
 ---
 name: logo-design-guide
 description: "Logo design principles and AI image generation best practices for creating logos. Covers logo types, prompting techniques, scalability rules, and iteration workflows. Use for: brand identity, startup logos, app icons, favicons, logo concepts. Triggers: logo design, create logo, brand logo, logo generation, ai logo, logo maker, icon design, brand mark, logo concept, startup logo, app icon logo"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Logo Design Guide
 
@@ -12,13 +12,13 @@ Design effective logos with AI image generation via [inference.sh](https://infer
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a logo concept
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "flat vector logo of a mountain peak with a sunrise, minimal geometric style, single color, clean lines, white background",
   "width": 1024,
   "height": 1024
@@ -75,22 +75,22 @@ flat vector logo of [subject], [style], [color constraint], [background], [addit
 
 ```bash
 # Abstract geometric
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "flat vector abstract logo, interlocking hexagonal shapes forming a letter S, minimal geometric style, single navy blue color, white background, clean sharp edges"
 }'
 
 # Pictorial nature
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "flat vector logo of a fox head in profile, geometric faceted style, orange and white, minimal clean lines, white background, negative space design"
 }'
 
 # Mascot style
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "friendly cartoon owl mascot logo, simple flat illustration, wearing graduation cap, purple and gold colors, white background, clean vector style"
 }'
 
 # Tech abstract
-belt app run xai/grok-imagine-image-2-0 --input '{
+maku app run xai/grok-imagine-image-2-0 --input '{
   "prompt": "minimal abstract logo mark, interconnected nodes forming a brain shape, line art style, single teal color, white background, tech startup aesthetic"
 }'
 ```
@@ -134,24 +134,24 @@ A logo must work at every size:
 ```bash
 # Step 1: Generate 5-10 broad concepts
 for i in {1..5}; do
-  belt app run falai/flux-dev-lora --input '{
+  maku app run falai/flux-dev-lora --input '{
     "prompt": "flat vector logo of a lighthouse, minimal geometric, single color, white background"
   }' --no-wait
 done
 
 # Step 2: Refine the best concept with variations
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "flat vector logo of a geometric lighthouse with light beam rays, minimal line art, navy blue, white background, negative space design"
 }'
 
 # Step 3: Generate at high resolution for final
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "flat vector logo of a geometric lighthouse with radiating light beams, minimal clean design, navy blue single color, pure white background",
   "size": "2K"
 }'
 
 # Step 4: Upscale for production use
-belt app run falai/topaz-image-upscaler --input '{
+maku app run falai/topaz-image-upscaler --input '{
   "image": "path/to/best-logo.png",
   "upscale_factor": 4
 }'
@@ -187,5 +187,5 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@prompt-engineering
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

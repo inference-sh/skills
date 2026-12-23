@@ -1,10 +1,10 @@
 ---
 name: prompt-engineering
 description: "Master prompt engineering for AI models: LLMs, image generators, video models. Techniques: chain-of-thought, few-shot, system prompts, negative prompts. Models: Claude, GPT, Gemini, FLUX, Qwen-Image, Veo prompting. Use for: better AI outputs, consistent results, complex tasks, optimization. Triggers: prompt engineering, how to prompt, better prompts, prompt tips, prompting guide, llm prompting, image prompt, ai prompting, prompt optimization, prompt template, prompt structure, effective prompts, prompt techniques"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Prompt Engineering Guide
 
@@ -14,13 +14,13 @@ Master prompt engineering for AI models via [inference.sh](https://inference.sh)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Well-structured LLM prompt
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "You are a senior software engineer. Review this code for security vulnerabilities:\n\n```python\nuser_input = request.args.get(\"query\")\nresult = db.execute(f\"SELECT * FROM users WHERE name = {user_input}\")\n```\n\nProvide specific issues and fixes."
 }'
 ```
@@ -37,7 +37,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Role Prompting
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "You are an expert data scientist with 15 years of experience in machine learning. Explain gradient descent to a beginner, using simple analogies."
 }'
 ```
@@ -64,7 +64,7 @@ Identify the bug and provide the corrected code."
 ### Chain-of-Thought
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Solve this step by step:\n\nA store sells apples for $2 each and oranges for $3 each. If someone buys 5 fruits and spends $12, how many of each fruit did they buy?\n\nThink through this step by step before giving the final answer."
 }'
 ```
@@ -72,7 +72,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Few-Shot Examples
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Convert these sentences to formal business English:\n\nExample 1:\nInput: gonna send u the report tmrw\nOutput: I will send you the report tomorrow.\n\nExample 2:\nInput: cant make the meeting, something came up\nOutput: I apologize, but I will be unable to attend the meeting due to an unforeseen circumstance.\n\nNow convert:\nInput: hey can we push the deadline back a bit?"
 }'
 ```
@@ -80,7 +80,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Output Format Specification
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Analyze the sentiment of these customer reviews. Return a JSON array with objects containing \"text\", \"sentiment\" (positive/negative/neutral), and \"confidence\" (0-1).\n\nReviews:\n1. \"Great product, fast shipping!\"\n2. \"Meh, its okay I guess\"\n3. \"Worst purchase ever, total waste of money\"\n\nReturn only valid JSON, no explanation."
 }'
 ```
@@ -88,7 +88,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Constraint Setting
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Summarize this article in exactly 3 bullet points. Each bullet must be under 20 words. Focus only on actionable insights, not background information.\n\n[article text]"
 }'
 ```
@@ -108,7 +108,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 "a cat"
 
 # Good: specific
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "A fluffy orange tabby cat with green eyes, sitting on a vintage leather armchair"
 }'
 ```
@@ -116,7 +116,7 @@ belt app run pruna/flux-dev --input '{
 ### Style Keywords
 
 ```bash
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "Portrait photograph of a woman, shot on Kodak Portra 400 film, soft natural lighting, shallow depth of field, nostalgic mood, analog photography aesthetic"
 }'
 ```
@@ -124,7 +124,7 @@ belt app run pruna/flux-dev --input '{
 ### Composition Control
 
 ```bash
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "Wide establishing shot of a cyberpunk city skyline at night, rule of thirds composition, neon signs in foreground, towering skyscrapers in background, rain-slicked streets"
 }'
 ```
@@ -139,7 +139,7 @@ masterpiece, high quality, best quality, intricate details
 ### Negative Prompts
 
 ```bash
-belt app run alibaba/qwen-image-2 --input '{
+maku app run alibaba/qwen-image-2 --input '{
   "prompt": "Professional headshot portrait, clean background",
   "negative_prompt": "blurry, distorted, extra limbs, watermark, text, low quality, cartoon, anime"
 }'
@@ -156,7 +156,7 @@ belt app run alibaba/qwen-image-2 --input '{
 ### Camera Movement
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Slow tracking shot following a woman walking through a sunlit forest, golden hour lighting, shallow depth of field, cinematic, 4K"
 }'
 ```
@@ -164,7 +164,7 @@ belt app run google/veo-3-1-fast --input '{
 ### Action Description
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Close-up of hands kneading bread dough on a wooden surface, flour dust floating in morning light, slow motion, cozy baking aesthetic"
 }'
 ```
@@ -181,7 +181,7 @@ continuous shot, quick cuts, frozen moment
 ### System Prompts
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "system_prompt": "You are a helpful coding assistant. Always provide code with comments. If you are unsure about something, say so rather than guessing.",
   "text": "Write a Python function to validate email addresses using regex."
 }'
@@ -190,7 +190,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Structured Output
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Extract information from this text and return as JSON:\n\n\"John Smith, CEO of TechCorp, announced yesterday that the company raised $50 million in Series B funding. The round was led by Venture Partners.\"\n\nSchema:\n{\n  \"person\": string,\n  \"title\": string,\n  \"company\": string,\n  \"event\": string,\n  \"amount\": string,\n  \"investor\": string\n}"
 }'
 ```
@@ -199,22 +199,22 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 
 ```bash
 # Start broad
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "A castle on a hill"
 }'
 
 # Add specifics
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "A medieval stone castle on a grassy hill"
 }'
 
 # Add style
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "A medieval stone castle on a grassy hill, dramatic sunset sky, fantasy art style, epic composition"
 }'
 
 # Add technical
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "A medieval stone castle on a grassy hill, dramatic sunset sky, fantasy art style by Greg Rutkowski, epic composition, 8K, highly detailed"
 }'
 ```
@@ -223,17 +223,17 @@ belt app run pruna/flux-dev --input '{
 
 ```bash
 # First: analyze
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Analyze this business problem: Our e-commerce site has a 70% cart abandonment rate. List potential causes."
 }'
 
 # Second: prioritize
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Given these causes of cart abandonment: [previous output], rank them by likely impact and ease of fixing. Format as a priority matrix."
 }'
 
 # Third: action plan
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "For the top 3 causes identified, provide specific A/B tests we can run to validate and fix each issue."
 }'
 ```
@@ -339,5 +339,5 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

@@ -30,7 +30,7 @@ Sessions persist across function calls, allowing multi-step workflows.
 Use `--session new` to create a fresh session:
 
 ```bash
-RESULT=$(belt app run agent-browser --function open --session new --input '{
+RESULT=$(maku app run agent-browser --function open --session new --input '{
   "url": "https://example.com"
 }')
 SESSION_ID=$(echo $RESULT | jq -r '.session_id')
@@ -43,20 +43,20 @@ All subsequent calls use the session ID:
 
 ```bash
 # Navigate
-belt app run agent-browser --function open --session $SESSION_ID --input '{
+maku app run agent-browser --function open --session $SESSION_ID --input '{
   "url": "https://example.com/page2"
 }'
 
 # Interact
-belt app run agent-browser --function interact --session $SESSION_ID --input '{
+maku app run agent-browser --function interact --session $SESSION_ID --input '{
   "action": "click", "ref": "@e1"
 }'
 
 # Screenshot
-belt app run agent-browser --function screenshot --session $SESSION_ID --input '{}'
+maku app run agent-browser --function screenshot --session $SESSION_ID --input '{}'
 
 # Close
-belt app run agent-browser --function close --session $SESSION_ID --input '{}'
+maku app run agent-browser --function close --session $SESSION_ID --input '{}'
 ```
 
 ## Session State
@@ -86,24 +86,24 @@ Run multiple independent sessions simultaneously:
 # Scrape multiple sites in parallel
 
 # Start sessions
-RESULT1=$(belt app run agent-browser --function open --session new --input '{
+RESULT1=$(maku app run agent-browser --function open --session new --input '{
   "url": "https://site1.com"
 }')
 SESSION1=$(echo $RESULT1 | jq -r '.session_id')
 
-RESULT2=$(belt app run agent-browser --function open --session new --input '{
+RESULT2=$(maku app run agent-browser --function open --session new --input '{
   "url": "https://site2.com"
 }')
 SESSION2=$(echo $RESULT2 | jq -r '.session_id')
 
 # Work with each session independently
-belt app run agent-browser --function screenshot --session $SESSION1 --input '{}' &
-belt app run agent-browser --function screenshot --session $SESSION2 --input '{}' &
+maku app run agent-browser --function screenshot --session $SESSION1 --input '{}' &
+maku app run agent-browser --function screenshot --session $SESSION2 --input '{}' &
 wait
 
 # Clean up both
-belt app run agent-browser --function close --session $SESSION1 --input '{}'
-belt app run agent-browser --function close --session $SESSION2 --input '{}'
+maku app run agent-browser --function close --session $SESSION1 --input '{}'
+maku app run agent-browser --function close --session $SESSION2 --input '{}'
 ```
 
 ### Use Cases for Parallel Sessions
@@ -118,7 +118,7 @@ belt app run agent-browser --function close --session $SESSION2 --input '{}'
 Always close sessions when done:
 
 ```bash
-belt app run agent-browser --function close --session $SESSION_ID --input '{}'
+maku app run agent-browser --function close --session $SESSION_ID --input '{}'
 ```
 
 **Why close matters:**
@@ -133,11 +133,11 @@ belt app run agent-browser --function close --session $SESSION_ID --input '{}'
 set -e
 
 cleanup() {
-  belt app run agent-browser --function close --session $SESSION_ID --input '{}' 2>/dev/null || true
+  maku app run agent-browser --function close --session $SESSION_ID --input '{}' 2>/dev/null || true
 }
 trap cleanup EXIT
 
-SESSION_ID=$(belt app run agent-browser --function open --session new --input '{
+SESSION_ID=$(maku app run agent-browser --function open --session new --input '{
   "url": "https://example.com"
 }' | jq -r '.session_id')
 
@@ -152,10 +152,10 @@ SESSION_ID=$(belt app run agent-browser --function open --session new --input '{
 ```bash
 # Good: Store for reuse
 SESSION_ID=$(... | jq -r '.session_id')
-belt ... --session $SESSION_ID ...
+maku ... --session $SESSION_ID ...
 
 # Bad: Parse every time
-belt ... --session $(... | jq -r '.session_id') ...
+maku ... --session $(... | jq -r '.session_id') ...
 ```
 
 ### 2. Close Sessions Promptly
@@ -180,10 +180,10 @@ Sessions may expire after extended inactivity:
 
 ```bash
 # Check if session is still valid
-RESULT=$(belt app run agent-browser --function snapshot --session $SESSION_ID --input '{}' 2>&1)
+RESULT=$(maku app run agent-browser --function snapshot --session $SESSION_ID --input '{}' 2>&1)
 if echo "$RESULT" | grep -q "session not found"; then
   echo "Session expired, starting new one"
-  SESSION_ID=$(belt app run agent-browser --function open --session new --input '{
+  SESSION_ID=$(maku app run agent-browser --function open --session new --input '{
     "url": "https://example.com"
   }' | jq -r '.session_id')
 fi

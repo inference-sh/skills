@@ -1,10 +1,10 @@
 ---
 name: book-cover-design
 description: "Book cover design with genre-specific conventions, typography rules, and AI image generation. Covers fiction and non-fiction genres, sizing, thumbnail testing, and iteration workflows. Use for: self-publishing, ebook covers, print covers, audiobook covers, cover mockups. Triggers: book cover, cover design, ebook cover, book art, novel cover, self publishing cover, kindle cover, audiobook cover, book jacket, cover illustration, fiction cover, nonfiction cover"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Book Cover Design
 
@@ -12,13 +12,13 @@ Create genre-appropriate book covers with AI image generation via [inference.sh]
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a thriller cover concept
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "dark moody book cover art, lone figure standing at end of a rain-soaked alley, dramatic chiaroscuro lighting, noir atmosphere, cinematic, high contrast shadows",
   "width": 832,
   "height": 1248
@@ -109,7 +109,7 @@ Your cover will be seen at **80x120px** on Amazon, 60x90px in search results, an
 
 ### Thriller
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "dark cinematic book cover scene, silhouette of a person standing before a foggy bridge at night, single streetlamp casting long shadows, noir atmosphere, high contrast, desaturated blue tint, dramatic tension",
   "width": 832,
   "height": 1248
@@ -118,7 +118,7 @@ belt app run falai/flux-dev-lora --input '{
 
 ### Romance
 ```bash
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "romantic soft-focus scene, couple silhouetted against golden sunset on a beach, warm pink and gold tones, bokeh lights, dreamy atmosphere, soft pastel sky, intimate mood",
   "size": "2K"
 }'
@@ -126,7 +126,7 @@ belt app run bytedance/seedream-5-5 --input '{
 
 ### Sci-Fi
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "science fiction book cover art, massive space station orbiting a ringed planet, deep blue and teal color palette, stars and nebula background, hard sci-fi aesthetic, cinematic scale, clean geometric architecture",
   "width": 832,
   "height": 1248
@@ -135,7 +135,7 @@ belt app run falai/flux-dev-lora --input '{
 
 ### Fantasy
 ```bash
-belt app run xai/grok-imagine-image-2-0 --input '{
+maku app run xai/grok-imagine-image-2-0 --input '{
   "prompt": "epic fantasy book cover illustration, ancient stone castle on a cliff overlooking a misty valley, magical aurora in the sky, rich emerald and gold colors, detailed environment, sense of wonder and adventure",
   "aspect_ratio": "2:3"
 }'
@@ -143,7 +143,7 @@ belt app run xai/grok-imagine-image-2-0 --input '{
 
 ### Non-Fiction / Business
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "minimal abstract book cover background, clean gradient from deep navy to white, subtle geometric pattern, professional and modern, negative space, corporate aesthetic",
   "width": 832,
   "height": 1248
@@ -170,18 +170,18 @@ belt app run falai/flux-dev-lora --input '{
 
 ```bash
 # 1. Generate 5+ concepts across different models
-belt app run falai/flux-dev-lora --input '{"prompt": "...", "width": 832, "height": 1248}' --no-wait
-belt app run bytedance/seedream-5-5 --input '{"prompt": "..."}' --no-wait
-belt app run xai/grok-imagine-image-2-0 --input '{"prompt": "...", "aspect_ratio": "2:3"}' --no-wait
+maku app run falai/flux-dev-lora --input '{"prompt": "...", "width": 832, "height": 1248}' --no-wait
+maku app run bytedance/seedream-5-5 --input '{"prompt": "..."}' --no-wait
+maku app run xai/grok-imagine-image-2-0 --input '{"prompt": "...", "aspect_ratio": "2:3"}' --no-wait
 
 # 2. Refine best concept with image-to-image editing
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "make the sky more dramatic with storm clouds, increase contrast",
   "images": ["path/to/best-concept.png"]
 }'
 
 # 3. Upscale for print quality
-belt app run falai/topaz-image-upscaler --input '{
+maku app run falai/topaz-image-upscaler --input '{
   "image": "path/to/final-cover.png",
   "upscale_factor": 4
 }'
@@ -217,5 +217,5 @@ npx skills add inference-sh/skills@prompt-engineering
 npx skills add inference-sh/skills@image-upscaling
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

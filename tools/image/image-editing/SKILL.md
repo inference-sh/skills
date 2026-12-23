@@ -1,10 +1,10 @@
 ---
 name: image-editing
 description: "Edit existing images with Bria, Reve and Phota via inference.sh CLI. Apps: Bria Eraser, Bria Gen Fill, Bria Expand, Bria Replace Background, Bria Increase Resolution, Bria Product Cutout, Bria Product Packshot, Bria Product Shadow, Bria Image Edit, Reve Edit, Reve Remix, Phota Edit, Phota Enhance. Capabilities: object removal, mask-based generative fill, outpainting, background replacement, instruction-based editing, multi-image remix, identity-preserving edits, photo enhancement, 2x/4x upscaling, product cutouts, packshots and shadows. Use for: photo retouching, e-commerce product images, removing objects, changing backgrounds, extending images. Triggers: edit image, image editing, photo editing, remove object, erase object, inpainting, generative fill, outpainting, expand image, extend canvas, uncrop, replace background, change background, edit with text, instruction edit, bria, reve edit, reve remix, phota, enhance photo, increase resolution, product cutout, packshot, retouch"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Image Editing
 
@@ -12,12 +12,12 @@ Edit existing images via [inference.sh](https://inference.sh) CLI: remove object
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run reve/edit --input '{
+maku app run reve/edit --input '{
   "image": "https://your-photo.jpg",
   "edit_instruction": "Remove all people in the background"
 }'
@@ -51,7 +51,7 @@ Mask-based apps (`bria/erase`, `bria/gen-fill`) give exact control over the edit
 The mask must match the image aspect ratio.
 
 ```bash
-belt app run bria/erase --input '{
+maku app run bria/erase --input '{
   "image": "https://street-photo.jpg",
   "mask": "https://person-mask.png"
 }'
@@ -60,7 +60,7 @@ belt app run bria/erase --input '{
 ### Erase with an Instruction
 
 ```bash
-belt app run reve/edit --input '{
+maku app run reve/edit --input '{
   "image": "https://beach-photo.jpg",
   "edit_instruction": "Remove the trash can on the left"
 }'
@@ -71,7 +71,7 @@ belt app run reve/edit --input '{
 ### Generative Fill
 
 ```bash
-belt app run bria/gen-fill --input '{
+maku app run bria/gen-fill --input '{
   "image": "https://living-room.jpg",
   "mask": "https://empty-corner-mask.png",
   "prompt": "a tall green potted monstera plant",
@@ -82,7 +82,7 @@ belt app run bria/gen-fill --input '{
 ### Instruction Edit (Bria)
 
 ```bash
-belt app run bria/edit --input '{
+maku app run bria/edit --input '{
   "image": "https://portrait.jpg",
   "instruction": "change the shirt color to navy blue"
 }'
@@ -93,7 +93,7 @@ belt app run bria/edit --input '{
 `test_time_scaling` (1-5) spends more time for quality; values above 1 cost more.
 
 ```bash
-belt app run reve/edit --input '{
+maku app run reve/edit --input '{
   "image": "https://room.jpg",
   "edit_instruction": "Replace the sofa with a mid-century leather couch",
   "test_time_scaling": 2,
@@ -106,7 +106,7 @@ belt app run reve/edit --input '{
 Reference trained profiles in the prompt with `[[profile_id]]`.
 
 ```bash
-belt app run phota/edit --input '{
+maku app run phota/edit --input '{
   "prompt": "put [[my-profile]] in a tailored grey suit, studio lighting",
   "images": ["https://headshot.jpg"],
   "profile_ids": ["my-profile"],
@@ -118,7 +118,7 @@ belt app run phota/edit --input '{
 ### Remix Multiple Images
 
 ```bash
-belt app run reve/remix --input '{
+maku app run reve/remix --input '{
   "images": ["https://woman.jpg", "https://vintage-car.jpg"],
   "prompt": "The woman from 0 driving the car from 1 along a coastal road",
   "aspect_ratio": "16:9"
@@ -130,7 +130,7 @@ belt app run reve/remix --input '{
 ### Replace Background from Text
 
 ```bash
-belt app run bria/replace-background --input '{
+maku app run bria/replace-background --input '{
   "image": "https://product-on-desk.jpg",
   "prompt": "a sunlit marble kitchen counter with soft morning light, blurred plants and a window in the background, warm natural tones",
   "mode": "high_control"
@@ -140,7 +140,7 @@ belt app run bria/replace-background --input '{
 ### Replace Background from a Reference Image
 
 ```bash
-belt app run bria/replace-background --input '{
+maku app run bria/replace-background --input '{
   "image": "https://portrait.jpg",
   "ref_image": "https://office-background.jpg"
 }'
@@ -149,7 +149,7 @@ belt app run bria/replace-background --input '{
 ### Transparent Background
 
 ```bash
-belt app run reve/edit --input '{
+maku app run reve/edit --input '{
   "image": "https://mascot.jpg",
   "edit_instruction": "Keep the mascot unchanged",
   "remove_background": true
@@ -159,7 +159,7 @@ belt app run reve/edit --input '{
 ### Extend the Canvas
 
 ```bash
-belt app run bria/expand --input '{
+maku app run bria/expand --input '{
   "image": "https://square-photo.jpg",
   "aspect_ratio": "16:9",
   "prompt": "continuation of the forest scene"
@@ -171,7 +171,7 @@ belt app run bria/expand --input '{
 ### Upscale 4x
 
 ```bash
-belt app run bria/increase-resolution --input '{
+maku app run bria/increase-resolution --input '{
   "image": "https://small-image.jpg",
   "desired_increase": 4
 }'
@@ -180,7 +180,7 @@ belt app run bria/increase-resolution --input '{
 ### Enhance a Photo
 
 ```bash
-belt app run phota/enhance --input '{
+maku app run phota/enhance --input '{
   "image": "https://dim-phone-photo.jpg",
   "output_format": "jpg"
 }'
@@ -191,7 +191,7 @@ belt app run phota/enhance --input '{
 ### Cutout
 
 ```bash
-belt app run bria/product-cutout --input '{
+maku app run bria/product-cutout --input '{
   "image": "https://sneaker-photo.jpg"
 }'
 ```
@@ -199,7 +199,7 @@ belt app run bria/product-cutout --input '{
 ### Packshot on White
 
 ```bash
-belt app run bria/product-packshot --input '{
+maku app run bria/product-packshot --input '{
   "image": "https://sneaker-photo.jpg",
   "background_color": "#FFFFFF"
 }'
@@ -208,7 +208,7 @@ belt app run bria/product-packshot --input '{
 ### Floating Shadow
 
 ```bash
-belt app run bria/product-shadow --input '{
+maku app run bria/product-shadow --input '{
   "image": "https://sneaker-cutout.png",
   "shadow_type": "float",
   "shadow_intensity": 40
@@ -219,16 +219,16 @@ belt app run bria/product-shadow --input '{
 
 ```bash
 # 1. Cut out the product
-belt app run bria/product-cutout --input '{"image": "https://raw-product.jpg"}'
+maku app run bria/product-cutout --input '{"image": "https://raw-product.jpg"}'
 
 # 2. Add a natural drop shadow
-belt app run bria/product-shadow --input '{
+maku app run bria/product-shadow --input '{
   "image": "<cutout-url-from-step-1>",
   "shadow_type": "regular"
 }'
 
 # 3. Upscale for zoom views
-belt app run bria/increase-resolution --input '{
+maku app run bria/increase-resolution --input '{
   "image": "<url-from-step-2>",
   "desired_increase": 2
 }'
@@ -250,11 +250,11 @@ belt app run bria/increase-resolution --input '{
 | `phota/edit` | $0.09/image standard, $0.18/image 4K |
 | `phota/enhance` | $0.13/image |
 
-Check any app with `belt app pricing <app-id>`.
+Check any app with `maku app pricing <app-id>`.
 
 ## Tips
 
-- Get the full input schema for any app: `belt app sample <app-id>`
+- Get the full input schema for any app: `maku app sample <app-id>`
 - `bria/replace-background` prompts work best in English at 50-110 words.
 - `bria/expand` without `aspect_ratio` needs `canvas_size`, `original_image_size` and `original_image_location`.
 - Pass a seed (`seed` on Bria apps) to reproduce a result.
@@ -279,7 +279,7 @@ npx skills add inference-sh/skills@ai-product-photography
 npx skills add inference-sh/skills@product-photography
 ```
 
-Browse all image apps: `belt app list --category image`
+Browse all image apps: `maku app list --category image`
 
 ## Documentation
 

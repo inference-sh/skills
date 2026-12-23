@@ -1,10 +1,10 @@
 ---
 name: video-enhancement
 description: "Upscale, restore, denoise, interpolate and edit existing videos via inference.sh CLI. Models: Topaz Proteus, Starlight, Astra, Nyx denoise, Apollo/Chronos/Aion frame interpolation, Themis deblur, colorization, Hyperion SDR to HDR, RIFE, Bria video upscale, background removal, green screen, background replacement, video eraser, Pruna P-Video-Upscale. Use for: upscale video to 1080p/4K/8K, restore old or compressed footage, deinterlace, remove noise and grain, slow motion, 60fps conversion, colorize black and white video, remove or replace video background, erase objects from video. Triggers: video upscale, upscale video, video upscaler, 4k video, enhance video, video enhancement, restore video, topaz video, topaz video ai, proteus, starlight, astra, denoise video, video noise reduction, deinterlace, frame interpolation, slow motion, increase fps, 60fps, rife, colorize video, sdr to hdr, deblur video, video background removal, green screen video, replace video background, video eraser"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Video Enhancement
 
@@ -12,12 +12,12 @@ Improve existing videos via [inference.sh](https://inference.sh) CLI: upscale, r
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run pruna/p-video-upscale --input '{
+maku app run pruna/p-video-upscale --input '{
   "video": "https://your-video.mp4",
   "target": "4k"
 }'
@@ -65,7 +65,7 @@ belt app run pruna/p-video-upscale --input '{
 |-----|--------|----------|---------|
 | Bria Video Eraser | `bria/video-eraser` | Erase regions defined by a mask video; max 5s, 750p | $0.02/s |
 
-Topaz apps bill in Topaz credits. Check any app with `belt app pricing <app-id>` and estimate a run with `belt app run <app-id> --estimate --input '{...}'`.
+Topaz apps bill in Topaz credits. Check any app with `maku app pricing <app-id>` and estimate a run with `maku app run <app-id> --estimate --input '{...}'`.
 
 ## Proteus vs Starlight vs Astra
 
@@ -84,7 +84,7 @@ Topaz apps bill in Topaz credits. Check any app with `belt app pricing <app-id>`
 ### Topaz Proteus
 
 ```bash
-belt app run topaz/proteus --input '{
+maku app run topaz/proteus --input '{
   "video": "https://old-footage.mp4",
   "model": "proteus",
   "scale": 2,
@@ -99,7 +99,7 @@ Models: `proteus` (general), `proteus-natural` (natural look), `rhea` (detail-ri
 Deinterlace an old broadcast:
 
 ```bash
-belt app run topaz/proteus --input '{
+maku app run topaz/proteus --input '{
   "video": "https://tv-recording.mp4",
   "model": "dione-tv",
   "video_type": "interlaced",
@@ -112,7 +112,7 @@ belt app run topaz/proteus --input '{
 ### Topaz Starlight
 
 ```bash
-belt app run topaz/starlight --input '{
+maku app run topaz/starlight --input '{
   "video": "https://low-res.mp4",
   "model": "precise-2.5",
   "scale": 2
@@ -124,7 +124,7 @@ Models: `precise-2.5` (best quality, default), `hq`, `mini` (lightweight), `shar
 ### Topaz Astra
 
 ```bash
-belt app run topaz/astra --input '{
+maku app run topaz/astra --input '{
   "video": "https://clip.mp4",
   "scale": 2,
   "prompt": "crisp details, natural skin texture, sharp foliage",
@@ -139,13 +139,13 @@ belt app run topaz/astra --input '{
 
 ```bash
 # Topaz Video Upscale: Topaz model codes (prob-4 default, pnat-1, rhea-1, ahq-12, gcg-5, iris-3, ...)
-belt app run topaz/video-upscale --input '{"video": "https://clip.mp4", "model": "prob-4", "scale": 2}'
+maku app run topaz/video-upscale --input '{"video": "https://clip.mp4", "model": "prob-4", "scale": 2}'
 
 # Fal Topaz Upscaler: target_fps 16-60; H265 output unless H264_output is true
-belt app run falai/topaz-video-upscaler --input '{"video": "https://clip.mp4", "upscale_factor": 2, "target_fps": 60, "H264_output": true}'
+maku app run falai/topaz-video-upscaler --input '{"video": "https://clip.mp4", "upscale_factor": 2, "target_fps": 60, "H264_output": true}'
 
 # Bria: desired_increase 2 or 4 (required), max 60s input, output up to 8K
-belt app run bria/video-increase-resolution --input '{"video_url": "https://clip.mp4", "desired_increase": 4}'
+maku app run bria/video-increase-resolution --input '{"video_url": "https://clip.mp4", "desired_increase": 4}'
 ```
 
 `topaz/video-upscale` uses capitalized enums (`video_type`: `Progressive`; `focus_fix_level`: `None`). Prefer `topaz/proteus` for readable model names.
@@ -153,7 +153,7 @@ belt app run bria/video-increase-resolution --input '{"video_url": "https://clip
 ### Topaz Denoise
 
 ```bash
-belt app run topaz/denoise --input '{
+maku app run topaz/denoise --input '{
   "video": "https://noisy-night.mp4",
   "model": "nyx-xl",
   "noise": 0.5,
@@ -166,9 +166,9 @@ Models: `nyx` (balanced), `nyx-high-fidelity` (detail preservation), `nyx-xl` (h
 ### Deblur, Colorize, SDR to HDR
 
 ```bash
-belt app run topaz/video-utilities --input '{"video": "https://shaky.mp4", "model": "themis-2"}'      # motion deblur
-belt app run topaz/video-utilities --input '{"video": "https://bw-film.mp4", "model": "colorization"}' # b&w to color
-belt app run topaz/video-utilities --input '{"video": "https://sdr.mp4", "model": "hyperion-2"}'    # SDR to HDR
+maku app run topaz/video-utilities --input '{"video": "https://shaky.mp4", "model": "themis-2"}'      # motion deblur
+maku app run topaz/video-utilities --input '{"video": "https://bw-film.mp4", "model": "colorization"}' # b&w to color
+maku app run topaz/video-utilities --input '{"video": "https://sdr.mp4", "model": "hyperion-2"}'    # SDR to HDR
 ```
 
 The enhancement sliders and `video_type`/`focus_fix` apply to `themis-2` only.
@@ -177,21 +177,21 @@ The enhancement sliders and `video_type`/`focus_fix` apply to `themis-2` only.
 
 ```bash
 # 60fps with Topaz Apollo
-belt app run topaz/frame-interpolation --input '{
+maku app run topaz/frame-interpolation --input '{
   "video": "https://24fps.mp4",
   "model": "apollo",
   "target_fps": 60
 }'
 
 # 4x slow motion, large motion model
-belt app run topaz/frame-interpolation --input '{
+maku app run topaz/frame-interpolation --input '{
   "video": "https://action.mp4",
   "model": "aion",
   "slowmo": 4
 }'
 
 # RIFE to 60fps, quality mode
-belt app run infsh/rife-video-interpolation --input '{
+maku app run infsh/rife-video-interpolation --input '{
   "video": "https://clip.mp4",
   "target_fps": 60,
   "fast_mode": false
@@ -204,19 +204,19 @@ Topaz models: `apollo` (best quality), `apollo-fast`, `chronos` (optical flow), 
 
 ```bash
 # Transparent background
-belt app run bria/video-rmbg --input '{
+maku app run bria/video-rmbg --input '{
   "video_url": "https://talking.mp4",
   "background_color": "Transparent"
 }'
 
 # Green screen for editing
-belt app run bria/video-green-screen --input '{
+maku app run bria/video-green-screen --input '{
   "video_url": "https://talking.mp4",
   "green_shade": "chroma_green"
 }'
 
 # Replace with an image or video
-belt app run bria/video-replace-background --input '{
+maku app run bria/video-replace-background --input '{
   "video_url": "https://talking.mp4",
   "background_url": "https://office-background.jpg"
 }'
@@ -229,7 +229,7 @@ belt app run bria/video-replace-background --input '{
 ### Erase Objects
 
 ```bash
-belt app run bria/video-eraser --input '{
+maku app run bria/video-eraser --input '{
   "video_url": "https://clip-5s.mp4",
   "mask_url": "https://mask-video.mp4"
 }'
@@ -245,20 +245,20 @@ Bria output presets (`output_container_and_codec`): `mp4_h264` (default), `mp4_h
 
 ```bash
 # 1. Remove noise and compression artifacts
-belt app run topaz/denoise --input '{"video": "https://vhs-transfer.mp4", "model": "nyx-high-fidelity"}' -o step1.json
+maku app run topaz/denoise --input '{"video": "https://vhs-transfer.mp4", "model": "nyx-high-fidelity"}' -o step1.json
 
 # 2. Deinterlace and upscale
-belt app run topaz/proteus --input '{"video": "<video-url-from-step-1>", "model": "dione-tv", "video_type": "interlaced", "scale": 2}' -o step2.json
+maku app run topaz/proteus --input '{"video": "<video-url-from-step-1>", "model": "dione-tv", "video_type": "interlaced", "scale": 2}' -o step2.json
 
 # 3. Smooth to 60fps
-belt app run topaz/frame-interpolation --input '{"video": "<video-url-from-step-2>", "target_fps": 60}'
+maku app run topaz/frame-interpolation --input '{"video": "<video-url-from-step-2>", "target_fps": 60}'
 ```
 
 ### Upscale AI-Generated Video
 
 ```bash
 # 1. Generate a 720p clip (see ai-video-generation skill), then:
-belt app run pruna/p-video-upscale --input '{
+maku app run pruna/p-video-upscale --input '{
   "video": "<generated-video-url>",
   "target": "4k",
   "fps": 60
@@ -291,7 +291,7 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@ai-avatar-video
 ```
 
-Browse all video apps: `belt app list --category video`
+Browse all video apps: `maku app list --category video`
 
 ## Documentation
 

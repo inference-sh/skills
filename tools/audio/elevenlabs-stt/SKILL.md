@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-stt
 description: "ElevenLabs speech-to-text with Scribe models and forced alignment via inference.sh CLI. Models: Scribe v1/v2 (98%+ accuracy, 90+ languages). Capabilities: transcription, speaker diarization, audio event tagging, word-level timestamps, forced alignment, subtitle generation. Use for: meeting transcription, subtitles, podcast transcripts, lip-sync timing, karaoke. Triggers: elevenlabs stt, elevenlabs transcription, scribe, elevenlabs speech to text, forced alignment, word alignment, subtitle timing, diarization, speaker identification, audio event detection, eleven labs transcribe"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Speech-to-Text
 
@@ -14,13 +14,13 @@ High-accuracy transcription with Scribe models via [inference.sh](https://infere
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Transcribe audio
-belt app run elevenlabs/stt --input '{"audio": "https://audio.mp3"}'
+maku app run elevenlabs/stt --input '{"audio": "https://audio.mp3"}'
 ```
 
 
@@ -39,13 +39,13 @@ belt app run elevenlabs/stt --input '{"audio": "https://audio.mp3"}'
 ### Basic Transcription
 
 ```bash
-belt app run elevenlabs/stt --input '{"audio": "https://meeting-recording.mp3"}'
+maku app run elevenlabs/stt --input '{"audio": "https://meeting-recording.mp3"}'
 ```
 
 ### With Speaker Identification
 
 ```bash
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "https://meeting.mp3",
   "diarize": true
 }'
@@ -56,7 +56,7 @@ belt app run elevenlabs/stt --input '{
 Detect laughter, applause, music, and other non-speech events:
 
 ```bash
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "https://podcast.mp3",
   "tag_audio_events": true
 }'
@@ -65,7 +65,7 @@ belt app run elevenlabs/stt --input '{
 ### Specify Language
 
 ```bash
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "https://spanish-audio.mp3",
   "language_code": "spa"
 }'
@@ -74,7 +74,7 @@ belt app run elevenlabs/stt --input '{
 ### Full Options
 
 ```bash
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "https://conference.mp3",
   "model": "scribe_v2",
   "diarize": true,
@@ -88,7 +88,7 @@ belt app run elevenlabs/stt --input '{
 Get precise word-level and character-level timestamps by aligning known text to audio. Useful for subtitles, lip-sync, and karaoke.
 
 ```bash
-belt app run elevenlabs/forced-alignment --input '{
+maku app run elevenlabs/forced-alignment --input '{
   "audio": "https://narration.mp3",
   "text": "This is the exact text spoken in the audio file."
 }'
@@ -118,18 +118,18 @@ belt app run elevenlabs/forced-alignment --input '{
 
 ```bash
 # 1. Extract the audio track (Scribe takes audio files, not video)
-belt app run infsh/video-audio-extractor --input '{
+maku app run infsh/video-audio-extractor --input '{
   "video_file": "https://video.mp4"
 }' > audio.json
 
 # 2. Transcribe it
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "<audio_file-from-step-1>",
   "diarize": true
 }' > transcript.json
 
 # 3. Build caption segments (start, end, text) from the word timestamps in step 2
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "https://video.mp4",
   "segments": [{"start": 0.0, "end": 2.5, "text": "<text-from-step-2>"}]
 }'
@@ -164,4 +164,4 @@ npx skills add inference-sh/skills@speech-to-text
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

@@ -1,10 +1,10 @@
 ---
 name: cloud-sandbox
-description: "Spin up isolated cloud Linux sandboxes (Ubuntu 24.04 VMs) for AI agents via inference.sh belt CLI. Run untrusted or long-running code off your machine, copy files in and out, serve a dev server on a private HTTPS URL, snapshot and fork environments for parallel agents. Pre-installed: Python 3.12, Node 24, git, curl, uv, belt. Use for: running agent-written code safely, build and test jobs, preview deployments, parallel experiments, reproducible dev boxes, running commands in your own isolated sandbox. Triggers: sandbox, cloud sandbox, code sandbox, remote shell, isolated environment, run code safely, ephemeral VM, dev box, e2b alternative, daytona alternative, modal sandbox alternative, preview url, expose port, fork environment, snapshot vm, agent sandbox"
-allowed-tools: Bash(belt *), Bash(tar *)
+description: "Spin up isolated cloud Linux sandboxes (Ubuntu 24.04 VMs) for AI agents via inference.sh maku CLI. Run untrusted or long-running code off your machine, copy files in and out, serve a dev server on a private HTTPS URL, snapshot and fork environments for parallel agents. Pre-installed: Python 3.12, Node 24, git, curl, uv, maku. Use for: running agent-written code safely, build and test jobs, preview deployments, parallel experiments, reproducible dev boxes, running commands in your own isolated sandbox. Triggers: sandbox, cloud sandbox, code sandbox, remote shell, isolated environment, run code safely, ephemeral VM, dev box, e2b alternative, daytona alternative, modal sandbox alternative, preview url, expose port, fork environment, snapshot vm, agent sandbox"
+allowed-tools: Bash(maku *), Bash(tar *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Cloud Sandbox
 
@@ -27,14 +27,14 @@ Sandboxes are disposable VMs in the user's own inference.sh account. They are is
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt sandbox create dev --wait
-belt sandbox exec dev -- uname -a
-belt sandbox delete dev   # after the user confirms
+maku sandbox create dev --wait
+maku sandbox exec dev -- uname -a
+maku sandbox delete dev   # after the user confirms
 ```
 
 ## The Box
@@ -45,44 +45,44 @@ belt sandbox delete dev   # after the user confirms
 | User / home | `agent` / `/home/agent` |
 | Default size | 2 vCPUs, 4 GiB RAM, 10 GiB disk |
 | Largest size | 16 vCPUs, 32 GiB RAM, 50 GiB disk (plan-dependent) |
-| Pre-installed | Python 3.12, Node 24, git, curl, uv, pip3, belt |
+| Pre-installed | Python 3.12, Node 24, git, curl, uv, pip3, maku |
 | Idle stop | 30m by default (`--idle-timeout`, 1m to 720h, `0` never) |
 | Stopped disk kept | 7 days |
 
 Check what your plan allows:
 
 ```bash
-belt sandbox limits
+maku sandbox limits
 ```
 
 ## Lifecycle
 
 ```bash
 # Bigger box that stops after 2h unused
-belt sandbox create build --vcpus 4 --memory 8192 --disk 30720 --idle-timeout 2h --wait
+maku sandbox create build --vcpus 4 --memory 8192 --disk 30720 --idle-timeout 2h --wait
 
-belt sandbox list
-belt sandbox get build
+maku sandbox list
+maku sandbox get build
 
-belt sandbox stop build            # keeps the disk; asks to confirm
-belt sandbox start build --wait    # same disk, same remote
-belt sandbox delete build          # removes the disk; confirm with the user first
+maku sandbox stop build            # keeps the disk; asks to confirm
+maku sandbox start build --wait    # same disk, same remote
+maku sandbox delete build          # removes the disk; confirm with the user first
 ```
 
 ## Run Commands
 
-`exec` runs the command directly, not through a shell. Wrap pipes, `&&` and `cd` in `bash -c`. belt exits with the command's exit code.
+`exec` runs the command directly, not through a shell. Wrap pipes, `&&` and `cd` in `bash -c`. `maku` exits with the command's exit code.
 
 ```bash
-belt sandbox exec dev -- python3 --version
-belt sandbox exec dev --cwd /home/agent/app --env CI=1 -- bash -c "npm ci && npm test"
-belt sandbox exec dev --timeout 600 -- ./long-job.sh
+maku sandbox exec dev -- python3 --version
+maku sandbox exec dev --cwd /home/agent/app --env CI=1 -- bash -c "npm ci && npm test"
+maku sandbox exec dev --timeout 600 -- ./long-job.sh
 ```
 
 Interactive shell:
 
 ```bash
-belt sandbox shell dev
+maku sandbox shell dev
 ```
 
 ## Copy Files
@@ -90,19 +90,19 @@ belt sandbox shell dev
 The sandbox side is `<name>:<absolute path>`. `-` is stdin or stdout. Up to 5 GiB per file.
 
 ```bash
-belt sandbox cp ./main.py dev:/home/agent/
-belt sandbox cp ./data.tar.gz dev:/home/agent/data.tar.gz
-belt sandbox cp dev:/home/agent/out.log ./out.log
-belt sandbox cp dev:/home/agent/result.json -
-belt sandbox files dev:/home/agent
+maku sandbox cp ./main.py dev:/home/agent/
+maku sandbox cp ./data.tar.gz dev:/home/agent/data.tar.gz
+maku sandbox cp dev:/home/agent/out.log ./out.log
+maku sandbox cp dev:/home/agent/result.json -
+maku sandbox files dev:/home/agent
 ```
 
 Copy a whole project as a tarball:
 
 ```bash
 tar czf app.tgz --exclude node_modules --exclude .git .
-belt sandbox cp app.tgz dev:/home/agent/
-belt sandbox exec dev --cwd /home/agent -- bash -c "mkdir -p app && tar xzf app.tgz -C app"
+maku sandbox cp app.tgz dev:/home/agent/
+maku sandbox exec dev --cwd /home/agent -- bash -c "mkdir -p app && tar xzf app.tgz -C app"
 ```
 
 ## Serve a Port
@@ -116,21 +116,21 @@ To check a port yourself, use a tunnel or `curl` inside the box. Neither needs t
 Start background servers with `setsid -f` and redirected output. A plain `&` keeps `exec` attached, and the server dies when `exec` ends.
 
 ```bash
-belt sandbox exec dev --cwd /home/agent/app -- bash -c \
+maku sandbox exec dev --cwd /home/agent/app -- bash -c \
   "setsid -f python3 -m http.server 8080 </dev/null >/tmp/server.log 2>&1"
 
 # Check it yourself, no token involved
-belt sandbox exec dev -- curl -s localhost:8080/
-belt sandbox tunnel dev 8080 --listen 127.0.0.1:8080   # then open http://127.0.0.1:8080
+maku sandbox exec dev -- curl -s localhost:8080/
+maku sandbox tunnel dev 8080 --listen 127.0.0.1:8080   # then open http://127.0.0.1:8080
 
 # Share with the user: the tokenized URL goes to a file in their home, not to your context. Do not cat it.
-belt sandbox ports open dev 8080 > ~/sandbox-url.txt 2>&1
+maku sandbox ports open dev 8080 > ~/sandbox-url.txt 2>&1
 
-belt sandbox ports list dev        # shows ports without tokens
-belt sandbox ports close dev 8080  # revokes the link
+maku sandbox ports list dev        # shows ports without tokens
+maku sandbox ports close dev 8080  # revokes the link
 ```
 
-Only with the user's go: `belt sandbox ports open dev 8080 --public` serves the port to anyone with the URL.
+Only with the user's go: `maku sandbox ports open dev 8080 --public` serves the port to anyone with the URL.
 
 ## Snapshot and Fork
 
@@ -138,69 +138,69 @@ Both need a stopped sandbox.
 
 ```bash
 # Set up once, then save the disk
-belt sandbox exec base -- bash -c "pip install pandas torch"
-belt sandbox stop base
-belt sandbox snapshot base --name py-ml
+maku sandbox exec base -- bash -c "pip install pandas torch"
+maku sandbox stop base
+maku sandbox snapshot base --name py-ml
 
-belt sandbox snapshots
-belt sandbox create job1 --from <snapshot-id> --wait
+maku sandbox snapshots
+maku sandbox create job1 --from <snapshot-id> --wait
 
 # Or make up to 20 copies in one step: try-1 .. try-5
-belt sandbox fork base --name try --count 5
+maku sandbox fork base --name try --count 5
 ```
 
 ## Give the Box Access
 
-Without scopes, the box only runs its own commands. Scopes let `belt` inside it call inference.sh, billed to the user. Ask the user before granting any scope or login, and grant the fewest that work.
+Without scopes, the box only runs its own commands. Scopes let `maku` inside it call inference.sh, billed to the user. Ask the user before granting any scope or login, and grant the fewest that work.
 
 ```bash
-belt sandbox scopes   # list what a sandbox may hold
-belt sandbox create worker --scopes apps:execute --wait   # minimum scope, user-approved
-belt sandbox exec worker -- belt app run infsh/python-executor --input '{"code":"print(1)"}'
+maku sandbox scopes   # list what a sandbox may hold
+maku sandbox create worker --scopes apps:execute --wait   # minimum scope, user-approved
+maku sandbox exec worker -- maku app run infsh/python-executor --input '{"code":"print(1)"}'
 ```
 
 Provider logins (for example GitHub) never reach the box as values. The egress gateway adds the login to the box's requests to that provider's hosts, so code in the box cannot read or leak it.
 
 ```bash
-belt sandbox create ci --credential github-app:ask --wait   # given on first use, after the user approves
-belt sandbox credentials add ci github-app --ask            # same, for a box that already exists
-belt sandbox credentials list ci                            # logins and open asks
-belt sandbox credentials approve ci github-app              # the user runs this; never approve the box's own ask
-belt sandbox credentials deny ci github-app                 # the user's refusal
-belt sandbox credentials revoke ci github-app               # end the login when the job is done
+maku sandbox create ci --credential github-app:ask --wait   # given on first use, after the user approves
+maku sandbox credentials add ci github-app --ask            # same, for a box that already exists
+maku sandbox credentials list ci                            # logins and open asks
+maku sandbox credentials approve ci github-app              # the user runs this; never approve the box's own ask
+maku sandbox credentials deny ci github-app                 # the user's refusal
+maku sandbox credentials revoke ci github-app               # end the login when the job is done
 ```
 
-Inside the box, `belt sandbox credentials request <provider>` asks the owner for a login and grants nothing by itself. `belt sandbox env` prints the placeholder variables for shells not started by `exec`.
+Inside the box, `maku sandbox credentials request <provider>` asks the owner for a login and grants nothing by itself. `maku sandbox env` prints the placeholder variables for shells not started by `exec`.
 
 ## Patterns
 
 **Run agent-written code safely**
 
 ```bash
-belt sandbox create scratch --idle-timeout 15m --wait
-belt sandbox cp ./generated.py scratch:/home/agent/
-belt sandbox exec scratch --timeout 120 -- python3 /home/agent/generated.py
-belt sandbox stop scratch          # stops on its own after 15m idle anyway
+maku sandbox create scratch --idle-timeout 15m --wait
+maku sandbox cp ./generated.py scratch:/home/agent/
+maku sandbox exec scratch --timeout 120 -- python3 /home/agent/generated.py
+maku sandbox stop scratch          # stops on its own after 15m idle anyway
 ```
 
 **Preview a web app**
 
 ```bash
-belt sandbox create preview --wait
+maku sandbox create preview --wait
 tar czf app.tgz --exclude node_modules --exclude .git .
-belt sandbox cp app.tgz preview:/home/agent/
-belt sandbox exec preview --cwd /home/agent -- bash -c \
+maku sandbox cp app.tgz preview:/home/agent/
+maku sandbox exec preview --cwd /home/agent -- bash -c \
   "mkdir -p app && tar xzf app.tgz -C app && cd app && npm ci && setsid -f npm run dev -- --host 0.0.0.0 --port 3000 </dev/null >/tmp/dev.log 2>&1"
-belt sandbox ports open preview 3000 > ~/sandbox-url.txt 2>&1   # tell the user the link is in ~/sandbox-url.txt
+maku sandbox ports open preview 3000 > ~/sandbox-url.txt 2>&1   # tell the user the link is in ~/sandbox-url.txt
 ```
 
 **Parallel experiments**
 
 ```bash
-belt sandbox stop base
-belt sandbox fork base --name exp --count 4
+maku sandbox stop base
+maku sandbox fork base --name exp --count 4
 for i in 1 2 3 4; do
-  belt sandbox exec exp-$i -- python3 train.py --seed $i > run-$i.log &
+  maku sandbox exec exp-$i -- python3 train.py --seed $i > run-$i.log &
 done
 wait
 ```
@@ -208,10 +208,10 @@ wait
 ## Gotchas
 
 - Home is `/home/agent`. Paths under `/home/user` fail.
-- `exec` has no shell. `belt sandbox exec dev -- cd app && make` runs `make` locally.
+- `exec` has no shell. `maku sandbox exec dev -- cd app && make` runs `make` locally.
 - Background jobs need `setsid -f ... </dev/null >log 2>&1`.
 - `snapshot` and `fork` refuse a running sandbox. Stop it first.
-- Idle time counts `exec`, `shell` and `keepalive` only. Use `belt sandbox keepalive dev` during long work started earlier.
+- Idle time counts `exec`, `shell` and `keepalive` only. Use `maku sandbox keepalive dev` during long work started earlier.
 - `upgrade-image` moves to a new empty disk. Copy files out first, and confirm with the user.
 - Private port URLs carry a token. Keep them out of your context and out of shared places.
 

@@ -1,10 +1,10 @@
 ---
 name: ai-voice-cloning
 description: "AI voice generation, text-to-speech, and voice synthesis via inference.sh CLI. Models: Inworld TTS-2 (100+ languages, emotion/non-verbal steering), Inworld TTS 1.5 (ultra-low latency), ElevenLabs Eleven v4 (22+ premium voices, 90+ languages, audio tags), Kokoro TTS, DIA, Chatterbox, Higgs, VibeVoice for natural speech. Capabilities: multiple voices, emotions, accents, long-form narration, conversation, voice transformation, delivery mode control, character voices. Use for: voiceovers, audiobooks, podcasts, video narration, accessibility, gaming NPCs, avatar audio, UGC. Triggers: voice cloning, tts, text to speech, ai voice, voice generation, voice synthesis, voice over, narration, speech synthesis, ai narrator, elevenlabs, eleven labs, eleven v4, natural voice, realistic speech, voice ai, voice changer, inworld, inworld tts, character voice, npc voice"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Voice Generation
 
@@ -14,13 +14,13 @@ Generate natural AI voices via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate speech
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Hello! This is an AI-generated voice that sounds natural and engaging.",
   "voice": "af_sarah"
 }'
@@ -70,14 +70,14 @@ Inworld TTS-2 is purpose-built for character voices, gaming, and expressive spee
 
 ```bash
 # Expressive character voice with emotion steering
-belt app run inworld/text-to-speech-2 --input '{
+maku app run inworld/text-to-speech-2 --input '{
   "text": "[excited] Oh wow, you actually found the ancient artifact! [gasp] I cannot believe it... [whisper] We need to keep this between us.",
   "voice_id": "Sarah",
   "delivery_mode": "CREATIVE"
 }'
 
 # Calm narrator with stable delivery
-belt app run inworld/text-to-speech-2 --input '{
+maku app run inworld/text-to-speech-2 --input '{
   "text": "The sun set behind the mountains, casting long shadows across the valley. A new chapter was about to begin.",
   "voice_id": "Sarah",
   "delivery_mode": "STABLE"
@@ -94,7 +94,7 @@ belt app run inworld/text-to-speech-2 --input '{
 
 ```bash
 # Ultra-fast response for chatbots & game NPCs (~120ms)
-belt app run inworld/text-to-speech-1-5-mini --input '{
+maku app run inworld/text-to-speech-1-5-mini --input '{
   "text": "Welcome, traveler. What brings you to our village?",
   "voice_id": "Clive",
   "speaking_rate": 0.9
@@ -106,7 +106,7 @@ belt app run inworld/text-to-speech-1-5-mini --input '{
 ### Professional Narration
 
 ```bash
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Welcome to our quarterly earnings call. Today we will discuss the financial performance and strategic initiatives for the past quarter.",
   "voice": "am_michael",
   "speed": 1.0
@@ -116,7 +116,7 @@ belt app run falai/kokoro-tts --input '{
 ### Conversational Style
 
 ```bash
-belt app run infsh/dia-tts --input '{
+maku app run infsh/dia-tts --input '{
   "text": "[S1] Hey, so I was thinking about that project we discussed. What if we tried a different approach?"
 }'
 ```
@@ -124,7 +124,7 @@ belt app run infsh/dia-tts --input '{
 ### Audiobook Narration
 
 ```bash
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Chapter One. The morning mist hung low over the valley as Sarah made her way down the winding path. She had been walking for hours.",
   "voice": "bf_emma",
   "language": "british-english",
@@ -135,7 +135,7 @@ belt app run falai/kokoro-tts --input '{
 ### Video Voiceover
 
 ```bash
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Introducing the next generation of productivity. Work smarter, not harder.",
   "voice": "af_nicole",
   "speed": 1.1
@@ -145,7 +145,7 @@ belt app run falai/kokoro-tts --input '{
 ### Podcast Host
 
 ```bash
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Welcome back to Tech Talk! Im your host, and today we are diving deep into the world of artificial intelligence.",
   "voice": "am_adam"
 }'
@@ -156,13 +156,13 @@ belt app run falai/kokoro-tts --input '{
 ```bash
 # Generate dialogue between two speakers
 # Speaker 1
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Have you seen the latest AI developments? Its incredible how fast things are moving.",
   "voice": "am_michael"
 }' > speaker1.json
 
 # Speaker 2
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "I know, right? Just last week I tried that new image generator and was blown away.",
   "voice": "af_sarah"
 }' > speaker2.json
@@ -185,14 +185,14 @@ TEXT="Your very long text here..."
 
 # Split and generate
 # Chunk 1
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<chunk-1>",
   "voice": "bf_emma",
   "language": "british-english"
 }' > chunk1.json
 
 # Chunk 2
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<chunk-2>",
   "voice": "bf_emma",
   "language": "british-english"
@@ -210,13 +210,13 @@ ffmpeg -i chunk1.mp3 -i chunk2.mp3 -filter_complex "acrossfade=d=0.1" narration.
 
 ```bash
 # 1. Generate voiceover
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "This stunning footage shows the beauty of nature in its purest form.",
   "voice": "am_michael"
 }' > voiceover.json
 
 # 2. Merge with video
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "https://your-video.mp4",
   "audio_file": "<voiceover-url>"
 }'
@@ -226,13 +226,13 @@ belt app run infsh/video-audio-merger --input '{
 
 ```bash
 # 1. Generate speech
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Hi, Im excited to share some updates with you today.",
   "voice": "af_sarah"
 }' > speech.json
 
 # 2. Animate with avatar
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://portrait.jpg",
   "audio": "<speech-url>"
 }'
@@ -250,7 +250,7 @@ belt app run bytedance/omnihuman-1-5 --input '{
 
 ```bash
 # Slow narration
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Take a deep breath. Let yourself relax.",
   "voice": "bf_emma",
   "language": "british-english",
@@ -272,7 +272,7 @@ Use punctuation to control speech rhythm:
 | `-` | Quick break |
 
 ```bash
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Wait... Did you hear that? Something is coming. Something big!",
   "voice": "am_adam"
 }'
@@ -322,5 +322,5 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse audio apps: `belt app list --category audio`
+Browse audio apps: `maku app list --category audio`
 

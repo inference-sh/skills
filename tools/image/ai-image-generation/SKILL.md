@@ -1,10 +1,10 @@
 ---
 name: ai-image-generation
 description: "Generate AI images with GPT-Image-2.6, FLUX, Gemini, Grok, Seedream, Reve and 50+ models via inference.sh CLI. Models: GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst, FLUX Dev LoRA, FLUX.2 Klein LoRA, Nano Banana 2.1, Gemini 3 Pro Image, Grok Imagine 2.0, Seedream 5.5, Reve, ImagineArt. Capabilities: text-to-image, image-to-image, inpainting, LoRA, image editing, upscaling, text rendering. Use for: AI art, product mockups, concept art, social media graphics, marketing visuals, illustrations. Triggers: flux, image generation, ai image, text to image, stable diffusion, generate image, ai art, midjourney alternative, dall-e alternative, text2img, t2i, image generator, ai picture, create image with ai, generative ai, ai illustration, grok image, gemini image, gpt image, openai image, chatgpt image"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Image Generation
 
@@ -14,13 +14,13 @@ Generate images with 50+ AI models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate an image with FLUX
-belt app run falai/flux-dev-lora --input '{"prompt": "a cat astronaut in space"}'
+maku app run falai/flux-dev-lora --input '{"prompt": "a cat astronaut in space"}'
 ```
 
 
@@ -47,7 +47,7 @@ belt app run falai/flux-dev-lora --input '{"prompt": "a cat astronaut in space"}
 ## Browse All Image Apps
 
 ```bash
-belt app list --category image
+maku app list --category image
 ```
 
 ## Examples
@@ -55,7 +55,7 @@ belt app list --category image
 ### GPT-Image-2.6 Flare
 
 ```bash
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "professional product photo of sneakers, studio lighting",
   "quality": "high"
 }'
@@ -64,7 +64,7 @@ belt app run openai/gpt-image-2-6-flare --input '{
 ### GPT-Image-2.6 Sunburst Editing
 
 ```bash
-belt app run openai/gpt-image-2-6-sunburst --input '{
+maku app run openai/gpt-image-2-6-sunburst --input '{
   "prompt": "change the background to a beach at sunset",
   "images": ["https://your-image.jpg"]
 }'
@@ -73,7 +73,7 @@ belt app run openai/gpt-image-2-6-sunburst --input '{
 ### Text-to-Image with FLUX
 
 ```bash
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "professional product photo of a coffee mug, studio lighting"
 }'
 ```
@@ -81,13 +81,13 @@ belt app run falai/flux-dev-lora --input '{
 ### Fast Generation with FLUX Klein
 
 ```bash
-belt app run falai/flux-2-klein-lora --input '{"prompt": "sunset over mountains"}'
+maku app run falai/flux-2-klein-lora --input '{"prompt": "sunset over mountains"}'
 ```
 
 ### Google Gemini 3 Pro
 
 ```bash
-belt app run google/gemini-3-pro-image --input '{
+maku app run google/gemini-3-pro-image --input '{
   "prompt": "photorealistic landscape with mountains and lake"
 }'
 ```
@@ -95,7 +95,7 @@ belt app run google/gemini-3-pro-image --input '{
 ### Grok Imagine 2.0
 
 ```bash
-belt app run xai/grok-imagine-image-2-0 --input '{
+maku app run xai/grok-imagine-image-2-0 --input '{
   "prompt": "cyberpunk city at night",
   "aspect_ratio": "16:9"
 }'
@@ -104,7 +104,7 @@ belt app run xai/grok-imagine-image-2-0 --input '{
 ### Reve (with Text Rendering)
 
 ```bash
-belt app run falai/reve --input '{
+maku app run falai/reve --input '{
   "prompt": "A poster that says HELLO WORLD in bold letters"
 }'
 ```
@@ -112,7 +112,7 @@ belt app run falai/reve --input '{
 ### Seedream 5.5
 
 ```bash
-belt app run bytedance/seedream-5-5 --input '{
+maku app run bytedance/seedream-5-5 --input '{
   "prompt": "cinematic portrait of a woman, golden hour lighting"
 }'
 ```
@@ -120,13 +120,13 @@ belt app run bytedance/seedream-5-5 --input '{
 ### Image Upscaling
 
 ```bash
-belt app run falai/topaz-image-upscaler --input '{"image": "https://..."}'
+maku app run falai/topaz-image-upscaler --input '{"image": "https://..."}'
 ```
 
 ### Stitch Multiple Images
 
 ```bash
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "https://img1.jpg",
   "image2": "https://img2.jpg",
   "orientation": "horizontal"
@@ -161,7 +161,7 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@ai-avatar-video
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

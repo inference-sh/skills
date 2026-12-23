@@ -108,7 +108,7 @@ credentials:
 ### Available Credentials
 
 ```bash
-belt app credentials list
+maku app credentials list
 ```
 
 | Key | Description |

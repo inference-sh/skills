@@ -1,10 +1,10 @@
 ---
 name: ai-music-generation
 description: "Generate AI music and songs with MiniMax Music, ElevenLabs, Diffrythm, Tencent Song Generation via inference.sh CLI. Models: MiniMax Music 3.0 (up to 5 min, vocals or instrumental), ElevenLabs Music (up to 10 min, commercial license), Diffrythm (fast song generation), Tencent Song Generation (full songs with vocals). Capabilities: text-to-music, song generation, instrumental, lyrics to song, soundtrack creation. Use for: background music, social media content, game soundtracks, podcasts, royalty-free music. Triggers: music generation, ai music, generate song, ai composer, text to music, song generator, create music with ai, suno alternative, udio alternative, ai song, ai soundtrack, generate soundtrack, ai jingle, music ai, beat generator, elevenlabs music, eleven labs music, minimax music"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Music Generation
 
@@ -14,13 +14,13 @@ Generate music and songs via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a song
-belt app run minimax/music-3-0 --input '{"prompt": "upbeat electronic dance track", "is_instrumental": true}'
+maku app run minimax/music-3-0 --input '{"prompt": "upbeat electronic dance track", "is_instrumental": true}'
 ```
 
 
@@ -36,7 +36,7 @@ belt app run minimax/music-3-0 --input '{"prompt": "upbeat electronic dance trac
 ## Browse Audio Apps
 
 ```bash
-belt app list --category audio
+maku app list --category audio
 ```
 
 ## Examples
@@ -44,7 +44,7 @@ belt app list --category audio
 ### Instrumental Track
 
 ```bash
-belt app run minimax/music-3-0 --input '{
+maku app run minimax/music-3-0 --input '{
   "prompt": "cinematic orchestral soundtrack, epic and dramatic",
   "is_instrumental": true
 }'
@@ -53,7 +53,7 @@ belt app run minimax/music-3-0 --input '{
 ### Song with Vocals
 
 ```bash
-belt app sample infsh/tencent-song-generation --save input.json
+maku app sample infsh/tencent-song-generation --save input.json
 
 # Edit input.json:
 # {
@@ -61,13 +61,13 @@ belt app sample infsh/tencent-song-generation --save input.json
 #   "lyrics": "Walking on the beach with you..."
 # }
 
-belt app run infsh/tencent-song-generation --input input.json
+maku app run infsh/tencent-song-generation --input input.json
 ```
 
 ### Background Music for Video
 
 ```bash
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "calm lo-fi hip hop beat, study music, relaxing",
   "duration_seconds": 60
 }'
@@ -76,7 +76,7 @@ belt app run elevenlabs/music --input '{
 ### Podcast Intro
 
 ```bash
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "short podcast intro jingle, professional, tech themed",
   "duration_seconds": 10
 }'
@@ -85,7 +85,7 @@ belt app run elevenlabs/music --input '{
 ### Game Soundtrack
 
 ```bash
-belt app run infsh/diffrythm --input '{
+maku app run infsh/diffrythm --input '{
   "style_prompt": "retro 8-bit video game music, adventure theme, chiptune",
   "lyrics": "[00:00.00]Press start, the quest begins\n[00:05.00]Pixel heroes, let the journey in"
 }'
@@ -132,7 +132,7 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@speech-to-text
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

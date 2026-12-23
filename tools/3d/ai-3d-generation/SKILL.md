@@ -1,10 +1,10 @@
 ---
 name: ai-3d-generation
 description: "Generate 3D models, rig characters and create PBR materials via inference.sh CLI. Models: Tripo 3.1, Meshy 7.1, Hunyuan 3D 3.1, Rodin Gen-2.5, HunyuanImage-to-3D 2, Rodin 3D Generator. Rigging: Tripo Auto Rig, Hunyuan 3D Auto Rigging, TokenRig. Materials: PATINA text-to-material, image-to-material, extract-material. Capabilities: text-to-3D, image-to-3D, multiview-to-3D, PBR textures up to 8K, quad and low-poly topology, part segmentation, auto rigging, preset animations, seamless tiling PBR maps. Use for: game assets, 3D printing, AR/VR models, product visualization, character rigging, texture libraries. Triggers: 3d model, text to 3d, image to 3d, 3d generation, 3d asset, glb, fbx, obj, stl, usdz, mesh generation, tripo, meshy, hunyuan 3d, rodin, hyper3d, auto rig, rigging, skinning, mixamo, pbr material, pbr texture, seamless texture, tileable texture, normal map, roughness map, patina"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI 3D Generation
 
@@ -12,12 +12,12 @@ Generate 3D models, rig them, and create PBR materials via [inference.sh](https:
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run tripo/tripo-3-1 --input '{"prompt": "a low-poly treasure chest with gold trim"}'
+maku app run tripo/tripo-3-1 --input '{"prompt": "a low-poly treasure chest with gold trim"}'
 ```
 
 ## 3D Model Generation
@@ -52,7 +52,7 @@ belt app run tripo/tripo-3-1 --input '{"prompt": "a low-poly treasure chest with
 ### Text-to-3D
 
 ```bash
-belt app run tripo/tripo-3-1 --input '{
+maku app run tripo/tripo-3-1 --input '{
   "prompt": "a medieval wooden shield with iron rivets",
   "texture_quality": "detailed",
   "pbr": true
@@ -62,7 +62,7 @@ belt app run tripo/tripo-3-1 --input '{
 ### Image-to-3D
 
 ```bash
-belt app run tripo/tripo-3-1 --input '{
+maku app run tripo/tripo-3-1 --input '{
   "image": "https://your-product-photo.jpg",
   "geometry_quality": "detailed",
   "orientation": "align_image"
@@ -74,7 +74,7 @@ belt app run tripo/tripo-3-1 --input '{
 Front view in `image`, other sides in their own fields:
 
 ```bash
-belt app run tripo/tripo-3-1 --input '{
+maku app run tripo/tripo-3-1 --input '{
   "image": "https://front.jpg",
   "left_image": "https://left.jpg",
   "back_image": "https://back.jpg",
@@ -85,7 +85,7 @@ belt app run tripo/tripo-3-1 --input '{
 ### Game-Ready Low-Poly
 
 ```bash
-belt app run tripo/tripo-3-1 --input '{
+maku app run tripo/tripo-3-1 --input '{
   "prompt": "a stylized pine tree",
   "smart_low_poly": true,
   "face_limit": 5000
@@ -97,7 +97,7 @@ belt app run tripo/tripo-3-1 --input '{
 Part segmentation needs `texture` and `pbr` off:
 
 ```bash
-belt app run tripo/tripo-3-1 --input '{
+maku app run tripo/tripo-3-1 --input '{
   "prompt": "a vintage desk lamp",
   "generate_parts": true,
   "texture": false,
@@ -108,7 +108,7 @@ belt app run tripo/tripo-3-1 --input '{
 ### 3D Printing (Meshy, STL)
 
 ```bash
-belt app run meshy/meshy-7-1 --input '{
+maku app run meshy/meshy-7-1 --input '{
   "prompt": "a chess knight piece",
   "should_texture": false,
   "format": "stl"
@@ -118,7 +118,7 @@ belt app run meshy/meshy-7-1 --input '{
 ### Character in T-Pose (Meshy)
 
 ```bash
-belt app run meshy/meshy-7-1 --input '{
+maku app run meshy/meshy-7-1 --input '{
   "images": ["https://character-front.jpg", "https://character-side.jpg"],
   "pose_mode": "t-pose",
   "enable_pbr": true,
@@ -129,7 +129,7 @@ belt app run meshy/meshy-7-1 --input '{
 ### Hunyuan 3D with Views
 
 ```bash
-belt app run tencent/hunyuan-3d-3-1 --input '{
+maku app run tencent/hunyuan-3d-3-1 --input '{
   "image": "https://front.jpg",
   "views": ["https://left.jpg", "https://back.jpg"],
   "enable_pbr": true,
@@ -140,7 +140,7 @@ belt app run tencent/hunyuan-3d-3-1 --input '{
 ### Rodin High Quality Quad Mesh
 
 ```bash
-belt app run hyper3d/rodin-gen-2-5 --input '{
+maku app run hyper3d/rodin-gen-2-5 --input '{
   "images": ["https://object-1.jpg", "https://object-2.jpg"],
   "tier": "Gen-2.5-High",
   "mesh_mode": "Quad",
@@ -153,7 +153,7 @@ belt app run hyper3d/rodin-gen-2-5 --input '{
 ### Rig a Character (Tripo)
 
 ```bash
-belt app run tripo/tripo-rig --input '{
+maku app run tripo/tripo-rig --input '{
   "model": "https://your-character.glb",
   "rig_type": "biped",
   "spec": "mixamo",
@@ -167,7 +167,7 @@ belt app run tripo/tripo-rig --input '{
 The character must stand in a T-pose with its arms out:
 
 ```bash
-belt app run tencent/hunyuan-3d-auto-rigging --input '{
+maku app run tencent/hunyuan-3d-auto-rigging --input '{
   "model": "https://t-pose-character.fbx",
   "animation": "idle-1"
 }'
@@ -176,7 +176,7 @@ belt app run tencent/hunyuan-3d-auto-rigging --input '{
 ### Rig and Keep Textures (TokenRig)
 
 ```bash
-belt app run infsh/tokenrig --input '{
+maku app run infsh/tokenrig --input '{
   "model": "https://your-model.glb",
   "output_format": "glb",
   "keep_original": true
@@ -186,7 +186,7 @@ belt app run infsh/tokenrig --input '{
 ### Tileable Material from Text
 
 ```bash
-belt app run patina/text-to-material --input '{
+maku app run patina/text-to-material --input '{
   "prompt": "weathered red brick wall with moss in the mortar",
   "tiling_mode": "both",
   "upscale_factor": 2
@@ -196,7 +196,7 @@ belt app run patina/text-to-material --input '{
 ### PBR Maps from a Photo
 
 ```bash
-belt app run patina/image-to-material --input '{
+maku app run patina/image-to-material --input '{
   "image": "https://wood-floor-photo.jpg"
 }'
 ```
@@ -204,7 +204,7 @@ belt app run patina/image-to-material --input '{
 ### Extract a Material from an Image
 
 ```bash
-belt app run patina/extract-material --input '{
+maku app run patina/extract-material --input '{
   "image": "https://room-photo.jpg",
   "prompt": "the marble countertop"
 }'
@@ -214,15 +214,15 @@ belt app run patina/extract-material --input '{
 
 ```bash
 # 1. Generate a character image
-belt app run openai/gpt-image-2-6-flare --input '{
+maku app run openai/gpt-image-2-6-flare --input '{
   "prompt": "full body game character, knight in armor, T-pose, plain white background"
 }'
 
 # 2. Turn it into a 3D model
-belt app run tripo/tripo-3-1 --input '{"image": "<image-url-from-step-1>"}'
+maku app run tripo/tripo-3-1 --input '{"image": "<image-url-from-step-1>"}'
 
 # 3. Rig and animate it
-belt app run tripo/tripo-rig --input '{
+maku app run tripo/tripo-rig --input '{
   "model": "<model-url-from-step-2>",
   "animations": ["preset:walk"]
 }'
@@ -244,11 +244,11 @@ belt app run tripo/tripo-rig --input '{
 | `patina/image-to-material` | $0.01 base + $0.01/MP per map |
 | `patina/extract-material` | $0.10 base + $0.02/MP texture + $0.01/MP per map (+ upscaling) |
 
-Estimate before running: `belt app estimate <app-id> --input input.json`
+Estimate before running: `maku app estimate <app-id> --input input.json`
 
 ## Tips
 
-- Get the full input schema for any app: `belt app sample <app-id>`
+- Get the full input schema for any app: `maku app sample <app-id>`
 - Turning texturing off (`texture: false`, `should_texture: false`, `generate_type: "Geometry"`) returns a bare mesh and costs less.
 - For multiview input, put the front view first.
 - For rigging with Hunyuan, generate the character in a T-pose (Meshy `pose_mode: "t-pose"` or Rodin `t_a_pose: true`).
@@ -256,8 +256,8 @@ Estimate before running: `belt app estimate <app-id> --input input.json`
 ## Search 3D Apps
 
 ```bash
-belt app list --category 3d
-belt app search "3d"
+maku app list --category 3d
+maku app search "3d"
 ```
 
 ## Related Skills
@@ -276,7 +276,7 @@ npx skills add inference-sh/skills@background-removal
 npx skills add inference-sh/skills@ai-product-photography
 ```
 
-Browse all 3D apps: `belt app list --category 3d`
+Browse all 3D apps: `maku app list --category 3d`
 
 ## Documentation
 

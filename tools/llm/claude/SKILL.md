@@ -1,10 +1,10 @@
 ---
 name: claude
 description: "Anthropic Claude models via inference.sh CLI. Models: Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, plus Claude Code variants that run on your own Claude Pro/Max plan. 1M context, 128k output, thinking with effort, vision, tool use, structured output. Use for: coding, agents, reasoning, long documents, summarization, image understanding, chat. Triggers: claude, anthropic, claude api, claude fable, claude opus, claude sonnet, claude haiku, opus 5.5, sonnet 5.5, haiku 5.5, fable 5.1, claude code, claude pro, claude max, setup-token, anthropic api, claude subscription"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Claude
 
@@ -12,12 +12,12 @@ Run Anthropic's Claude models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain how a B-tree works"}'
+maku app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain how a B-tree works"}'
 ```
 
 ## Models
@@ -42,7 +42,7 @@ All four: 1M context, 128k output, vision, tool use, direct Anthropic API. Fable
 
 These run the same models through Claude Code on your own Claude Pro or Max plan. Usage counts against your Claude plan, not inference.sh credits. Same inputs as the direct API apps.
 
-Older versions (Opus 5, Opus 4.x, Sonnet 5, Haiku 4.5 and their Claude Code variants) are still available: `belt app search claude`.
+Older versions (Opus 5, Opus 4.x, Sonnet 5, Haiku 4.5 and their Claude Code variants) are still available: `maku app search claude`.
 
 ## Inputs
 
@@ -62,14 +62,14 @@ Older versions (Opus 5, Opus 4.x, Sonnet 5, Haiku 4.5 and their Claude Code vari
 
 Output: `response`, `reasoning`, `tool_calls`, `usage`.
 
-Each app also has an `openai` function (OpenAI Chat Completions compatible, takes `messages`): `belt app sample anthropic/claude-sonnet-5-5 -f openai`.
+Each app also has an `openai` function (OpenAI Chat Completions compatible, takes `messages`): `maku app sample anthropic/claude-sonnet-5-5 -f openai`.
 
 ## Examples
 
 ### Coding with Opus
 
 ```bash
-belt app run anthropic/claude-opus-5-5 --input '{
+maku app run anthropic/claude-opus-5-5 --input '{
   "system_prompt": "You are a senior Go engineer. Return only code.",
   "text": "Write a rate limiter using a token bucket with tests",
   "reasoning_effort": "high"
@@ -79,7 +79,7 @@ belt app run anthropic/claude-opus-5-5 --input '{
 ### Hard Reasoning with Fable
 
 ```bash
-belt app run anthropic/claude-fable-5-1 --input '{
+maku app run anthropic/claude-fable-5-1 --input '{
   "text": "Design a migration plan to split a monolith Postgres schema into three services with zero downtime",
   "reasoning_effort": "high"
 }'
@@ -88,7 +88,7 @@ belt app run anthropic/claude-fable-5-1 --input '{
 ### High Volume with Haiku
 
 ```bash
-belt app run anthropic/claude-haiku-5-5 --input '{
+maku app run anthropic/claude-haiku-5-5 --input '{
   "text": "Classify the sentiment of this review as positive, negative or neutral: The battery died after two days.",
   "max_tokens": 10
 }'
@@ -97,7 +97,7 @@ belt app run anthropic/claude-haiku-5-5 --input '{
 ### Vision
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "What is wrong in this UI screenshot?",
   "images": ["https://example.com/screenshot.png"]
 }'
@@ -106,7 +106,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Multi-turn Conversation
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "context": [
     {"role": "user", "text": "My name is Ada and I write Rust."},
     {"role": "assistant", "text": "Nice to meet you, Ada."}
@@ -118,7 +118,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Structured Output
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Extract the company and amount: Acme Corp raised $12M in Series A.",
   "response_format": {
     "type": "json_schema",
@@ -135,7 +135,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Tool Use
 
 ```bash
-belt app run anthropic/claude-opus-5-5 --input '{
+maku app run anthropic/claude-opus-5-5 --input '{
   "text": "What is the weather in Paris?",
   "tools": [{
     "type": "function",
@@ -158,19 +158,19 @@ The call comes back in `tool_calls`. Send the result as a `context` message with
 3. Save it on inference.sh:
 
 ```bash
-belt credentials connect claude-code
+maku credentials connect claude-code
 ```
 
 4. Run any Claude Code app:
 
 ```bash
-belt app run anthropic/claude-code-opus-5-5 --input '{"text": "Refactor this function to be iterative: <code>"}'
+maku app run anthropic/claude-code-opus-5-5 --input '{"text": "Refactor this function to be iterative: <code>"}'
 ```
 
 The token is used only for your own runs, never shared with your workspace. Check how much of your plan is used (5-hour and weekly windows, with reset times):
 
 ```bash
-belt app run anthropic/claude-code-opus-5-5 --function usage --input '{}'
+maku app run anthropic/claude-code-opus-5-5 --function usage --input '{}'
 ```
 
 `usage` has no inference.sh charge; it sends one token as a quota check against your plan.
@@ -185,7 +185,7 @@ belt app run anthropic/claude-code-opus-5-5 --function usage --input '{}'
 | Haiku 5.5 (<=100K tokens) | $0.10/M | $0.50/M | - | - |
 | Haiku 5.5 (>100K tokens) | $0.50/M | $2.50/M | - | - |
 
-Claude Code apps bill your Claude plan. Estimate a run: `belt app estimate <app-id> --input input.json`.
+Claude Code apps bill your Claude plan. Estimate a run: `maku app estimate <app-id> --input input.json`.
 
 ## Related Skills
 
@@ -207,7 +207,7 @@ npx skills add inference-sh/skills@agent-tools
 npx skills add inference-sh/skills@academic-research
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

@@ -1,10 +1,10 @@
 ---
 name: seedance
 description: "Generate videos with ByteDance Seedance 2.5 via inference.sh CLI. Unified model for text-to-video, image-to-video, and reference-to-video with synchronized audio, up to 1080p, 4-30s duration. Draft mode for fast previews. Studio variant with private asset library for portrait consistency. Use for: social media videos, music videos, product demos, animated content, AI video with sound. Triggers: seedance, seedance 2, seedance 2.5, bytedance video, seedance t2v, seedance i2v, seedance r2v, video with audio, bytedance seedance, seedance studio"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Seedance 2.5 Video Generation
 
@@ -12,12 +12,12 @@ Generate videos with synchronized audio using ByteDance's Seedance 2.5 via [infe
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "a jazz band performing in a dimly lit club",
   "generate_audio": true
 }'
@@ -49,7 +49,7 @@ The model determines the generation mode from your inputs. These modes are **mut
 ### Text-to-Video with Audio
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "ocean waves crashing on rocks during a storm, dramatic cinematic shot",
   "generate_audio": true,
   "duration": 10,
@@ -60,7 +60,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Draft Mode (Cheaper)
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "a butterfly landing on a flower in slow motion",
   "generate_audio": true,
   "draft": true
@@ -72,7 +72,7 @@ belt app run bytedance/seedance-2-5 --input '{
 Animate a still image into a video:
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "image": "https://your-image.jpg",
   "prompt": "gentle camera movement, leaves rustling in the wind",
   "generate_audio": true
@@ -82,7 +82,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Image-to-Video with Start and End Frames
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "image": "https://start-frame.jpg",
   "end_image": "https://end-frame.jpg",
   "prompt": "smooth transition between scenes",
@@ -95,7 +95,7 @@ belt app run bytedance/seedance-2-5 --input '{
 Use multiple reference images to guide character appearance, outfits, and scene elements:
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "The girl from Image 1 wearing the outfit from Image 2 walks through the cafe from Image 3",
   "reference_images": [
     "https://character-portrait.jpg",
@@ -110,7 +110,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Video Editing (Replace Elements)
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "Replace the perfume in Video 1 with the face cream from Image 1, preserving all original motions and camera work",
   "reference_images": ["https://face-cream.jpg"],
   "reference_videos": ["https://original-video.mp4"],
@@ -121,7 +121,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Video Extension (Stitch Clips)
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "Video 1 transitions smoothly into Video 2, then the camera enters the painting from Video 3",
   "reference_videos": [
     "https://clip1.mp4",
@@ -136,7 +136,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Reference with Audio
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "The musician from Image 1 performs the song from Audio 1, voice style referenced from Audio 1",
   "reference_images": ["https://musician.jpg"],
   "reference_audios": ["https://music.mp3"],
@@ -149,7 +149,7 @@ belt app run bytedance/seedance-2-5 --input '{
 The Studio variant uploads images to BytePlus's private asset library for enhanced face/character consistency:
 
 ```bash
-belt app run bytedance/seedance-2-5-studio --input '{
+maku app run bytedance/seedance-2-5-studio --input '{
   "prompt": "The person in Image 1 smiles at the camera, golden hour lighting, cinematic",
   "reference_images": ["https://portrait.jpg"],
   "safety_identifier": "user-abc123",
@@ -160,7 +160,7 @@ belt app run bytedance/seedance-2-5-studio --input '{
 ### Product Ad with Multiple References
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "First-person POV product ad. Opening frame is Image 1, hand picks up the product. Camera pushes into close-up showing details. Use the camera movement style from Video 1. Background music from Audio 1.",
   "reference_images": ["https://product-hero.jpg", "https://product-detail.jpg"],
   "reference_videos": ["https://camera-style.mp4"],
@@ -221,7 +221,7 @@ Token formula: `(width x height x fps x duration) / 1024`
 ## Search Seedance Apps
 
 ```bash
-belt app search "seedance"
+maku app search "seedance"
 ```
 
 ## Related Skills
@@ -243,7 +243,7 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@ai-avatar-video
 ```
 
-Browse all video apps: `belt app list --category video`
+Browse all video apps: `maku app list --category video`
 
 ## Documentation
 

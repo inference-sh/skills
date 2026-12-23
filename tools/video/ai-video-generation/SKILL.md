@@ -1,10 +1,10 @@
 ---
 name: ai-video-generation
 description: "Generate AI videos with Google Veo, Seedance 2.5, Kling, HappyHorse, Wan, Grok and 40+ models via inference.sh CLI. Models: Veo 3.1, Seedance 2.5, Kling v4, Runway Gen-4.5, FLUX 3 Video, HappyHorse 1.0, Wan 2.7, Grok Imagine Video 1.5, P-Video 2, OmniHuman, Fabric. Capabilities: text-to-video, image-to-video, reference-to-video, video editing, lipsync, avatar animation, video upscaling, foley sound. Use for: social media videos, marketing content, explainer videos, product demos, AI avatars. Triggers: video generation, ai video, text to video, image to video, veo, animate image, video from image, ai animation, video generator, generate video, t2v, i2v, ai video maker, create video with ai, runway, pika alternative, sora alternative, kling, seedance, happyhorse"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Video Generation
 
@@ -14,13 +14,13 @@ Generate videos with 40+ AI models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a video with Veo
-belt app run google/veo-3-1-fast --input '{"prompt": "drone shot flying over a forest"}'
+maku app run google/veo-3-1-fast --input '{"prompt": "drone shot flying over a forest"}'
 ```
 
 
@@ -79,7 +79,7 @@ belt app run google/veo-3-1-fast --input '{"prompt": "drone shot flying over a f
 ## Browse All Video Apps
 
 ```bash
-belt app list --category video
+maku app list --category video
 ```
 
 ## Examples
@@ -87,7 +87,7 @@ belt app list --category video
 ### Text-to-Video with Veo
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "A timelapse of a flower blooming in a garden"
 }'
 ```
@@ -95,7 +95,7 @@ belt app run google/veo-3-1-fast --input '{
 ### Grok Video
 
 ```bash
-belt app run xai/grok-imagine-video-1-5 --input '{
+maku app run xai/grok-imagine-video-1-5 --input '{
   "prompt": "Waves crashing on a beach at sunset",
   "duration": 5
 }'
@@ -104,7 +104,7 @@ belt app run xai/grok-imagine-video-1-5 --input '{
 ### Image-to-Video with Wan 2.7
 
 ```bash
-belt app run alibaba/wan-2-7-i2v --input '{
+maku app run alibaba/wan-2-7-i2v --input '{
   "first_frame": "https://your-image.jpg",
   "prompt": "slow camera push-in"
 }'
@@ -113,7 +113,7 @@ belt app run alibaba/wan-2-7-i2v --input '{
 ### AI Avatar / Talking Head
 
 ```bash
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://portrait.jpg",
   "audio": "https://speech.mp3"
 }'
@@ -122,7 +122,7 @@ belt app run bytedance/omnihuman-1-5 --input '{
 ### Fabric Lipsync
 
 ```bash
-belt app run falai/fabric-1-0 --input '{
+maku app run falai/fabric-1-0 --input '{
   "image": "https://face.jpg",
   "audio": "https://audio.mp3"
 }'
@@ -131,7 +131,7 @@ belt app run falai/fabric-1-0 --input '{
 ### Seedance 2.5 Text-to-Video with Audio
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "a jazz band performing in a dimly lit club",
   "generate_audio": true,
   "duration": 10
@@ -141,7 +141,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Seedance 2.5 Image-to-Video
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "image": "https://your-image.jpg",
   "prompt": "gentle camera movement, leaves rustling in the wind",
   "generate_audio": true
@@ -151,7 +151,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### Seedance 2.5 Reference-to-Video
 
 ```bash
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "The person in @Image1 walking through a garden",
   "reference_images": ["https://portrait.jpg"],
   "generate_audio": true
@@ -161,7 +161,7 @@ belt app run bytedance/seedance-2-5 --input '{
 ### HappyHorse Text-to-Video
 
 ```bash
-belt app run alibaba/happyhorse-1-0-t2v --input '{
+maku app run alibaba/happyhorse-1-0-t2v --input '{
   "prompt": "a golden retriever running through autumn leaves, slow motion",
   "duration": 10,
   "resolution": "1080P"
@@ -171,7 +171,7 @@ belt app run alibaba/happyhorse-1-0-t2v --input '{
 ### HappyHorse Video Editing
 
 ```bash
-belt app run alibaba/happyhorse-1-0-video-edit --input '{
+maku app run alibaba/happyhorse-1-0-video-edit --input '{
   "video": "https://your-video.mp4",
   "prompt": "change the background to a snowy mountain landscape"
 }'
@@ -180,7 +180,7 @@ belt app run alibaba/happyhorse-1-0-video-edit --input '{
 ### PixVerse Lipsync
 
 ```bash
-belt app run falai/pixverse-lipsync --input '{
+maku app run falai/pixverse-lipsync --input '{
   "video": "https://talking-head.mp4",
   "audio": "https://speech.mp3"
 }'
@@ -191,13 +191,13 @@ Takes a video, not a still image. Omit `audio` and pass `text` (plus optional `v
 ### Video Upscaling
 
 ```bash
-belt app run falai/topaz-video-upscaler --input '{"video": "https://..."}'
+maku app run falai/topaz-video-upscaler --input '{"video": "https://..."}'
 ```
 
 ### Add Sound Effects (Foley)
 
 ```bash
-belt app run infsh/mmaudio --input '{
+maku app run infsh/mmaudio --input '{
   "video_input": "https://silent-video.mp4",
   "prompt": "footsteps on gravel, birds chirping"
 }'
@@ -206,7 +206,7 @@ belt app run infsh/mmaudio --input '{
 ### Merge Videos
 
 ```bash
-belt app run infsh/media-merger --input '{
+maku app run infsh/media-merger --input '{
   "media_files": [
     {"file": "https://clip1.mp4", "transition_type": "crossfade"},
     {"file": "https://clip2.mp4"}
@@ -245,7 +245,7 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@twitter-automation
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

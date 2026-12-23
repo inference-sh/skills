@@ -1,6 +1,6 @@
 ---
 name: elevenlabs-dubbing
-description: "ElevenLabs automatic dubbing - translate and dub audio/video into 29 languages while preserving speaker voice via inference.sh CLI. Capabilities: auto speaker detection, voice-preserving translation, video dubbing, audio localization. Use for: content localization, video translation, multilingual content, international distribution. Triggers: dubbing, dub video, translate audio, video translation, audio translation, localize content, elevenlabs dubbing, eleven labs dub, multilingual dub, voice translation, auto dub, language dub, content localization"
+description: "ElevenLabs automatic dubbing - translate and dub audio/video into 29 languages while preserving speaker voice via Maku CLI. Capabilities: auto speaker detection, voice-preserving translation, video dubbing, audio localization. Use for: content localization, video translation, multilingual content, international distribution. Triggers: dubbing, dub video, translate audio, video translation, audio translation, localize content, elevenlabs dubbing, eleven labs dub, multilingual dub, voice translation, auto dub, language dub, content localization"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # ElevenLabs Dubbing
 
-Automatically dub audio and video into 29 languages via [inference.sh](https://inference.sh) CLI.
+Automatically dub audio and video into 29 languages via [Maku](https://inference.sh) CLI.
 
 ![Dubbing](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz00krptarq4bwm89g539aea.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

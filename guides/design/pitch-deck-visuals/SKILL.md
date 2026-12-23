@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Pitch Deck Visuals
 
-Create investor-ready pitch deck visuals via [inference.sh](https://inference.sh) CLI.
+Create investor-ready pitch deck visuals via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

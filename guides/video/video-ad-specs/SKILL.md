@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Video Ad Specs
 
-Create platform-specific video ads via [inference.sh](https://inference.sh) CLI.
+Create platform-specific video ads via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

@@ -1,6 +1,6 @@
 ---
 name: ai-voice-cloning
-description: "AI voice generation, text-to-speech, and voice synthesis via inference.sh CLI. Models: Inworld TTS-2 (100+ languages, emotion/non-verbal steering), Inworld TTS 1.5 (ultra-low latency), ElevenLabs Eleven v4 (22+ premium voices, 90+ languages, audio tags), Kokoro TTS, DIA, Chatterbox, Higgs, VibeVoice for natural speech. Capabilities: multiple voices, emotions, accents, long-form narration, conversation, voice transformation, delivery mode control, character voices. Use for: voiceovers, audiobooks, podcasts, video narration, accessibility, gaming NPCs, avatar audio, UGC. Triggers: voice cloning, tts, text to speech, ai voice, voice generation, voice synthesis, voice over, narration, speech synthesis, ai narrator, elevenlabs, eleven labs, eleven v4, natural voice, realistic speech, voice ai, voice changer, inworld, inworld tts, character voice, npc voice"
+description: "AI voice generation, text-to-speech, and voice synthesis via Maku CLI. Models: Inworld TTS-2 (100+ languages, emotion/non-verbal steering), Inworld TTS 1.5 (ultra-low latency), ElevenLabs Eleven v4 (22+ premium voices, 90+ languages, audio tags), Kokoro TTS, DIA, Chatterbox, Higgs, VibeVoice for natural speech. Capabilities: multiple voices, emotions, accents, long-form narration, conversation, voice transformation, delivery mode control, character voices. Use for: voiceovers, audiobooks, podcasts, video narration, accessibility, gaming NPCs, avatar audio, UGC. Triggers: voice cloning, tts, text to speech, ai voice, voice generation, voice synthesis, voice over, narration, speech synthesis, ai narrator, elevenlabs, eleven labs, eleven v4, natural voice, realistic speech, voice ai, voice changer, inworld, inworld tts, character voice, npc voice"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI Voice Generation
 
-Generate natural AI voices via [inference.sh](https://inference.sh) CLI.
+Generate natural AI voices via [Maku](https://inference.sh) CLI.
 
 ![AI Voice Generation](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz00krptarq4bwm89g539aea.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -167,7 +167,7 @@ maku app run falai/kokoro-tts --input '{
   "voice": "af_sarah"
 }' > speaker2.json
 
-# Merge conversation (no inference.sh app concatenates audio; use ffmpeg locally)
+# Merge conversation (no Maku app concatenates audio; use ffmpeg locally)
 curl -L -o speaker1.mp3 "<speaker1-url>"
 curl -L -o speaker2.mp3 "<speaker2-url>"
 ffmpeg -i speaker1.mp3 -i speaker2.mp3 -filter_complex "acrossfade=d=0.3" conversation.mp3
@@ -198,7 +198,7 @@ maku app run falai/kokoro-tts --input '{
   "language": "british-english"
 }' > chunk2.json
 
-# Merge chunks (no inference.sh app concatenates audio; use ffmpeg locally)
+# Merge chunks (no Maku app concatenates audio; use ffmpeg locally)
 curl -L -o chunk1.mp3 "<chunk1-url>"
 curl -L -o chunk2.mp3 "<chunk2-url>"
 ffmpeg -i chunk1.mp3 -i chunk2.mp3 -filter_complex "acrossfade=d=0.1" narration.mp3

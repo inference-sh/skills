@@ -1,6 +1,6 @@
 ---
 name: elevenlabs-dialogue
-description: "ElevenLabs multi-speaker dialogue generation - create conversations with different voices in a single audio file via inference.sh CLI. Capabilities: multi-voice dialogue, script-based generation, voice direction, conversation audio. Use for: podcasts, audiobooks, explainers, tutorials, character dialogue, video scripts. Triggers: elevenlabs dialogue, eleven labs dialogue, multi speaker, conversation audio, dialogue generation, text to dialogue, multi voice, voice acting, podcast dialogue, character voices, script to audio, elevenlabs conversation, two speakers"
+description: "ElevenLabs multi-speaker dialogue generation - create conversations with different voices in a single audio file via Maku CLI. Capabilities: multi-voice dialogue, script-based generation, voice direction, conversation audio. Use for: podcasts, audiobooks, explainers, tutorials, character dialogue, video scripts. Triggers: elevenlabs dialogue, eleven labs dialogue, multi speaker, conversation audio, dialogue generation, text to dialogue, multi voice, voice acting, podcast dialogue, character voices, script to audio, elevenlabs conversation, two speakers"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # ElevenLabs Dialogue
 
-Generate multi-speaker dialogue audio via [inference.sh](https://inference.sh) CLI.
+Generate multi-speaker dialogue audio via [Maku](https://inference.sh) CLI.
 
 ![Dialogue](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz00krptarq4bwm89g539aea.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -179,7 +179,7 @@ maku app run elevenlabs/music --input '{
   "duration_seconds": 30
 }' > music.json
 
-# 3. Mix (no inference.sh app mixes audio; use ffmpeg locally)
+# 3. Mix (no Maku app mixes audio; use ffmpeg locally)
 curl -L -o dialogue.mp3 "<dialogue-url>"
 curl -L -o music.mp3 "<music-url>"
 ffmpeg -i dialogue.mp3 -stream_loop -1 -i music.mp3 -filter_complex \

@@ -1,6 +1,6 @@
 ---
 name: related-skill
-description: "Discover and install related skills from inference.sh skill registry. Helps find complementary skills for your AI workflow. Use for: skill discovery, workflow expansion, capability exploration. Triggers: related skills, find skills, skill discovery, complementary skills, expand workflow, more capabilities, similar skills, skill suggestions"
+description: "Discover and install related skills from the Maku skill registry. Helps find complementary skills for your AI workflow. Use for: skill discovery, workflow expansion, capability exploration. Triggers: related skills, find skills, skill discovery, complementary skills, expand workflow, more capabilities, similar skills, skill suggestions"
 allowed-tools: Bash(npx skills *)
 ---
 
@@ -116,10 +116,10 @@ npx skills remove inference-sh/skills@ai-image-generation
 ## Documentation
 
 - [Agent Skills Overview](https://inference.sh/blog/skills/skills-overview) - The open standard for AI capabilities
-- [Getting Started](https://inference.sh/docs/getting-started/introduction) - Introduction to inference.sh
+- [Getting Started](https://inference.sh/docs/getting-started/introduction) - Introduction to Maku
 - [Apps Overview](https://inference.sh/docs/apps/overview) - Understanding the app ecosystem
 - [CLI Setup](https://inference.sh/docs/extend/cli-setup) - Installing the CLI
-- [What is inference.sh?](https://inference.sh/docs/getting-started/what-is-inference) - Platform overview
+- [What is Maku?](https://inference.sh/docs/getting-started/what-is-inference) - Platform overview
 
 Explore: [inference.sh/explore](https://inference.sh/explore)
 

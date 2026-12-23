@@ -6,7 +6,7 @@ allowed-tools: Bash, Read, Write, Agent, Glob, Grep
 
 ## AI Podcast Generator
 
-Create multi-person talking head podcast videos using the inference.sh pipeline: portrait generation → TTS audio → avatar video → merge. Supports real humans (via Phota), 3D mascots, illustrated characters, and mixed casts.
+Create multi-person talking head podcast videos using the Maku pipeline: portrait generation → TTS audio → avatar video → merge. Supports real humans (via Phota), 3D mascots, illustrated characters, and mixed casts.
 
 Use when the user wants to create a podcast, talking head video, demo reel, promotional conversation, or any multi-speaker video content.
 

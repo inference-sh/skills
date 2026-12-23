@@ -1,6 +1,6 @@
 # React Integration Reference
 
-Build AI-powered React applications with the inference.sh SDK.
+Build AI-powered React applications with the Maku SDK.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 ---
 name: nano-banana
-description: "Generate images with Google Gemini native image models via inference.sh CLI. Models: Gemini 3 Pro Image (Nano Banana Pro), Nano Banana 2.1. Capabilities: text-to-image, image editing, multi-image input. Triggers: nano banana, gemini image, gemini 3 pro image, nano banana pro, nano banana 2.1, google image generation, native image generation, gemini native image"
+description: "Generate images with Google Gemini native image models via Maku CLI. Models: Gemini 3 Pro Image (Nano Banana Pro), Nano Banana 2.1. Capabilities: text-to-image, image editing, multi-image input. Triggers: nano banana, gemini image, gemini 3 pro image, nano banana pro, nano banana 2.1, google image generation, native image generation, gemini native image"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # Nano Banana - Gemini Native Image Generation
 
-Generate images with Google Gemini native image models via [inference.sh](https://inference.sh) CLI.
+Generate images with Google Gemini native image models via [Maku](https://inference.sh) CLI.
 
 ![Nano Banana](https://cloud.inference.sh/u/33sqbmzt3mrg2xxphnhw5g5ear/01k8d6xa9cwawrvzk9cgtsexfc.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

@@ -80,7 +80,7 @@
     },
     {
       "title": "Platform & SDK",
-      "description": "build and deploy apps on inference.sh.",
+      "description": "build and deploy apps on Maku.",
       "skills": [
         "building-apps",
         "python-sdk",

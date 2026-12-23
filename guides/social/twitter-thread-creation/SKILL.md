@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Twitter/X Thread Creation
 
-Write high-engagement Twitter/X threads via [inference.sh](https://inference.sh) CLI.
+Write high-engagement Twitter/X threads via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

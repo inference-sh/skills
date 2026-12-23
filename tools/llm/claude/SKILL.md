@@ -1,6 +1,6 @@
 ---
 name: claude
-description: "Anthropic Claude models via inference.sh CLI. Models: Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, plus Claude Code variants that run on your own Claude Pro/Max plan. 1M context, 128k output, thinking with effort, vision, tool use, structured output. Use for: coding, agents, reasoning, long documents, summarization, image understanding, chat. Triggers: claude, anthropic, claude api, claude fable, claude opus, claude sonnet, claude haiku, opus 5.5, sonnet 5.5, haiku 5.5, fable 5.1, claude code, claude pro, claude max, setup-token, anthropic api, claude subscription"
+description: "Anthropic Claude models via Maku CLI. Models: Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, plus Claude Code variants that run on your own Claude Pro/Max plan. 1M context, 128k output, thinking with effort, vision, tool use, structured output. Use for: coding, agents, reasoning, long documents, summarization, image understanding, chat. Triggers: claude, anthropic, claude api, claude fable, claude opus, claude sonnet, claude haiku, opus 5.5, sonnet 5.5, haiku 5.5, fable 5.1, claude code, claude pro, claude max, setup-token, anthropic api, claude subscription"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Claude
 
-Run Anthropic's Claude models via [inference.sh](https://inference.sh) CLI.
+Run Anthropic's Claude models via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -40,7 +40,7 @@ All four: 1M context, 128k output, vision, tool use, direct Anthropic API. Fable
 | Claude Sonnet 5.5 (Claude Code) | `anthropic/claude-code-sonnet-5-5` |
 | Claude Haiku 5.5 (Claude Code) | `anthropic/claude-code-haiku-5-5` |
 
-These run the same models through Claude Code on your own Claude Pro or Max plan. Usage counts against your Claude plan, not inference.sh credits. Same inputs as the direct API apps.
+These run the same models through Claude Code on your own Claude Pro or Max plan. Usage counts against your Claude plan, not Maku credits. Same inputs as the direct API apps.
 
 Older versions (Opus 5, Opus 4.x, Sonnet 5, Haiku 4.5 and their Claude Code variants) are still available: `maku app search claude`.
 
@@ -155,7 +155,7 @@ The call comes back in `tool_calls`. Send the result as a `context` message with
 
 1. Install Claude Code and log in with your Claude account.
 2. Run `claude setup-token` and copy the token (starts with `sk-ant-oat01-`, valid one year).
-3. Save it on inference.sh:
+3. Save it on Maku:
 
 ```bash
 maku credentials connect claude-code
@@ -173,7 +173,7 @@ The token is used only for your own runs, never shared with your workspace. Chec
 maku app run anthropic/claude-code-opus-5-5 --function usage --input '{}'
 ```
 
-`usage` has no inference.sh charge; it sends one token as a quota check against your plan.
+`usage` has no Maku charge; it sends one token as a quota check against your plan.
 
 ## Pricing
 

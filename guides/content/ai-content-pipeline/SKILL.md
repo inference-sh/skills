@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI Content Pipeline
 
-Build multi-step content creation pipelines via [inference.sh](https://inference.sh) CLI.
+Build multi-step content creation pipelines via [Maku](https://inference.sh) CLI.
 
 ![AI Content Pipeline](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kg06qgcg105rh6y1kvxm4wvm.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

@@ -102,7 +102,7 @@ const sendEmail = tool('send_email')
 
 ### App Tools
 
-Tools that call inference.sh apps:
+Tools that call Maku apps:
 
 ```typescript
 import { appTool, string } from '@inferencesh/sdk';

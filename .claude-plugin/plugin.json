@@ -1,9 +1,9 @@
 {
     "name": "inference-sh",
-    "description": "AI agent skills for models via inference.sh CLI - generate images with FLUX, create videos with Veo, call LLMs, search the web, and more",
+    "description": "AI agent skills for models via Maku CLI - generate images with FLUX, create videos with Veo, call LLMs, search the web, and more",
     "version": "1.0.0",
     "author": {
-        "name": "inference.sh",
+        "name": "Inference Shell, Inc.",
         "email": "support@inference.sh"
     },
     "homepage": "https://inference.sh",

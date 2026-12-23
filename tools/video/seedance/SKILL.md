@@ -1,6 +1,6 @@
 ---
 name: seedance
-description: "Generate videos with ByteDance Seedance 2.5 via inference.sh CLI. Unified model for text-to-video, image-to-video, and reference-to-video with synchronized audio, up to 1080p, 4-30s duration. Draft mode for fast previews. Studio variant with private asset library for portrait consistency. Use for: social media videos, music videos, product demos, animated content, AI video with sound. Triggers: seedance, seedance 2, seedance 2.5, bytedance video, seedance t2v, seedance i2v, seedance r2v, video with audio, bytedance seedance, seedance studio"
+description: "Generate videos with ByteDance Seedance 2.5 via Maku CLI. Unified model for text-to-video, image-to-video, and reference-to-video with synchronized audio, up to 1080p, 4-30s duration. Draft mode for fast previews. Studio variant with private asset library for portrait consistency. Use for: social media videos, music videos, product demos, animated content, AI video with sound. Triggers: seedance, seedance 2, seedance 2.5, bytedance video, seedance t2v, seedance i2v, seedance r2v, video with audio, bytedance seedance, seedance studio"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Seedance 2.5 Video Generation
 
-Generate videos with synchronized audio using ByteDance's Seedance 2.5 via [inference.sh](https://inference.sh) CLI.
+Generate videos with synchronized audio using ByteDance's Seedance 2.5 via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

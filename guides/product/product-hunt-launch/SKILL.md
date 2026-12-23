@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Product Hunt Launch
 
-Optimize your Product Hunt launch with research and visuals via [inference.sh](https://inference.sh) CLI.
+Optimize your Product Hunt launch with research and visuals via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

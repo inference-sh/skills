@@ -1,6 +1,6 @@
 ---
 name: video-enhancement
-description: "Upscale, restore, denoise, interpolate and edit existing videos via inference.sh CLI. Models: Topaz Proteus, Starlight, Astra, Nyx denoise, Apollo/Chronos/Aion frame interpolation, Themis deblur, colorization, Hyperion SDR to HDR, RIFE, Bria video upscale, background removal, green screen, background replacement, video eraser, Pruna P-Video-Upscale. Use for: upscale video to 1080p/4K/8K, restore old or compressed footage, deinterlace, remove noise and grain, slow motion, 60fps conversion, colorize black and white video, remove or replace video background, erase objects from video. Triggers: video upscale, upscale video, video upscaler, 4k video, enhance video, video enhancement, restore video, topaz video, topaz video ai, proteus, starlight, astra, denoise video, video noise reduction, deinterlace, frame interpolation, slow motion, increase fps, 60fps, rife, colorize video, sdr to hdr, deblur video, video background removal, green screen video, replace video background, video eraser"
+description: "Upscale, restore, denoise, interpolate and edit existing videos via Maku CLI. Models: Topaz Proteus, Starlight, Astra, Nyx denoise, Apollo/Chronos/Aion frame interpolation, Themis deblur, colorization, Hyperion SDR to HDR, RIFE, Bria video upscale, background removal, green screen, background replacement, video eraser, Pruna P-Video-Upscale. Use for: upscale video to 1080p/4K/8K, restore old or compressed footage, deinterlace, remove noise and grain, slow motion, 60fps conversion, colorize black and white video, remove or replace video background, erase objects from video. Triggers: video upscale, upscale video, video upscaler, 4k video, enhance video, video enhancement, restore video, topaz video, topaz video ai, proteus, starlight, astra, denoise video, video noise reduction, deinterlace, frame interpolation, slow motion, increase fps, 60fps, rife, colorize video, sdr to hdr, deblur video, video background removal, green screen video, replace video background, video eraser"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Video Enhancement
 
-Improve existing videos via [inference.sh](https://inference.sh) CLI: upscale, restore, denoise, raise frame rate, and remove or replace backgrounds and objects.
+Improve existing videos via [Maku](https://inference.sh) CLI: upscale, restore, denoise, raise frame rate, and remove or replace backgrounds and objects.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

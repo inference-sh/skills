@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI RAG Pipeline
 
-Build RAG (Retrieval Augmented Generation) pipelines via [inference.sh](https://inference.sh) CLI.
+Build RAG (Retrieval Augmented Generation) pipelines via [Maku](https://inference.sh) CLI.
 
 ![AI RAG Pipeline](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kgndqjxd780zm2j3rmada6y8.jpeg)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

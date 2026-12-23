@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # Video Prompting Guide
 
-Best practices for writing effective AI video generation prompts via [inference.sh](https://inference.sh).
+Best practices for writing effective AI video generation prompts via [Maku](https://inference.sh).
 
 ![Video Prompting Guide](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kg2c0egyg243mnyth4y6g51q.jpeg)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

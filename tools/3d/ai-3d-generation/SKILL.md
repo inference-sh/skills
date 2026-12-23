@@ -4,7 +4,7 @@ description: "Generate 3D models, rig characters and create PBR materials via Ma
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI 3D Generation
 

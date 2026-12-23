@@ -4,7 +4,7 @@ description: "ElevenLabs speech-to-text with Scribe models and forced alignment 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # ElevenLabs Speech-to-Text
 

@@ -3,7 +3,7 @@ name: inferencesh-app-development
 description: "Build and deploy applications on Maku. Use when getting started, understanding the platform, creating apps, configuring resources, or needing an overview of Maku app development. Supports both Python and Node.js. Triggers: inference.sh app, maku app, inf.yml, inference.py, inference.js, deploy app, app development, build app, create app, GPU app, VRAM, app resources, app secrets, app credentials, multi-function app"
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Maku App Development
 

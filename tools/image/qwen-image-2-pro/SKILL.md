@@ -4,7 +4,7 @@ description: "Generate images with Alibaba Qwen-Image-2.0-Pro via Maku CLI. Prof
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Qwen-Image Pro - Professional Image Generation
 

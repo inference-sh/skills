@@ -4,7 +4,7 @@ description: "Explainer video production guide: scripting, voiceover, visuals, a
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Explainer Video Guide
 

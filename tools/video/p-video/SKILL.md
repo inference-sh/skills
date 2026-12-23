@@ -4,7 +4,7 @@ description: "Generate videos with Pruna P-Video 2 and WAN models via Maku CLI. 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Pruna P-Video Generation
 

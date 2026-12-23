@@ -4,7 +4,7 @@ description: "ElevenLabs voice isolator - remove background noise and isolate vo
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # ElevenLabs Voice Isolator
 

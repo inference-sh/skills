@@ -4,7 +4,7 @@ description: "OpenAI GPT models via Maku CLI. Models: GPT-6 Astra (frontier), GP
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # GPT
 

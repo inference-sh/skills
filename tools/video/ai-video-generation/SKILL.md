@@ -4,7 +4,7 @@ description: "Generate AI videos with Google Veo, Seedance 2.5, Kling, HappyHors
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Video Generation
 

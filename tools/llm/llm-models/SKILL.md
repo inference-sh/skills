@@ -4,7 +4,7 @@ description: "Access Claude, Gemini, Kimi and GLM via Maku CLI. Models: Claude O
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # LLM Models
 

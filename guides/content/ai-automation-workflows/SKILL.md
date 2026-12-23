@@ -4,7 +4,7 @@ description: "Build automated AI workflows combining multiple models and service
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Automation Workflows
 

@@ -4,7 +4,7 @@ description: "Transcribe audio to text with ElevenLabs Scribe and OpenAI GPT Tra
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Speech-to-Text
 

@@ -4,7 +4,7 @@ description: "Email marketing design with layout patterns, subject line formulas
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Email Design
 

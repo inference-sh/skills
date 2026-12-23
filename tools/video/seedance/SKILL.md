@@ -4,7 +4,7 @@ description: "Generate videos with ByteDance Seedance 2.5 via Maku CLI. Unified 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Seedance 2.5 Video Generation
 

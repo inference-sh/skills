@@ -4,7 +4,7 @@ description: "Generate images with Pruna P-Image models via Maku CLI. Models: P-
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Pruna P-Image Generation
 

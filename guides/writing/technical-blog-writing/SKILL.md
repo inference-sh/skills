@@ -4,7 +4,7 @@ description: "Technical blog post writing with structure, code examples, and dev
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Technical Blog Writing
 

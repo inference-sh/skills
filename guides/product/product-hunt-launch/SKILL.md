@@ -4,7 +4,7 @@ description: "Product Hunt launch optimization with specific specs, timing, and 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Product Hunt Launch
 

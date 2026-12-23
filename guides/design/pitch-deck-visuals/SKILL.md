@@ -4,7 +4,7 @@ description: "Investor pitch deck structure with slide-by-slide framework, visua
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Pitch Deck Visuals
 

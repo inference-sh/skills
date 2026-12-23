@@ -4,7 +4,7 @@ description: "Generate and transform video and images with Runway models via Mak
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Runway Video and Image Generation
 

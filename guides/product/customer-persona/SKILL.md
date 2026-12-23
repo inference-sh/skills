@@ -4,7 +4,7 @@ description: "Research-backed customer persona creation with market data and ava
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Customer Persona
 

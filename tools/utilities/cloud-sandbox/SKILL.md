@@ -4,7 +4,7 @@ description: "Spin up isolated cloud Linux sandboxes (Ubuntu 24.04 VMs) for AI a
 allowed-tools: Bash(maku *), Bash(tar *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Cloud Sandbox
 

@@ -4,7 +4,7 @@ description: "Create AI-powered social media content for TikTok, Instagram, YouT
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Social Media Content
 

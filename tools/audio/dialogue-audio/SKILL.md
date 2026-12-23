@@ -4,7 +4,7 @@ description: "Multi-speaker dialogue audio creation with ElevenLabs and Dia TTS.
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Dialogue Audio
 

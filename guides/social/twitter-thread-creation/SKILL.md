@@ -4,7 +4,7 @@ description: "Twitter/X thread writing with hook tweets, thread structure, and e
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Twitter/X Thread Creation
 

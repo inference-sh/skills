@@ -4,7 +4,7 @@ description: "App Store and Google Play screenshot creation with exact platform 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # App Store Screenshots
 

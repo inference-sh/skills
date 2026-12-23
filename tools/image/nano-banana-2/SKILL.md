@@ -4,7 +4,7 @@ description: "Generate images with Google Gemini Nano Banana 2.1, Google's newes
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Nano Banana 2.1 - Gemini Nano Banana 2.1
 

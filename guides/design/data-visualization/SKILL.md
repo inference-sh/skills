@@ -4,7 +4,7 @@ description: "Data visualization with chart selection, color theory, and annotat
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Data Visualization
 

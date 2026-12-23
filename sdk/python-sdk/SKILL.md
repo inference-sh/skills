@@ -4,7 +4,7 @@ description: "Python SDK for Maku - run AI apps, build agents, and integrate wit
 allowed-tools: Bash(pip install inferencesh), Bash(python *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Python SDK
 

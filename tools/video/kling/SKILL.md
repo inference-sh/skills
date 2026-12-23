@@ -4,7 +4,7 @@ description: "Generate video and images with Kling AI models via Maku CLI. Model
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Kling Video and Image Generation
 

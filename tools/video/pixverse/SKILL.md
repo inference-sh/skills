@@ -4,7 +4,7 @@ description: "Generate, extend, compose and edit videos with PixVerse models via
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # PixVerse Video Generation
 

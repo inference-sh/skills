@@ -4,7 +4,7 @@ description: "Anthropic Claude models via Maku CLI. Models: Claude Fable 5.1, Cl
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Claude
 

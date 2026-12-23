@@ -4,7 +4,7 @@ description: "AI product photography with studio lighting, lifestyle shots, and 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Product Photography
 

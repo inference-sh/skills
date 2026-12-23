@@ -4,7 +4,7 @@ description: "Create AI avatar and talking head videos via Maku CLI. Recommended
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Avatar & Talking Head Videos
 

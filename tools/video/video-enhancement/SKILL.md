@@ -4,7 +4,7 @@ description: "Upscale, restore, denoise, interpolate and edit existing videos vi
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Video Enhancement
 

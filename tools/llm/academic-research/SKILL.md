@@ -4,7 +4,7 @@ description: "Search and fetch academic papers and archives via Maku CLI. Apps: 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Academic Research
 

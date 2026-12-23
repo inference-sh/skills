@@ -4,7 +4,7 @@ description: "Generate AI music and songs with MiniMax Music, ElevenLabs, Diffry
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Music Generation
 

@@ -1,10 +1,10 @@
 ---
 name: runway
 description: "Generate and transform video and images with Runway models via inference.sh CLI. Models: Gen-4.5, Gen-4 Turbo, Aleph 2.0, Act-Two, Gen-4 Image, Gen-4 Image Turbo. Capabilities: text-to-video, image-to-video, 2-10s duration, video-to-video transformation with keyframe guidance, character performance transfer from a reference video, text-to-image with tagged reference images. Use for: cinematic clips, animating stills, restyling footage, reframing aspect ratio, character animation, consistent characters across images. Triggers: runway, runwayml, runway gen 4, gen-4, gen 4.5, gen-4.5, gen-4 turbo, runway aleph, aleph 2, act-two, act two, runway act, runway image, gen-4 image, runway video, performance transfer"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Runway Video and Image Generation
 
@@ -12,12 +12,12 @@ Generate, transform and animate video and images with Runway models via [inferen
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run runway/gen-4-5 --input '{"prompt": "a paper boat drifting down a rain-soaked city gutter, macro shot"}'
+maku app run runway/gen-4-5 --input '{"prompt": "a paper boat drifting down a rain-soaked city gutter, macro shot"}'
 ```
 
 ## Models
@@ -36,7 +36,7 @@ Runway apps use pixel ratios (`1280:720`) instead of `16:9`. Aleph 2.0 is the ex
 ## Search Runway Apps
 
 ```bash
-belt app search "runway"
+maku app search "runway"
 ```
 
 ## Examples
@@ -46,7 +46,7 @@ belt app search "runway"
 Text-to-video supports `1280:720` or `720:1280` only.
 
 ```bash
-belt app run runway/gen-4-5 --input '{
+maku app run runway/gen-4-5 --input '{
   "prompt": "a lone hiker crossing a glacier at sunset, wide drone shot, slow push in",
   "ratio": "1280:720",
   "duration": 10
@@ -58,7 +58,7 @@ belt app run runway/gen-4-5 --input '{
 Image-to-video adds `1104:832`, `832:1104`, `960:960` and `1584:672`.
 
 ```bash
-belt app run runway/gen-4-5 --input '{
+maku app run runway/gen-4-5 --input '{
   "prompt": "the cat turns its head toward the window, curtains moving in the breeze",
   "image": "https://cat-photo.jpg",
   "ratio": "960:960",
@@ -69,7 +69,7 @@ belt app run runway/gen-4-5 --input '{
 ### Fast Image-to-Video (Gen-4 Turbo)
 
 ```bash
-belt app run runway/gen-4-turbo --input '{
+maku app run runway/gen-4-turbo --input '{
   "prompt": "slow orbit around the product, soft studio light",
   "image": "https://product.jpg",
   "ratio": "720:1280",
@@ -80,7 +80,7 @@ belt app run runway/gen-4-turbo --input '{
 ### Transform a Video (Aleph 2.0)
 
 ```bash
-belt app run runway/aleph-2 --input '{
+maku app run runway/aleph-2 --input '{
   "video": "https://street-clip.mp4",
   "prompt": "turn the scene into a snowy winter evening with warm street lights"
 }'
@@ -91,7 +91,7 @@ belt app run runway/aleph-2 --input '{
 Up to 5 keyframes, each with a reference image at a timestamp. `range` sets how many seconds around the timestamp the guidance applies.
 
 ```bash
-belt app run runway/aleph-2 --input '{
+maku app run runway/aleph-2 --input '{
   "video": "https://interview.mp4",
   "prompt": "restyle as a hand-painted watercolor animation",
   "target_aspect_ratio": "9:16",
@@ -107,7 +107,7 @@ belt app run runway/aleph-2 --input '{
 The character mimics the performance in `reference_video` (3-30s, max 16MB).
 
 ```bash
-belt app run runway/act-two --input '{
+maku app run runway/act-two --input '{
   "character": "https://cartoon-character.png",
   "character_type": "image",
   "reference_video": "https://me-talking.mp4",
@@ -122,7 +122,7 @@ Use `"character_type": "video"` to drive a character that is already in a video 
 ### Text-to-Image (Gen-4 Image)
 
 ```bash
-belt app run runway/gen-4-image --input '{
+maku app run runway/gen-4-image --input '{
   "prompt": "editorial photo of a vintage espresso machine on a marble counter",
   "ratio": "1920:1080"
 }'
@@ -133,7 +133,7 @@ belt app run runway/gen-4-image --input '{
 Tag reference images and use `@tagName` in the prompt to keep characters or objects consistent.
 
 ```bash
-belt app run runway/gen-4-image --input '{
+maku app run runway/gen-4-image --input '{
   "prompt": "@maya sitting in @cafe reading a book, morning light",
   "reference_images": [
     {"image": "https://maya-portrait.jpg", "tag": "maya"},
@@ -146,7 +146,7 @@ belt app run runway/gen-4-image --input '{
 ### Fast Image Edit (Gen-4 Image Turbo)
 
 ```bash
-belt app run runway/gen-4-image-turbo --input '{
+maku app run runway/gen-4-image-turbo --input '{
   "prompt": "the character standing on @rooftop at night, city lights behind",
   "image": "https://hero-character.jpg",
   "additional_references": [{"image": "https://rooftop.jpg", "tag": "rooftop"}],
@@ -158,14 +158,14 @@ belt app run runway/gen-4-image-turbo --input '{
 
 ```bash
 # 1. Create a keyframe with a tagged character reference
-belt app run runway/gen-4-image --input '{
+maku app run runway/gen-4-image --input '{
   "prompt": "@maya on a train platform in the rain",
   "reference_images": [{"image": "https://maya-portrait.jpg", "tag": "maya"}],
   "ratio": "1280:720"
 }'
 
 # 2. Animate the keyframe
-belt app run runway/gen-4-5 --input '{
+maku app run runway/gen-4-5 --input '{
   "prompt": "the train arrives, her coat moves in the wind, she looks up",
   "image": "<image-url-from-step-1>",
   "ratio": "1280:720",
@@ -229,17 +229,17 @@ Gen-4 Turbo takes the same fields, with `image` required.
 | `runway/gen-4-image` | $0.05/image (720p), $0.08/image (1080p) |
 | `runway/gen-4-image-turbo` | $0.02/image |
 
-Estimate before running: `belt app estimate runway/gen-4-5 --input input.json`.
+Estimate before running: `maku app estimate runway/gen-4-5 --input input.json`.
 
 ## Sample Workflow
 
 ```bash
 # 1. Generate sample input to see all options
-belt app sample runway/gen-4-5 --save input.json
+maku app sample runway/gen-4-5 --save input.json
 
 # 2. Edit the prompt
 # 3. Run
-belt app run runway/gen-4-5 --input input.json
+maku app run runway/gen-4-5 --input input.json
 ```
 
 ## Related Skills
@@ -264,7 +264,7 @@ npx skills add inference-sh/skills@seedance
 npx skills add inference-sh/skills@google-veo
 ```
 
-Browse all video apps: `belt app list --category video`
+Browse all video apps: `maku app list --category video`
 
 ## Documentation
 

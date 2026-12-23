@@ -3,19 +3,19 @@
 ## Basic Run
 
 ```bash
-belt app run user/app-name --input input.json
+maku app run user/app-name --input input.json
 ```
 
 ## Inline JSON
 
 ```bash
-belt app run falai/flux-dev-lora --input '{"prompt": "a sunset over mountains"}'
+maku app run falai/flux-dev-lora --input '{"prompt": "a sunset over mountains"}'
 ```
 
 ## Version Pinning
 
 ```bash
-belt app run user/app-name@1.0.0 --input input.json
+maku app run user/app-name@1.0.0 --input input.json
 ```
 
 ## Local File Uploads
@@ -24,16 +24,16 @@ The CLI automatically uploads local files when you provide a file path instead o
 
 ```bash
 # Upscale a local image
-belt app run falai/topaz-image-upscaler --input '{"image": "/path/to/photo.jpg", "upscale_factor": 2}'
+maku app run falai/topaz-image-upscaler --input '{"image": "/path/to/photo.jpg", "upscale_factor": 2}'
 
 # Image-to-video from local file
-belt app run falai/wan-2-5-i2v --input '{"image": "./my-image.png", "prompt": "make it move"}'
+maku app run falai/wan-2-5-i2v --input '{"image": "./my-image.png", "prompt": "make it move"}'
 
 # Avatar with local audio and image
-belt app run bytedance/omnihuman-1-5 --input '{"audio": "/path/to/speech.mp3", "image": "/path/to/face.jpg"}'
+maku app run bytedance/omnihuman-1-5 --input '{"audio": "/path/to/speech.mp3", "image": "/path/to/face.jpg"}'
 
 # Post tweet with local media
-belt app run x/post-create --input '{"text": "Check this out!", "media": ["./screenshot.png"]}'
+maku app run x/post-create --input '{"text": "Check this out!", "media": ["./screenshot.png"]}'
 ```
 
 Supported paths:
@@ -46,19 +46,19 @@ Supported paths:
 Before running, generate a sample input file:
 
 ```bash
-belt app sample falai/flux-dev-lora
+maku app sample falai/flux-dev-lora
 ```
 
 Save to file:
 
 ```bash
-belt app sample falai/flux-dev-lora --save input.json
+maku app sample falai/flux-dev-lora --save input.json
 ```
 
 Then edit `input.json` and run:
 
 ```bash
-belt app run falai/flux-dev-lora --input input.json
+maku app run falai/flux-dev-lora --input input.json
 ```
 
 ## Workflow Example
@@ -67,10 +67,10 @@ belt app run falai/flux-dev-lora --input input.json
 
 ```bash
 # 1. Get app details
-belt app get falai/flux-dev-lora
+maku app get falai/flux-dev-lora
 
 # 2. Generate sample input
-belt app sample falai/flux-dev-lora --save input.json
+maku app sample falai/flux-dev-lora --save input.json
 
 # 3. Edit input.json
 # {
@@ -80,14 +80,14 @@ belt app sample falai/flux-dev-lora --save input.json
 # }
 
 # 4. Run
-belt app run falai/flux-dev-lora --input input.json
+maku app run falai/flux-dev-lora --input input.json
 ```
 
 ### Video Generation with Veo
 
 ```bash
 # 1. Generate sample
-belt app sample google/veo-3-1-fast --save input.json
+maku app sample google/veo-3-1-fast --save input.json
 
 # 2. Edit prompt
 # {
@@ -95,14 +95,14 @@ belt app sample google/veo-3-1-fast --save input.json
 # }
 
 # 3. Run
-belt app run google/veo-3-1-fast --input input.json
+maku app run google/veo-3-1-fast --input input.json
 ```
 
 ### Text-to-Speech
 
 ```bash
 # Quick inline run
-belt app run falai/kokoro-tts --input '{"prompt": "Hello, this is a test."}'
+maku app run falai/kokoro-tts --input '{"prompt": "Hello, this is a test."}'
 ```
 
 ## Task Tracking
@@ -118,13 +118,13 @@ For long-running tasks, you can check status anytime:
 
 ```bash
 # Check task status
-belt task get abc123def456
+maku task get abc123def456
 
 # Get result as JSON
-belt task get abc123def456 --json
+maku task get abc123def456 --json
 
 # Save result to file
-belt task get abc123def456 --save result.json
+maku task get abc123def456 --save result.json
 ```
 
 ### Run Without Waiting
@@ -133,10 +133,10 @@ For very long tasks, run in background:
 
 ```bash
 # Submit and return immediately
-belt app run google/veo-3-1 --input input.json --no-wait
+maku app run google/veo-3-1 --input input.json --no-wait
 
 # Check later
-belt task get <task-id>
+maku task get <task-id>
 ```
 
 ## Output
@@ -160,8 +160,8 @@ Example output:
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| "invalid input" | Schema mismatch | Check `belt app get` for required fields |
-| "app not found" | Wrong app name | Check `belt app search` |
+| "invalid input" | Schema mismatch | Check `maku app get` for required fields |
+| "app not found" | Wrong app name | Check `maku app search` |
 | "quota exceeded" | Out of credits | Check account balance |
 
 ## Documentation

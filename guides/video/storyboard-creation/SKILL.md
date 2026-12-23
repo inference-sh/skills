@@ -1,10 +1,10 @@
 ---
 name: storyboard-creation
 description: "Film and video storyboarding with shot vocabulary, continuity rules, and panel layout. Covers shot types, camera angles, movement, 180-degree rule, and annotation format. Use for: video planning, film pre-production, ad storyboards, music video planning, animation. Triggers: storyboard, storyboarding, shot list, film planning, video planning, pre production, shot composition, camera angles, scene planning, visual script, animatic, storyboard panels, video storyboard"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Storyboard Creation
 
@@ -12,20 +12,20 @@ Create visual storyboards with AI image generation via [inference.sh](https://in
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a storyboard panel
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "storyboard panel, wide establishing shot of a modern city skyline at sunset, cinematic composition, slightly desaturated colors, film still style, 16:9 aspect ratio",
   "width": 1248,
   "height": 832
 }'
 
 # Stitch two panels side by side (repeat to add more)
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "panel1.png",
   "image2": "panel2.png",
   "orientation": "horizontal"
@@ -50,21 +50,21 @@ belt app run infsh/stitch-images --input '{
 
 ```bash
 # Close-Up — emotion focus
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "close-up shot of a woman face showing concern, soft dramatic lighting from the left, shallow depth of field, cinematic film still, slightly desaturated",
   "width": 1248,
   "height": 832
 }'
 
 # Medium Shot — dialogue scene
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "medium shot of two people talking across a table in a cafe, warm afternoon light through windows, natural composition, cinematic film still, 35mm lens look",
   "width": 1248,
   "height": 832
 }'
 
 # Wide Shot — establishing
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "wide establishing shot of a futuristic laboratory interior, dramatic overhead lighting, long corridor with glass walls, sci-fi atmosphere, cinematic composition, anamorphic lens style",
   "width": 1248,
   "height": 832
@@ -199,19 +199,19 @@ Use consistent style across all panels:
 STYLE="cinematic film still, slightly desaturated, warm color grade, 35mm lens, shallow depth of field"
 
 # Panel 1.1 — Wide establishing
-belt app run falai/flux-dev-lora --input "{
+maku app run falai/flux-dev-lora --input "{
   \"prompt\": \"wide shot of a modern glass office building exterior, morning golden hour light, people entering, $STYLE\",
   \"width\": 1248, \"height\": 832
 }" --no-wait
 
 # Panel 1.2 — Medium shot
-belt app run falai/flux-dev-lora --input "{
+maku app run falai/flux-dev-lora --input "{
   \"prompt\": \"medium shot of a professional woman walking through a modern open office, carrying coffee cup, morning light through windows, $STYLE\",
   \"width\": 1248, \"height\": 832
 }" --no-wait
 
 # Panel 1.3 — Close-up
-belt app run falai/flux-dev-lora --input "{
+maku app run falai/flux-dev-lora --input "{
   \"prompt\": \"close-up of a woman face looking down at her desk with curious expression, soft office lighting, $STYLE\",
   \"width\": 1248, \"height\": 832
 }" --no-wait
@@ -221,20 +221,20 @@ belt app run falai/flux-dev-lora --input "{
 
 ```bash
 # Stitch panels into a row (two images per call, chain for more)
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "panel_1_1.png",
   "image2": "panel_1_2.png",
   "orientation": "horizontal"
 }'
 
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "panel_1_1-2.png",
   "image2": "panel_1_3.png",
   "orientation": "horizontal"
 }'
 
 # Then stitch rows vertically for full page
-belt app run infsh/stitch-images --input '{
+maku app run infsh/stitch-images --input '{
   "image1": "row1.png",
   "image2": "row2.png",
   "orientation": "vertical"
@@ -269,5 +269,5 @@ npx skills add inference-sh/skills@video-prompting-guide
 npx skills add inference-sh/skills@prompt-engineering
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

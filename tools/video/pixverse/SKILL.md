@@ -1,10 +1,10 @@
 ---
 name: pixverse
 description: "Generate, extend, compose and edit videos with PixVerse models via inference.sh CLI. Models: PixVerse V6, C1, Extend, Fusion, Modify, Lip Sync, Avatar, plus PixVerse Lipsync on fal.ai. Capabilities: text-to-video, image-to-video, 360p-1080p, 5-15s, video continuation, multi-subject composition from reference images, text-guided video editing with masks and reference images, lip sync from audio or TTS, talking avatars from a portrait. Use for: social clips, longer sequences built by extension, putting specific people, products or pets into one scene, swapping subjects in footage, dubbing, talking presenters. Triggers: pixverse, pixverse v6, pixverse c1, pixverse extend, pixverse fusion, pixverse modify, pixverse lipsync, pixverse lip sync, pixverse avatar, extend video, video continuation, compose subjects video, reference to video"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # PixVerse Video Generation
 
@@ -12,12 +12,12 @@ Generate, extend, compose, edit and lip sync videos with PixVerse models via [in
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run pixverse/v6 --input '{"prompt": "a hot air balloon rising over misty valleys at sunrise, gentle drift, cinematic wide shot"}'
+maku app run pixverse/v6 --input '{"prompt": "a hot air balloon rising over misty valleys at sunrise, gentle drift, cinematic wide shot"}'
 ```
 
 ## Models
@@ -33,14 +33,14 @@ belt app run pixverse/v6 --input '{"prompt": "a hot air balloon rising over mist
 | PixVerse Avatar | `pixverse/avatar` | Talking avatar video from a portrait image and audio or TTS |
 | PixVerse Lipsync (fal.ai) | `falai/pixverse-lipsync` | Lip sync with audio or TTS from 14 named voices |
 
-V6 and C1 share the same inputs and are billed per second. Prompts of 25-200 words are recommended. List all PixVerse apps with `belt app search "pixverse"`.
+V6 and C1 share the same inputs and are billed per second. Prompts of 25-200 words are recommended. List all PixVerse apps with `maku app search "pixverse"`.
 
 ## Examples
 
 ### Text-to-Video (V6)
 
 ```bash
-belt app run pixverse/v6 --input '{
+maku app run pixverse/v6 --input '{
   "prompt": "a golden retriever puppy chases soap bubbles across a sunny backyard lawn, low camera following at ground level, shallow depth of field, warm afternoon light",
   "quality": "1080p",
   "duration": 8,
@@ -54,7 +54,7 @@ belt app run pixverse/v6 --input '{
 With an `image`, the video uses the image aspect ratio; `aspect_ratio` applies to text-to-video only.
 
 ```bash
-belt app run pixverse/v6 --input '{
+maku app run pixverse/v6 --input '{
   "prompt": "the woman turns toward the camera and smiles as wind moves her hair",
   "image": "https://portrait.jpg",
   "quality": "720p",
@@ -65,7 +65,7 @@ belt app run pixverse/v6 --input '{
 ### Fast Motion (C1)
 
 ```bash
-belt app run pixverse/c1 --input '{
+maku app run pixverse/c1 --input '{
   "prompt": "a motorcycle races along a coastal highway, camera tracking alongside, sea spray, late afternoon sun",
   "motion_mode": "fast",
   "quality": "720p",
@@ -79,7 +79,7 @@ belt app run pixverse/c1 --input '{
 Source video: MP4/MOV, max 50MB, max 1920px, max 30s. `duration` is 5 or 8; 1080p supports 5s only. Fast motion mode is available for 5s, not at 1080p.
 
 ```bash
-belt app run pixverse/extend --input '{
+maku app run pixverse/extend --input '{
   "video": "https://my-clip.mp4",
   "prompt": "the puppy catches a bubble and tumbles onto the grass",
   "duration": 8,
@@ -92,7 +92,7 @@ belt app run pixverse/extend --input '{
 Give each image a unique `ref_name` and a `type` of `subject` or `background`. In the prompt, prefix the name with `@` and follow it with a space.
 
 ```bash
-belt app run pixverse/fusion --input '{
+maku app run pixverse/fusion --input '{
   "prompt": "@dog runs up to @girl on @beach and she throws a frisbee",
   "image_references": [
     {"image": "https://my-dog.jpg", "ref_name": "dog", "type": "subject"},
@@ -113,7 +113,7 @@ belt app run pixverse/fusion --input '{
 Reference images are addressed as `@img0`, `@img1`, `@img2` (max 3). Mask selections are addressed as `@selection0`, `@selection1`. Output is 540p. Source video: max 100MB, max 1920px, max 30s.
 
 ```bash
-belt app run pixverse/modify --input '{
+maku app run pixverse/modify --input '{
   "video": "https://street-scene.mp4",
   "prompt": "replace the red car with the car in @img0",
   "reference_images": ["https://blue-sports-car.jpg"]
@@ -125,7 +125,7 @@ belt app run pixverse/modify --input '{
 Source video: MP4/MOV/WebM, max 100MB, max 60s. Audio: MP3/WAV/M4A/AAC, max 60s. Provide either `audio` or `tts_text`.
 
 ```bash
-belt app run pixverse/lip-sync --input '{
+maku app run pixverse/lip-sync --input '{
   "video": "https://presenter.mp4",
   "audio": "https://voiceover.mp3"
 }'
@@ -136,7 +136,7 @@ belt app run pixverse/lip-sync --input '{
 `tts_text` is max 200 chars and requires `tts_speaker_id` (`auto` picks a voice).
 
 ```bash
-belt app run pixverse/lip-sync --input '{
+maku app run pixverse/lip-sync --input '{
   "video": "https://presenter.mp4",
   "tts_text": "Welcome back to the channel. Today we are testing three new cameras.",
   "tts_speaker_id": "auto"
@@ -148,7 +148,7 @@ belt app run pixverse/lip-sync --input '{
 Portrait: PNG/JPG/WebP, max 20MB. Audio max 30s, or `tts_text` of 30-200 chars with `tts_speaker_id`.
 
 ```bash
-belt app run pixverse/avatar --input '{
+maku app run pixverse/avatar --input '{
   "image": "https://headshot.jpg",
   "tts_text": "Hi, I am your onboarding guide. Let me show you around the dashboard.",
   "tts_speaker_id": "auto",
@@ -160,7 +160,7 @@ belt app run pixverse/avatar --input '{
 ### Lip Sync on fal.ai
 
 ```bash
-belt app run falai/pixverse-lipsync --input '{
+maku app run falai/pixverse-lipsync --input '{
   "video": "https://speaker.mp4",
   "text": "Thanks for watching, see you next week.",
   "voice_id": "Emily"
@@ -175,14 +175,14 @@ belt app run falai/pixverse-lipsync --input '{
 
 ```bash
 # 1. Generate the opening clip
-belt app run pixverse/v6 --input '{
+maku app run pixverse/v6 --input '{
   "prompt": "a lighthouse keeper climbs the spiral stairs carrying a lantern, night, storm outside",
   "quality": "720p",
   "duration": 8
 }'
 
 # 2. Continue it (repeat for longer sequences; the source must stay under 30s)
-belt app run pixverse/extend --input '{
+maku app run pixverse/extend --input '{
   "video": "<video-url-from-step-1>",
   "prompt": "he reaches the top and lights the great lamp, beam sweeps across the sea",
   "duration": 8,
@@ -194,7 +194,7 @@ belt app run pixverse/extend --input '{
 
 ```bash
 # Product + model + location in one shot
-belt app run pixverse/fusion --input '{
+maku app run pixverse/fusion --input '{
   "prompt": "@model holds up @bottle and smiles inside @studio , slow push in",
   "image_references": [
     {"image": "https://model.jpg", "ref_name": "model", "type": "subject"},
@@ -210,14 +210,14 @@ belt app run pixverse/fusion --input '{
 
 ```bash
 # 1. Generate a talking-head shot
-belt app run pixverse/v6 --input '{
+maku app run pixverse/v6 --input '{
   "prompt": "medium close-up of a news anchor at a desk looking into the camera, studio lighting, speaking",
   "quality": "1080p",
   "duration": 10
 }'
 
 # 2. Make the anchor say your script
-belt app run pixverse/lip-sync --input '{
+maku app run pixverse/lip-sync --input '{
   "video": "<video-url-from-step-1>",
   "audio": "https://script-read.mp3"
 }'
@@ -262,7 +262,7 @@ belt app run pixverse/lip-sync --input '{
 
 ## Pricing
 
-Prices vary by resolution and duration. Check with `belt app pricing <app-id>` and estimate a specific input with `belt app estimate <app-id> --input input.json`.
+Prices vary by resolution and duration. Check with `maku app pricing <app-id>` and estimate a specific input with `maku app estimate <app-id> --input input.json`.
 
 ## Related Skills
 
@@ -289,7 +289,7 @@ npx skills add inference-sh/skills@seedance
 npx skills add inference-sh/skills@google-veo
 ```
 
-Browse all video apps: `belt app list --category video`
+Browse all video apps: `maku app list --category video`
 
 ## Documentation
 

@@ -3,13 +3,13 @@
 ## Install the CLI
 
 ```bash
-curl -fsSL https://cli.inference.sh | sh
+curl -fsSL https://cli.maku.ai | sh
 ```
 
 ## Login
 
 ```bash
-belt login
+maku login
 ```
 
 This opens a browser for authentication. After login, credentials are stored locally.
@@ -17,15 +17,15 @@ This opens a browser for authentication. After login, credentials are stored loc
 ### Non-interactive login
 
 ```bash
-belt login --key <api-key>
+maku login --key <api-key>
 ```
 
-Without a TTY, `belt login` prints a URL; the browser then shows a claim code. Run `belt login --code <code>` on the same machine within 5 minutes.
+Without a TTY, `maku login` prints a URL; the browser then shows a claim code. Run `maku login --code <code>` on the same machine within 5 minutes.
 
 ## Check Authentication
 
 ```bash
-belt me
+maku me
 ```
 
 Shows your user info if authenticated.
@@ -38,27 +38,27 @@ For CI/CD, scripts or agents, set your API key (read on every command, no login 
 export INFERENCE_API_KEY=your-api-key
 ```
 
-This is the same variable the SDKs and curl examples read. `INFSH_API_KEY` still works but is deprecated; older belt versions read only `INFSH_API_KEY`.
+This is the same variable the SDKs and curl examples read. `INFSH_API_KEY` still works but is deprecated; older CLI versions read only `INFSH_API_KEY`.
 
 The environment variable overrides the config file.
 
 ## Update CLI
 
 ```bash
-belt update
+maku update
 ```
 
 Or reinstall:
 
 ```bash
-curl -fsSL https://cli.inference.sh | sh
+curl -fsSL https://cli.maku.ai | sh
 ```
 
 ## Troubleshooting
 
 | Error | Solution |
 |-------|----------|
-| "not authenticated" | Run `belt login` |
+| "not authenticated" | Run `maku login` |
 | "command not found" | Reinstall CLI or add to PATH |
 | "API key invalid" | Check `INFERENCE_API_KEY` or re-login |
 

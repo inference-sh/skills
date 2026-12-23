@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-dialogue
 description: "ElevenLabs multi-speaker dialogue generation - create conversations with different voices in a single audio file via inference.sh CLI. Capabilities: multi-voice dialogue, script-based generation, voice direction, conversation audio. Use for: podcasts, audiobooks, explainers, tutorials, character dialogue, video scripts. Triggers: elevenlabs dialogue, eleven labs dialogue, multi speaker, conversation audio, dialogue generation, text to dialogue, multi voice, voice acting, podcast dialogue, character voices, script to audio, elevenlabs conversation, two speakers"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Dialogue
 
@@ -14,13 +14,13 @@ Generate multi-speaker dialogue audio via [inference.sh](https://inference.sh) C
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate dialogue
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "Have you tried the new feature?", "voice": "george"},
     {"text": "Not yet, but I heard it is amazing.", "voice": "aria"},
@@ -55,7 +55,7 @@ Male: `george`, `adam`, `bill`, `brian`, `callum`, `charlie`, `chris`, `daniel`,
 Add directions in square brackets to control delivery:
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "[excitedly] Guess what happened today!", "voice": "aria"},
     {"text": "[curiously] What? Tell me!", "voice": "george"},
@@ -84,7 +84,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 ### Podcast Episode
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "Welcome back to Tech Talk! Today we are discussing the latest in AI.", "voice": "george"},
     {"text": "Thanks for having me. This is such an exciting topic right now.", "voice": "aria"},
@@ -99,7 +99,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 ### Tutorial / Explainer
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "Can you walk me through the setup process?", "voice": "jessica"},
     {"text": "Sure. Step one, install the CLI. It takes about thirty seconds.", "voice": "daniel"},
@@ -114,7 +114,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 ### Audiobook Dialogue
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "[whispering] Do you hear that?", "voice": "lily"},
     {"text": "[nervously] Hear what? I do not hear anything.", "voice": "harry"},
@@ -128,7 +128,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 ### Product Demo
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "So what makes this different from other solutions?", "voice": "brian"},
     {"text": "Three things. Speed, quality, and simplicity.", "voice": "alice"},
@@ -141,7 +141,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 ### Customer Support Training
 
 ```bash
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "[frustrated] I have been waiting for twenty minutes and my issue is still not resolved.", "voice": "adam"},
     {"text": "[empathetically] I completely understand your frustration, and I apologize for the wait. Let me look into this right away.", "voice": "sarah"},
@@ -166,7 +166,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 
 ```bash
 # 1. Generate dialogue
-belt app run elevenlabs/text-to-dialogue --input '{
+maku app run elevenlabs/text-to-dialogue --input '{
   "segments": [
     {"text": "Welcome to the show.", "voice": "george"},
     {"text": "Great to be here.", "voice": "aria"}
@@ -174,7 +174,7 @@ belt app run elevenlabs/text-to-dialogue --input '{
 }' > dialogue.json
 
 # 2. Generate background music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Soft podcast background music, non-intrusive",
   "duration_seconds": 30
 }' > music.json
@@ -211,4 +211,4 @@ npx skills add inference-sh/skills@dialogue-audio
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

@@ -1,10 +1,10 @@
 ---
 name: ai-content-pipeline
 description: "Build multi-step AI content creation pipelines combining image, video, audio, and text. Workflow examples: generate image -> animate -> add voiceover -> merge with music. Tools: FLUX, Veo, Kokoro TTS, OmniHuman, media merger, upscaling. Use for: YouTube videos, social media content, marketing materials, automated content. Triggers: content pipeline, ai workflow, content creation, multi-step ai, content automation, ai video workflow, generate and edit, ai content factory, automated content creation, ai production pipeline, media pipeline, content at scale"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Content Pipeline
 
@@ -14,14 +14,14 @@ Build multi-step content creation pipelines via [inference.sh](https://inference
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Simple pipeline: Generate image -> Animate to video
-belt app run pruna/flux-dev --input '{"prompt": "portrait of a woman smiling"}' > image.json
-belt app run alibaba/wan-2-7-i2v --input '{"first_frame": "<url-from-previous>", "prompt": "slow camera push-in"}'
+maku app run pruna/flux-dev --input '{"prompt": "portrait of a woman smiling"}' > image.json
+maku app run alibaba/wan-2-7-i2v --input '{"first_frame": "<url-from-previous>", "prompt": "slow camera push-in"}'
 ```
 
 
@@ -53,23 +53,23 @@ Create a complete short-form video from a topic.
 
 ```bash
 # 1. Generate script with Claude
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Write a 30-second script about the future of AI. Make it engaging and conversational. Just the script, no stage directions."
 }' > script.json
 
 # 2. Generate voiceover with Kokoro
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<script-text>",
   "voice": "af_sarah"
 }' > voice.json
 
 # 3. Generate background image with FLUX
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "Futuristic city skyline at sunset, cyberpunk aesthetic, 4K wallpaper"
 }' > background.json
 
 # 4. Animate image to video with Wan
-belt app run alibaba/wan-2-7-i2v --input '{
+maku app run alibaba/wan-2-7-i2v --input '{
   "first_frame": "<background-url>",
   "prompt": "slow camera pan across cityscape, subtle movement"
 }' > video.json
@@ -77,7 +77,7 @@ belt app run alibaba/wan-2-7-i2v --input '{
 # 5. Add captions (manually or with another tool)
 
 # 6. Merge video with audio
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "<video-url>",
   "audio_file": "<voice-url>"
 }'
@@ -89,23 +89,23 @@ Create an AI avatar presenting content.
 
 ```bash
 # 1. Write the script
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Write a 1-minute explainer script about quantum computing for beginners."
 }' > script.json
 
 # 2. Generate speech
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<script>",
   "voice": "am_michael"
 }' > speech.json
 
 # 3. Generate or use a portrait image
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "Professional headshot of a friendly tech presenter, neutral background, looking at camera"
 }' > portrait.json
 
 # 4. Create talking head video
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "<portrait-url>",
   "audio": "<speech-url>"
 }' > talking_head.json
@@ -117,23 +117,23 @@ Create a product showcase video.
 
 ```bash
 # 1. Generate product image
-belt app run pruna/flux-dev --input '{
+maku app run pruna/flux-dev --input '{
   "prompt": "Sleek wireless earbuds on white surface, studio lighting, product photography"
 }' > product.json
 
 # 2. Animate product reveal
-belt app run alibaba/wan-2-7-i2v --input '{
+maku app run alibaba/wan-2-7-i2v --input '{
   "first_frame": "<product-url>",
   "prompt": "slow 360 rotation, smooth motion"
 }' > product_video.json
 
 # 3. Upscale video quality
-belt app run falai/topaz-video-upscaler --input '{
+maku app run falai/topaz-video-upscaler --input '{
   "video": "<product-video-url>"
 }' > upscaled.json
 
 # 4. Add background music
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "<upscaled-url>",
   "audio_file": "https://your-music.mp3"
 }'
@@ -145,34 +145,34 @@ Convert written content to video format.
 
 ```bash
 # 1. Summarize blog post
-belt app run anthropic/claude-haiku-5-5 --input '{
+maku app run anthropic/claude-haiku-5-5 --input '{
   "text": "Summarize this blog post into 5 key points for a video script: <blog-content>"
 }' > summary.json
 
 # 2. Generate images for each point
 for i in 1 2 3 4 5; do
-  belt app run pruna/flux-dev --input "{
+  maku app run pruna/flux-dev --input "{
     \"prompt\": \"Visual representing point $i: <point-text>\"
   }" > "image_$i.json"
 done
 
 # 3. Animate each image
 for i in 1 2 3 4 5; do
-  belt app run alibaba/wan-2-7-i2v --input "{
+  maku app run alibaba/wan-2-7-i2v --input "{
     \"first_frame\": \"<image-$i-url>\",
     \"prompt\": \"subtle camera motion\"
   }" > "video_$i.json"
 done
 
 # 4. Generate voiceover
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<full-script>",
   "voice": "bf_emma",
   "language": "british-english"
 }' > narration.json
 
 # 5. Merge all clips
-belt app run infsh/media-merger --input '{
+maku app run infsh/media-merger --input '{
   "media_files": [
     {"file": "<video1>", "transition_type": "crossfade"},
     {"file": "<video2>", "transition_type": "crossfade"},
@@ -182,7 +182,7 @@ belt app run infsh/media-merger --input '{
   ]
 }' > merged.json
 
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "<merged-url>",
   "audio_file": "<narration-url>"
 }'
@@ -257,7 +257,7 @@ npx skills add inference-sh/skills@llm-models
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

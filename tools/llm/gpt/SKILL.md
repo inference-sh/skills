@@ -1,10 +1,10 @@
 ---
 name: gpt
 description: "OpenAI GPT models via inference.sh CLI. Models: GPT-6 Astra (frontier), GPT-6.1 Sol (near-Astra at lower cost), GPT-6 Luna (efficient, high-volume). 1M context, 128k output, reasoning effort, vision, file input, tool use, structured output. Daybreak variants for vetted cybersecurity work on your own OpenAI key. Use for: coding, agents, reasoning, document analysis, extraction, chat, high-volume classification. Triggers: gpt, openai, gpt-6, gpt 6, gpt-6 astra, gpt-6.1 sol, gpt-6 luna, openai api, chatgpt api, gpt api, openai model, daybreak, openai daybreak, gpt reasoning"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # GPT
 
@@ -12,12 +12,12 @@ Run OpenAI's GPT-6 models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run openai/gpt-6-1-sol --input '{"text": "Explain the CAP theorem with an example"}'
+maku app run openai/gpt-6-1-sol --input '{"text": "Explain the CAP theorem with an example"}'
 ```
 
 ## Models
@@ -35,10 +35,10 @@ All three: 1M context, 128k output, reasoning, vision, file input and tool use v
 `openai/gpt-6-astra-daybreak`, `openai/gpt-6-1-sol-daybreak`, `openai/gpt-6-luna-daybreak` are for security teams in OpenAI's Daybreak program (Trusted Access for Cyber). They run on your own Daybreak-enabled OpenAI project key, and OpenAI bills your organization directly. Reduced refusals require OpenAI approval (Red for Astra and Sol; Blue or Red for Luna). Connect the key once per workspace:
 
 ```bash
-belt credentials connect openai-daybreak --team
+maku credentials connect openai-daybreak --team
 ```
 
-Older GPT versions: `belt app search gpt`.
+Older GPT versions: `maku app search gpt`.
 
 ## Inputs
 
@@ -58,14 +58,14 @@ Older GPT versions: `belt app search gpt`.
 
 Output: `response`, `reasoning`, `tool_calls`, `usage`.
 
-Each app also has an `openai` function that takes Chat Completions `messages` directly: `belt app sample openai/gpt-6-astra -f openai`.
+Each app also has an `openai` function that takes Chat Completions `messages` directly: `maku app sample openai/gpt-6-astra -f openai`.
 
 ## Examples
 
 ### Frontier Reasoning with Astra
 
 ```bash
-belt app run openai/gpt-6-astra --input '{
+maku app run openai/gpt-6-astra --input '{
   "text": "Prove that there are infinitely many primes of the form 4k+3",
   "reasoning_effort": "high"
 }'
@@ -74,7 +74,7 @@ belt app run openai/gpt-6-astra --input '{
 ### Everyday Coding with Sol
 
 ```bash
-belt app run openai/gpt-6-1-sol --input '{
+maku app run openai/gpt-6-1-sol --input '{
   "system_prompt": "You are a TypeScript expert. Return only code.",
   "text": "Write a debounce hook for React with cancel support",
   "reasoning_effort": "medium"
@@ -84,7 +84,7 @@ belt app run openai/gpt-6-1-sol --input '{
 ### High Volume with Luna
 
 ```bash
-belt app run openai/gpt-6-luna --input '{
+maku app run openai/gpt-6-luna --input '{
   "text": "Tag this support ticket as billing, bug, or feature-request: I was charged twice this month.",
   "reasoning_effort": "none",
   "max_tokens": 10
@@ -94,7 +94,7 @@ belt app run openai/gpt-6-luna --input '{
 ### Document Analysis
 
 ```bash
-belt app run openai/gpt-6-1-sol --input '{
+maku app run openai/gpt-6-1-sol --input '{
   "text": "List every payment obligation and its due date in this contract",
   "files": ["https://example.com/contract.pdf"]
 }'
@@ -103,7 +103,7 @@ belt app run openai/gpt-6-1-sol --input '{
 ### Vision
 
 ```bash
-belt app run openai/gpt-6-astra --input '{
+maku app run openai/gpt-6-astra --input '{
   "text": "Transcribe the handwritten notes in this photo",
   "images": ["https://example.com/notes.jpg"]
 }'
@@ -112,7 +112,7 @@ belt app run openai/gpt-6-astra --input '{
 ### Structured Output
 
 ```bash
-belt app run openai/gpt-6-luna --input '{
+maku app run openai/gpt-6-luna --input '{
   "text": "Extract name and email: Contact Jane Doe at jane@example.com",
   "response_format": {
     "type": "json_schema",
@@ -129,7 +129,7 @@ belt app run openai/gpt-6-luna --input '{
 ### Tool Use
 
 ```bash
-belt app run openai/gpt-6-1-sol --input '{
+maku app run openai/gpt-6-1-sol --input '{
   "text": "Book a table for two at 7pm",
   "tools": [{
     "type": "function",
@@ -151,7 +151,7 @@ belt app run openai/gpt-6-1-sol --input '{
 
 ```bash
 # one JSON input per line
-belt app run openai/gpt-6-luna --batch inputs.jsonl
+maku app run openai/gpt-6-luna --batch inputs.jsonl
 ```
 
 ## Pricing
@@ -162,7 +162,7 @@ belt app run openai/gpt-6-luna --batch inputs.jsonl
 | GPT-6.1 Sol | $2.00/M | $0.10/M | $10.00/M |
 | GPT-6 Luna | $0.10/M | $0.01/M | $0.50/M |
 
-Daybreak variants bill your OpenAI organization. Estimate a run: `belt app estimate <app-id> --input input.json`.
+Daybreak variants bill your OpenAI organization. Estimate a run: `maku app estimate <app-id> --input input.json`.
 
 ## Related Skills
 
@@ -184,7 +184,7 @@ npx skills add inference-sh/skills@agent-tools
 npx skills add inference-sh/skills@web-search
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

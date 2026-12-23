@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-tts
 description: "ElevenLabs text-to-speech via inference.sh: Eleven v4 and v4 Turbo (newest, most expressive, audio tags, realtime streaming), Eleven v3, Multilingual v2 and Flash v2.5, each as its own app with 22+ premium voices. Capabilities: text-to-speech, realtime text-to-speech streaming, audio tags for emotion and delivery, voice selection, stability control, custom and cloned voices. Use for: voiceovers, audiobooks, video narration, podcasts, voice agents, accessibility, IVR. Triggers: elevenlabs, eleven labs, eleven v4, eleven v4 turbo, eleven v3, elevenlabs tts, premium tts, realtime tts, streaming tts, professional voice, ai voice, high quality tts, multilingual tts, voice generation, natural speech, realistic voice, voice over, speech synthesis"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Text-to-Speech
 
@@ -14,13 +14,13 @@ Premium text-to-speech with 22+ voices via [inference.sh](https://inference.sh) 
 
 ## Quick Start
 
-> Requires the inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires the inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate speech with Eleven v4
-belt app run elevenlabs/eleven-v4 --input '{"text": "Hello, welcome to our product demo.", "voice": "aria"}'
+maku app run elevenlabs/eleven-v4 --input '{"text": "Hello, welcome to our product demo.", "voice": "aria"}'
 ```
 
 The result has an `audio` URL to the generated file.
@@ -38,7 +38,7 @@ The result has an `audio` URL to the generated file.
 - Every app has `run`: the whole text in, an audio file out.
 - The two v4 apps also have `realtime`: text streamed in, speech streamed back as it is written (see Realtime Speech).
 - `elevenlabs/eleven-v4` and `elevenlabs/eleven-v3` also have `dialogue`: several voices in one take (see Dialogue).
-- Check the current price with `belt app pricing elevenlabs/eleven-v4`.
+- Check the current price with `maku app pricing elevenlabs/eleven-v4`.
 
 `elevenlabs/tts` is the older app that takes the model as an input. It still works; prefer the per-model apps above.
 
@@ -81,7 +81,7 @@ The result has an `audio` URL to the generated file.
 ### Basic Speech
 
 ```bash
-belt app run elevenlabs/eleven-v4 --input '{"text": "Welcome to our quarterly earnings presentation.", "voice": "george"}'
+maku app run elevenlabs/eleven-v4 --input '{"text": "Welcome to our quarterly earnings presentation.", "voice": "george"}'
 ```
 
 ### Audio Tags (v4 and v3)
@@ -89,7 +89,7 @@ belt app run elevenlabs/eleven-v4 --input '{"text": "Welcome to our quarterly ea
 Tags in square brackets are performed, not read aloud. They are free-form directions: emotion, delivery, accents, sounds.
 
 ```bash
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "[excited] We did it! [whispers] Nobody saw this coming. [laughs] What a day.",
   "voice": "jessica"
 }'
@@ -101,13 +101,13 @@ Common tags: `[laughs]`, `[whispers]`, `[sighs]`, `[excited]`, `[sad]`, `[shouts
 
 ```bash
 # Long narration, stable delivery
-belt app run elevenlabs/eleven-multilingual-v2 --input '{
+maku app run elevenlabs/eleven-multilingual-v2 --input '{
   "text": "Chapter one. It was a quiet morning in the harbour town.",
   "voice": "daniel"
 }'
 
 # High volume at the lowest price
-belt app run elevenlabs/eleven-flash-v2-5 --input '{
+maku app run elevenlabs/eleven-flash-v2-5 --input '{
   "text": "Your order has shipped and will arrive on Thursday.",
   "voice": "sarah"
 }'
@@ -116,7 +116,7 @@ belt app run elevenlabs/eleven-flash-v2-5 --input '{
 ### Voice Tuning
 
 ```bash
-belt app run elevenlabs/eleven-v3 --input '{
+maku app run elevenlabs/eleven-v3 --input '{
   "text": "Fine-tune the voice characteristics for your use case.",
   "voice": "bella",
   "stability": 0.3,
@@ -139,14 +139,14 @@ Eleven v4 and v4 Turbo have two settings only, `stability` and `similarity_boost
 Pass `voice_id` to use a cloned or designed voice (from `elevenlabs/voice-clone` or `elevenlabs/voice-design`). It overrides `voice`.
 
 ```bash
-belt app run elevenlabs/eleven-v4 --input '{"text": "This is my own voice.", "voice_id": "YOUR_VOICE_ID"}'
+maku app run elevenlabs/eleven-v4 --input '{"text": "This is my own voice.", "voice_id": "YOUR_VOICE_ID"}'
 ```
 
 ### Output Formats
 
 ```bash
 # High-quality MP3
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "High quality audio output.",
   "voice": "daniel",
   "output_format": "mp3_44100_192"
@@ -168,13 +168,13 @@ Write the text in the language you want spoken.
 
 ```bash
 # Spanish
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "Hola, bienvenidos a nuestra presentación.",
   "voice": "aria"
 }'
 
 # French
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "Bonjour, bienvenue à notre démonstration.",
   "voice": "alice"
 }'
@@ -185,7 +185,7 @@ belt app run elevenlabs/eleven-v4 --input '{
 `dialogue` speaks a conversation in one take and returns one file. Each line has its own voice.
 
 ```bash
-belt app run elevenlabs/eleven-v4 --function dialogue --input '{
+maku app run elevenlabs/eleven-v4 --function dialogue --input '{
   "segments": [
     {"text": "[excited] Did you hear? The release went out last night.", "voice": "jessica"},
     {"text": "[surprised] Already? I thought that was next week.", "voice": "george"},
@@ -198,7 +198,7 @@ Up to 10 different voices. Keep one dialogue under about 2,000 characters and sp
 
 ## Realtime Speech
 
-`realtime` on `elevenlabs/eleven-v4-turbo` and `elevenlabs/eleven-v4` is a live function: you stream text as it is written (an LLM's tokens, say) and get speech back while it is still coming. It runs over a socket, so call it from the SDK or the app's page, not with `belt app run`.
+`realtime` on `elevenlabs/eleven-v4-turbo` and `elevenlabs/eleven-v4` is a live function: you stream text as it is written (an LLM's tokens, say) and get speech back while it is still coming. It runs over a socket, so call it from the SDK or the app's page, not with `maku app run`.
 
 ```python
 # pip install "inferencesh[async]"
@@ -246,13 +246,13 @@ What you send, as `{"events": {...}}`:
 
 ```bash
 # 1. Generate voiceover
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "Introducing the future of AI-powered content creation.",
   "voice": "george"
 }' > voiceover.json
 
 # 2. Create talking head video
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://portrait.jpg",
   "audio": "<audio-url-from-step-1>"
 }'
@@ -288,4 +288,4 @@ npx skills add inference-sh/skills@text-to-speech
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

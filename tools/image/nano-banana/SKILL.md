@@ -1,10 +1,10 @@
 ---
 name: nano-banana
 description: "Generate images with Google Gemini native image models via inference.sh CLI. Models: Gemini 3 Pro Image (Nano Banana Pro), Nano Banana 2.1. Capabilities: text-to-image, image editing, multi-image input. Triggers: nano banana, gemini image, gemini 3 pro image, nano banana pro, nano banana 2.1, google image generation, native image generation, gemini native image"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Nano Banana - Gemini Native Image Generation
 
@@ -14,12 +14,12 @@ Generate images with Google Gemini native image models via [inference.sh](https:
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run google/gemini-3-pro-image --input '{"prompt": "a banana in space, photorealistic"}'
+maku app run google/gemini-3-pro-image --input '{"prompt": "a banana in space, photorealistic"}'
 ```
 
 
@@ -33,7 +33,7 @@ belt app run google/gemini-3-pro-image --input '{"prompt": "a banana in space, p
 ## Search Gemini Image Apps
 
 ```bash
-belt app search "gemini image"
+maku app search "gemini image"
 ```
 
 ## Examples
@@ -41,7 +41,7 @@ belt app search "gemini image"
 ### Basic Text-to-Image
 
 ```bash
-belt app run google/gemini-3-pro-image --input '{
+maku app run google/gemini-3-pro-image --input '{
   "prompt": "A futuristic cityscape at sunset with flying cars"
 }'
 ```
@@ -49,7 +49,7 @@ belt app run google/gemini-3-pro-image --input '{
 ### Multiple Images
 
 ```bash
-belt app run google/gemini-nano-banana-2-1 --input '{
+maku app run google/gemini-nano-banana-2-1 --input '{
   "prompt": "Minimalist logo design for a coffee shop",
   "num_images": 4
 }'
@@ -58,7 +58,7 @@ belt app run google/gemini-nano-banana-2-1 --input '{
 ### Custom Aspect Ratio
 
 ```bash
-belt app run google/gemini-3-pro-image --input '{
+maku app run google/gemini-3-pro-image --input '{
   "prompt": "Panoramic mountain landscape with northern lights",
   "aspect_ratio": "16:9"
 }'
@@ -67,7 +67,7 @@ belt app run google/gemini-3-pro-image --input '{
 ### Image Editing (with input image)
 
 ```bash
-belt app run google/gemini-nano-banana-2-1 --input '{
+maku app run google/gemini-nano-banana-2-1 --input '{
   "prompt": "Add a rainbow in the sky",
   "images": ["https://example.com/landscape.jpg"]
 }'
@@ -76,7 +76,7 @@ belt app run google/gemini-nano-banana-2-1 --input '{
 ### High Resolution (4K)
 
 ```bash
-belt app run google/gemini-3-pro-image --input '{
+maku app run google/gemini-3-pro-image --input '{
   "prompt": "Detailed illustration of a medieval castle",
   "resolution": "4K"
 }'
@@ -85,7 +85,7 @@ belt app run google/gemini-3-pro-image --input '{
 ### With Google Search Grounding
 
 ```bash
-belt app run google/gemini-3-pro-image --input '{
+maku app run google/gemini-3-pro-image --input '{
   "prompt": "Current weather in Tokyo visualized as an artistic scene",
   "enable_google_search": true
 }'
@@ -117,11 +117,11 @@ belt app run google/gemini-3-pro-image --input '{
 
 ```bash
 # 1. Generate sample input to see all options
-belt app sample google/gemini-3-pro-image --save input.json
+maku app sample google/gemini-3-pro-image --save input.json
 
 # 2. Edit the prompt
 # 3. Run
-belt app run google/gemini-3-pro-image --input input.json
+maku app run google/gemini-3-pro-image --input input.json
 ```
 
 ## Related Skills
@@ -137,7 +137,7 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@ai-video-generation
 ```
 
-Browse all image apps: `belt app list --category image`
+Browse all image apps: `maku app list --category image`
 
 ## Documentation
 

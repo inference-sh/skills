@@ -1,10 +1,10 @@
 ---
 name: video-ad-specs
 description: "Video ad creation with exact platform-specific specs for TikTok, Instagram, YouTube, Facebook, LinkedIn. Covers dimensions, duration limits, AIDA framework, and caption requirements. Use for: video ads, social media ads, paid media creative, video marketing, ad production. Triggers: video ad, social media ad, tiktok ad, instagram ad, youtube ad, facebook ad, linkedin ad, video creative, ad specs, paid media, video marketing, ad production, reels ad, stories ad, pre roll, bumper ad"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Video Ad Specs
 
@@ -12,13 +12,13 @@ Create platform-specific video ads via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a vertical video ad scene
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "vertical video, person excitedly unboxing a product, clean modern room, bright natural lighting, social media ad style, authentic feeling",
   "ratio": "9:16",
   "generate_audio": true
@@ -119,30 +119,30 @@ Resolution: 1920 x 1080 (16:9) or 1080 x 1920 (Shorts)
 
 ```bash
 # Hook scene (0-3s)
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "vertical 9:16 video, close-up of hands struggling with tangled cables and messy desk, frustrated energy, shaky handheld camera, authentic social media style, bright lighting"
 }'
 
 # Solution reveal (3-15s)
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "vertical video, smooth product reveal, clean wireless charging station on minimalist desk, satisfying organization transformation, bright modern room, social media ad aesthetic",
   "ratio": "9:16",
   "generate_audio": true
 }'
 
 # Add voiceover
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] Stop wasting time with this mess. This one product changed my entire setup. Everything charges. Everything is organized. Link in bio."
 }'
 
 # Merge video + audio
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "solution-reveal.mp4",
   "audio_file": "voiceover.mp3"
 }'
 
 # Add captions (critical for silent autoplay)
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "ad-with-audio.mp4",
   "segments": [
     {"start": 0.0, "end": 2.5, "text": "Tired of the old way?"},
@@ -154,7 +154,7 @@ belt app run infsh/caption-videos --input '{
 ### Square (Facebook, LinkedIn Feed)
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "square 1:1 video, professional person at desk discovering a new software tool, laptop screen showing clean dashboard, natural office lighting, corporate commercial style, satisfied expression"
 }'
 ```
@@ -163,12 +163,12 @@ belt app run google/veo-3-1-fast --input '{
 
 ```bash
 # 6-second bumper: one message, one visual, one CTA
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "6 second product ad, quick montage of a sleek app being used on phone, fast cuts, modern, energetic, brand logo reveal at end, punchy and dynamic, wide 16:9"
 }'
 
 # Keep it tight
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] Your reports. Automated. Try DataFlow free."
 }'
 ```
@@ -191,7 +191,7 @@ belt app run falai/dia-tts --input '{
 ```bash
 # Burn in captions
 # (build timed segments from your script; the app takes segments, not an SRT file)
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "ad-video.mp4",
   "segments": [
     {"start": 0.0, "end": 2.5, "text": "Tired of the old way?"},
@@ -264,5 +264,5 @@ npx skills add inference-sh/skills@text-to-speech
 npx skills add inference-sh/skills@prompt-engineering
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

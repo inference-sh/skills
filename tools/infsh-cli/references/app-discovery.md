@@ -3,67 +3,67 @@
 ## Your Apps
 
 ```bash
-belt app list
-belt app list --search "flux"
-belt app search "flux"
-belt app list -l  # detailed
+maku app list
+maku app list --search "flux"
+maku app search "flux"
+maku app list -l  # detailed
 ```
 
 ## Browse the Public Store
 
 ```bash
-belt app list
+maku app list
 ```
 
 ## Pagination
 
 ```bash
-belt app list --page 2
+maku app list --page 2
 ```
 
 ## Filter by Category
 
 ```bash
-belt app list --category image
-belt app list --category video
-belt app list --category audio
-belt app list --category text
-belt app list --category other
+maku app list --category image
+maku app list --category video
+maku app list --category audio
+maku app list --category text
+maku app list --category other
 ```
 
 ## Search the Store
 
 ```bash
-belt app search "flux"
-belt app search "video generation"
-belt app search "tts" -l
-belt app search "image" --category image
+maku app search "flux"
+maku app search "video generation"
+maku app search "tts" -l
+maku app search "image" --category image
 ```
 
 Or use the flag form:
 
 ```bash
-belt app list --search "flux"
-belt app list --search "video generation"
-belt app list --search "tts"
+maku app list --search "flux"
+maku app list --search "video generation"
+maku app list --search "tts"
 ```
 
 ## Featured Apps
 
 ```bash
-belt app list --featured
+maku app list --featured
 ```
 
 ## Newest First
 
 ```bash
-belt app list --new
+maku app list --new
 ```
 
 ## Detailed View
 
 ```bash
-belt app list -l
+maku app list -l
 ```
 
 Shows table with app name, category, description, and featured status.
@@ -71,14 +71,14 @@ Shows table with app name, category, description, and featured status.
 ## Save to File
 
 ```bash
-belt app list --save apps.json
+maku app list --save apps.json
 ```
 
 ## Get App Details
 
 ```bash
-belt app get falai/flux-dev-lora
-belt app get falai/flux-dev-lora --json
+maku app get falai/flux-dev-lora
+maku app get falai/flux-dev-lora --json
 ```
 
 Shows full app info including input/output schema.

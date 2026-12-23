@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-music
 description: "ElevenLabs AI music generation - create original music from text prompts via inference.sh CLI. Capabilities: text-to-music, custom duration up to 10 minutes, genre/mood/instrument control, royalty-free commercial use. Use for: background music, soundtracks, jingles, podcasts, video scores, game audio. Triggers: elevenlabs music, eleven labs music, ai music, generate music, music generation, compose music, ai composer, create song, soundtrack, background music, jingle, elevenlabs compose, music ai"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Music Generation
 
@@ -14,13 +14,13 @@ Generate original music from text prompts via [inference.sh](https://inference.s
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate music
-belt app run elevenlabs/music --input '{"prompt": "Upbeat electronic dance track with driving synths"}'
+maku app run elevenlabs/music --input '{"prompt": "Upbeat electronic dance track with driving synths"}'
 ```
 
 
@@ -37,13 +37,13 @@ belt app run elevenlabs/music --input '{"prompt": "Upbeat electronic dance track
 
 ```bash
 # Lo-fi study beats
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Lo-fi hip hop beat, chill study music, vinyl crackle, mellow piano",
   "duration_seconds": 120
 }'
 
 # Corporate background
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Light corporate background music, positive, motivational, clean",
   "duration_seconds": 60
 }'
@@ -53,13 +53,13 @@ belt app run elevenlabs/music --input '{
 
 ```bash
 # Epic trailer
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Epic cinematic orchestral score, dramatic build-up, brass and strings, trailer music",
   "duration_seconds": 45
 }'
 
 # Suspense
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Dark suspenseful score, tension building, minimal piano, horror atmosphere",
   "duration_seconds": 60
 }'
@@ -69,19 +69,19 @@ belt app run elevenlabs/music --input '{
 
 ```bash
 # Jazz
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Smooth jazz quartet, saxophone lead, walking bass, brushed drums",
   "duration_seconds": 90
 }'
 
 # Electronic
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Techno beat, 128 BPM, driving bass, atmospheric synths, club music",
   "duration_seconds": 120
 }'
 
 # Acoustic
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Acoustic guitar folk song, fingerpicking, warm and intimate",
   "duration_seconds": 60
 }'
@@ -91,19 +91,19 @@ belt app run elevenlabs/music --input '{
 
 ```bash
 # Podcast intro (10 seconds)
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Podcast intro jingle, professional, tech-themed, catchy",
   "duration_seconds": 10
 }'
 
 # Social media clip
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Trendy upbeat pop, social media vibe, energetic, youthful",
   "duration_seconds": 15
 }'
 
 # Notification sound
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Short positive notification melody, clean, satisfying",
   "duration_seconds": 5
 }'
@@ -113,19 +113,19 @@ belt app run elevenlabs/music --input '{
 
 ```bash
 # Battle theme
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Intense battle music, fast tempo, orchestral with electric guitar, boss fight",
   "duration_seconds": 120
 }'
 
 # Exploration theme
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Peaceful exploration music, fantasy RPG, harp and flute, magical atmosphere",
   "duration_seconds": 180
 }'
 
 # Menu music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Ambient menu screen music, sci-fi, ethereal synths, space theme",
   "duration_seconds": 60
 }'
@@ -147,13 +147,13 @@ belt app run elevenlabs/music --input '{
 
 ```bash
 # 1. Generate background music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Soft ambient background music for narration, non-intrusive",
   "duration_seconds": 60
 }' > music.json
 
 # 2. Generate voiceover
-belt app run elevenlabs/eleven-v4 --input '{
+maku app run elevenlabs/eleven-v4 --input '{
   "text": "Welcome to our product tour. Let me show you what we have built.",
   "voice": "george"
 }' > voice.json
@@ -191,4 +191,4 @@ npx skills add inference-sh/skills@ai-music-generation
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

@@ -1,6 +1,6 @@
 ---
 name: ai-music-generation
-description: "Generate AI music and songs with MiniMax Music, ElevenLabs, Diffrythm, Tencent Song Generation via inference.sh CLI. Models: MiniMax Music 3.0 (up to 5 min, vocals or instrumental), ElevenLabs Music (up to 10 min, commercial license), Diffrythm (fast song generation), Tencent Song Generation (full songs with vocals). Capabilities: text-to-music, song generation, instrumental, lyrics to song, soundtrack creation. Use for: background music, social media content, game soundtracks, podcasts, royalty-free music. Triggers: music generation, ai music, generate song, ai composer, text to music, song generator, create music with ai, suno alternative, udio alternative, ai song, ai soundtrack, generate soundtrack, ai jingle, music ai, beat generator, elevenlabs music, eleven labs music, minimax music"
+description: "Generate AI music and songs with MiniMax Music, ElevenLabs, Diffrythm, Tencent Song Generation via Maku CLI. Models: MiniMax Music 3.0 (up to 5 min, vocals or instrumental), ElevenLabs Music (up to 10 min, commercial license), Diffrythm (fast song generation), Tencent Song Generation (full songs with vocals). Capabilities: text-to-music, song generation, instrumental, lyrics to song, soundtrack creation. Use for: background music, social media content, game soundtracks, podcasts, royalty-free music. Triggers: music generation, ai music, generate song, ai composer, text to music, song generator, create music with ai, suno alternative, udio alternative, ai song, ai soundtrack, generate soundtrack, ai jingle, music ai, beat generator, elevenlabs music, eleven labs music, minimax music"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI Music Generation
 
-Generate music and songs via [inference.sh](https://inference.sh) CLI.
+Generate music and songs via [Maku](https://inference.sh) CLI.
 
 ![AI Music Generation](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz01qvx0gdcyvhvhpfjjb6s4.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

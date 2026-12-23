@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Technical Blog Writing
 
-Write developer-focused technical blog posts via [inference.sh](https://inference.sh) CLI.
+Write developer-focused technical blog posts via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

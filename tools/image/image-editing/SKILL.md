@@ -1,6 +1,6 @@
 ---
 name: image-editing
-description: "Edit existing images with Bria, Reve and Phota via inference.sh CLI. Apps: Bria Eraser, Bria Gen Fill, Bria Expand, Bria Replace Background, Bria Increase Resolution, Bria Product Cutout, Bria Product Packshot, Bria Product Shadow, Bria Image Edit, Reve Edit, Reve Remix, Phota Edit, Phota Enhance. Capabilities: object removal, mask-based generative fill, outpainting, background replacement, instruction-based editing, multi-image remix, identity-preserving edits, photo enhancement, 2x/4x upscaling, product cutouts, packshots and shadows. Use for: photo retouching, e-commerce product images, removing objects, changing backgrounds, extending images. Triggers: edit image, image editing, photo editing, remove object, erase object, inpainting, generative fill, outpainting, expand image, extend canvas, uncrop, replace background, change background, edit with text, instruction edit, bria, reve edit, reve remix, phota, enhance photo, increase resolution, product cutout, packshot, retouch"
+description: "Edit existing images with Bria, Reve and Phota via Maku CLI. Apps: Bria Eraser, Bria Gen Fill, Bria Expand, Bria Replace Background, Bria Increase Resolution, Bria Product Cutout, Bria Product Packshot, Bria Product Shadow, Bria Image Edit, Reve Edit, Reve Remix, Phota Edit, Phota Enhance. Capabilities: object removal, mask-based generative fill, outpainting, background replacement, instruction-based editing, multi-image remix, identity-preserving edits, photo enhancement, 2x/4x upscaling, product cutouts, packshots and shadows. Use for: photo retouching, e-commerce product images, removing objects, changing backgrounds, extending images. Triggers: edit image, image editing, photo editing, remove object, erase object, inpainting, generative fill, outpainting, expand image, extend canvas, uncrop, replace background, change background, edit with text, instruction edit, bria, reve edit, reve remix, phota, enhance photo, increase resolution, product cutout, packshot, retouch"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Image Editing
 
-Edit existing images via [inference.sh](https://inference.sh) CLI: remove objects, fill and extend, swap backgrounds, upscale, and prepare product shots.
+Edit existing images via [Maku](https://inference.sh) CLI: remove objects, fill and extend, swap backgrounds, upscale, and prepare product shots.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

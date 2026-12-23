@@ -1,6 +1,6 @@
 ---
 name: academic-research
-description: "Search and fetch academic papers and archives via inference.sh CLI. Apps: arXiv Search, arXiv Paper, bioRxiv Search, bioRxiv Paper, ChemRxiv Search, ChemRxiv Paper, Internet Archive Search, Metadata, Download, Wayback Machine, You.com Search, Deep Research, Contents, Finance Research. Capabilities: preprint search with field prefixes and category filters, paper metadata and PDF download, medRxiv lookup, archive.org items, Wayback snapshots, cited deep research. Use for: literature review, paper discovery, citation lookup, research agents, summarizing papers, historical web pages. Triggers: arxiv, arxiv search, biorxiv, medrxiv, chemrxiv, preprint, research paper, academic search, literature search, paper summary, internet archive, archive.org, wayback machine, deep research, you.com, scholarly search, scientific papers"
+description: "Search and fetch academic papers and archives via Maku CLI. Apps: arXiv Search, arXiv Paper, bioRxiv Search, bioRxiv Paper, ChemRxiv Search, ChemRxiv Paper, Internet Archive Search, Metadata, Download, Wayback Machine, You.com Search, Deep Research, Contents, Finance Research. Capabilities: preprint search with field prefixes and category filters, paper metadata and PDF download, medRxiv lookup, archive.org items, Wayback snapshots, cited deep research. Use for: literature review, paper discovery, citation lookup, research agents, summarizing papers, historical web pages. Triggers: arxiv, arxiv search, biorxiv, medrxiv, chemrxiv, preprint, research paper, academic search, literature search, paper summary, internet archive, archive.org, wayback machine, deep research, you.com, scholarly search, scientific papers"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Academic Research
 
-Search preprint servers, the Internet Archive and the web via [inference.sh](https://inference.sh) CLI.
+Search preprint servers, the Internet Archive and the web via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

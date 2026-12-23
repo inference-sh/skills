@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI Podcast Creation
 
-Create AI-powered podcasts and audio content via [inference.sh](https://inference.sh) CLI.
+Create AI-powered podcasts and audio content via [Maku](https://inference.sh) CLI.
 
 ![AI Podcast Creation](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz00krptarq4bwm89g539aea.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -75,7 +75,7 @@ maku app run falai/kokoro-tts --input '{
   "voice": "af_sarah"
 }' > guest_response.json
 
-# Merge into conversation (no inference.sh app concatenates audio; use ffmpeg locally)
+# Merge into conversation (no Maku app concatenates audio; use ffmpeg locally)
 curl -L -o host.mp3 "<host-url>"
 curl -L -o guest.mp3 "<guest-url>"
 ffmpeg -i host.mp3 -i guest.mp3 -filter_complex "acrossfade=d=0.5" conversation.mp3
@@ -113,7 +113,7 @@ maku app run elevenlabs/music --input '{
   "duration_seconds": 10
 }' > outro_music.json
 
-# 6. Merge everything (no inference.sh app concatenates audio; use ffmpeg locally)
+# 6. Merge everything (no Maku app concatenates audio; use ffmpeg locally)
 curl -L -o intro.mp3 "<intro-music>"
 curl -L -o host.mp3 "<host>"
 curl -L -o guest.mp3 "<guest>"
@@ -144,7 +144,7 @@ maku app run falai/kokoro-tts --input '{
   "voice": "af_sarah"
 }' > host_b.json
 
-# 4. Interleave and merge (no inference.sh app concatenates audio; use ffmpeg locally)
+# 4. Interleave and merge (no Maku app concatenates audio; use ffmpeg locally)
 curl -L -o a1.mp3 "<host-a-1>"; curl -L -o b1.mp3 "<host-b-1>"
 curl -L -o a2.mp3 "<host-a-2>"; curl -L -o b2.mp3 "<host-b-2>"
 ffmpeg -i a1.mp3 -i b1.mp3 -i a2.mp3 -i b2.mp3 -filter_complex \
@@ -180,7 +180,7 @@ maku app run elevenlabs/music --input '{
   "duration_seconds": 60
 }' > background.json
 
-# 3. Mix with lower background volume (no inference.sh app mixes audio; use ffmpeg locally)
+# 3. Mix with lower background volume (no Maku app mixes audio; use ffmpeg locally)
 curl -L -o podcast.mp3 "<podcast-url>"
 curl -L -o background.mp3 "<background-url>"
 ffmpeg -i podcast.mp3 -stream_loop -1 -i background.mp3 -filter_complex \

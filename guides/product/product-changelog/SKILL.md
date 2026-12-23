@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Product Changelog
 
-Write changelogs and release notes that users read and care about via [inference.sh](https://inference.sh) CLI.
+Write changelogs and release notes that users read and care about via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

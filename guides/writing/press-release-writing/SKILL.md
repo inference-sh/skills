@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Press Release Writing
 
-Write professional press releases with research and fact-checking via [inference.sh](https://inference.sh) CLI.
+Write professional press releases with research and fact-checking via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

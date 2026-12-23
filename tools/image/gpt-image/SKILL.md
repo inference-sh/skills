@@ -1,6 +1,6 @@
 ---
 name: gpt-image
-description: "Generate and edit images with OpenAI GPT-Image-2.6 via inference.sh CLI. Models: GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst. Capabilities: text-to-image, image editing, inpainting, mask-based editing, multi-image reference, batch generation, transparent backgrounds. Use for: product mockups, marketing visuals, image editing, concept art, inpainting, photo manipulation. Triggers: gpt image, gpt-image-2.6, gpt image 2.6, flare, sunburst, gpt-image-2, openai image, chatgpt image, dall-e, dalle, openai image generation, gpt image edit, gpt inpainting, openai dall-e, gpt 4o image, transparent background, transparent png, remove background"
+description: "Generate and edit images with OpenAI GPT-Image-2.6 via Maku CLI. Models: GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst. Capabilities: text-to-image, image editing, inpainting, mask-based editing, multi-image reference, batch generation, transparent backgrounds. Use for: product mockups, marketing visuals, image editing, concept art, inpainting, photo manipulation. Triggers: gpt image, gpt-image-2.6, gpt image 2.6, flare, sunburst, gpt-image-2, openai image, chatgpt image, dall-e, dalle, openai image generation, gpt image edit, gpt inpainting, openai dall-e, gpt 4o image, transparent background, transparent png, remove background"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: Bash(maku *)
 
 # GPT-Image
 
-Generate and edit images with OpenAI's GPT-Image-2.6 via [inference.sh](https://inference.sh) CLI.
+Generate and edit images with OpenAI's GPT-Image-2.6 via [Maku](https://inference.sh) CLI.
 
 ## Models
 
@@ -21,7 +21,7 @@ Both share the same input schema, including `xhigh` and `max` quality tiers.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

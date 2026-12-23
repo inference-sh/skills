@@ -1,6 +1,6 @@
 ---
 name: gemini
-description: "Google Gemini chat models via inference.sh CLI. Models: Gemini 4 Argon (flagship), Gemini 3.8 Flash (most capable Flash), Gemini 3.5 Flash-Lite (fastest, lowest cost). 1M token context, thinking levels, vision, file input, tool use, structured output. Runs on Vertex AI. Use for: coding, autonomous agents, long documents, finance, law, science, high-throughput pipelines, image understanding, chat. Triggers: gemini, google gemini, gemini api, gemini 4, gemini 4 argon, argon, gemini flash, gemini 3.8 flash, gemini flash lite, gemini 3.5 flash-lite, vertex ai, google llm, google ai model, gemini chat"
+description: "Google Gemini chat models via Maku CLI. Models: Gemini 4 Argon (flagship), Gemini 3.8 Flash (most capable Flash), Gemini 3.5 Flash-Lite (fastest, lowest cost). 1M token context, thinking levels, vision, file input, tool use, structured output. Runs on Vertex AI. Use for: coding, autonomous agents, long documents, finance, law, science, high-throughput pipelines, image understanding, chat. Triggers: gemini, google gemini, gemini api, gemini 4, gemini 4 argon, argon, gemini flash, gemini 3.8 flash, gemini flash lite, gemini 3.5 flash-lite, vertex ai, google llm, google ai model, gemini chat"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Gemini
 
-Run Google's Gemini chat models via [inference.sh](https://inference.sh) CLI.
+Run Google's Gemini chat models via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

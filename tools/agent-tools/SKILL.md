@@ -1,16 +1,16 @@
 ---
 name: agent-tools
-description: "Run AI apps via inference.sh CLI - image generation, video creation, LLMs, search, 3D, Twitter automation. Models: FLUX, Veo, Gemini, Grok, Claude, Seedance, OmniHuman, Tavily, Exa, and many more. Use when running AI apps, generating images/videos, calling LLMs, web search, or automating Twitter. Triggers: inference.sh, infsh, ai model, run ai, serverless ai, ai api, flux, veo, claude api, image generation, video generation, tavily, exa search, twitter api, grok"
+description: "Run AI apps via Maku CLI - image generation, video creation, LLMs, search, 3D, Twitter automation. Models: FLUX, Veo, Gemini, Grok, Claude, Seedance, OmniHuman, Tavily, Exa, and many more. Use when running AI apps, generating images/videos, calling LLMs, web search, or automating Twitter. Triggers: maku, inference.sh, infsh, ai model, run ai, serverless ai, ai api, flux, veo, claude api, image generation, video generation, tavily, exa search, twitter api, grok"
 allowed-tools: Bash(maku *)
 ---
 
 > **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
-# [inference.sh](https://inference.sh)
+# [Maku](https://inference.sh)
 
 Run AI apps in the cloud with a simple CLI. No GPU required.
 
-![[inference.sh](https://inference.sh)](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kgjw8atdxgkrsr8a2t5peq7b.jpeg)
+![[Maku](https://inference.sh)](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kgjw8atdxgkrsr8a2t5peq7b.jpeg)
 
 ## Install CLI
 
@@ -141,8 +141,8 @@ npx skills add inference-sh/skills@background-removal
 ## Documentation
 
 - [Agent Skills Overview](https://inference.sh/blog/skills/skills-overview) - The open standard for AI capabilities
-- [Getting Started](https://inference.sh/docs/getting-started/introduction) - Introduction to inference.sh
-- [What is inference.sh?](https://inference.sh/docs/getting-started/what-is-inference) - Platform overview
+- [Getting Started](https://inference.sh/docs/getting-started/introduction) - Introduction to Maku
+- [What is Maku?](https://inference.sh/docs/getting-started/what-is-inference) - Platform overview
 - [Apps Overview](https://inference.sh/docs/apps/overview) - Understanding the app ecosystem
 - [CLI Setup](https://inference.sh/docs/extend/cli-setup) - Installing the CLI
 - [Workflows vs Agents](https://inference.sh/blog/concepts/workflows-vs-agents) - When to use each

@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Competitor Teardown
 
-Structured competitive analysis with research and screenshots via [inference.sh](https://inference.sh) CLI.
+Structured competitive analysis with research and screenshots via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

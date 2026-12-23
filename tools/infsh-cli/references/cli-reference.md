@@ -98,7 +98,7 @@ Apps use the format `namespace/app-name`:
 
 - `falai/flux-dev-lora` - fal.ai's FLUX 2 Dev
 - `google/veo-3-1` - Google's Veo 3
-- `infsh/sdxl` - inference.sh's SDXL
+- `infsh/sdxl` - Maku's SDXL
 - `bytedance/seedance-2-0` - ByteDance's Seedance 2.0
 - `bytedance/seedance-2-0-fast` - ByteDance's Seedance 2.0 Fast
 - `xai/grok-imagine-image` - xAI's Grok

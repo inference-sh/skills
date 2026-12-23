@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Talking Head Production
 
-Create talking head videos with AI avatars and lipsync via [inference.sh](https://inference.sh) CLI.
+Create talking head videos with AI avatars and lipsync via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

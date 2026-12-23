@@ -106,7 +106,7 @@ send_email = (
 
 ### App Tools
 
-Tools that call inference.sh apps:
+Tools that call Maku apps:
 
 ```python
 from inferencesh import app_tool, string

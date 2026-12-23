@@ -1,6 +1,6 @@
 ---
 name: cloud-sandbox
-description: "Spin up isolated cloud Linux sandboxes (Ubuntu 24.04 VMs) for AI agents via inference.sh maku CLI. Run untrusted or long-running code off your machine, copy files in and out, serve a dev server on a private HTTPS URL, snapshot and fork environments for parallel agents. Pre-installed: Python 3.12, Node 24, git, curl, uv, maku. Use for: running agent-written code safely, build and test jobs, preview deployments, parallel experiments, reproducible dev boxes, running commands in your own isolated sandbox. Triggers: sandbox, cloud sandbox, code sandbox, remote shell, isolated environment, run code safely, ephemeral VM, dev box, e2b alternative, daytona alternative, modal sandbox alternative, preview url, expose port, fork environment, snapshot vm, agent sandbox"
+description: "Spin up isolated cloud Linux sandboxes (Ubuntu 24.04 VMs) for AI agents via the Maku CLI (`maku`). Run untrusted or long-running code off your machine, copy files in and out, serve a dev server on a private HTTPS URL, snapshot and fork environments for parallel agents. Pre-installed: Python 3.12, Node 24, git, curl, uv, maku. Use for: running agent-written code safely, build and test jobs, preview deployments, parallel experiments, reproducible dev boxes, running commands in your own isolated sandbox. Triggers: sandbox, cloud sandbox, code sandbox, remote shell, isolated environment, run code safely, ephemeral VM, dev box, e2b alternative, daytona alternative, modal sandbox alternative, preview url, expose port, fork environment, snapshot vm, agent sandbox"
 allowed-tools: Bash(maku *), Bash(tar *)
 ---
 
@@ -8,17 +8,17 @@ allowed-tools: Bash(maku *), Bash(tar *)
 
 # Cloud Sandbox
 
-Isolated Linux VMs on [inference.sh](https://inference.sh) for agents. Create a box, run commands on it, move files, open ports, then stop or delete it.
+Isolated Linux VMs on [Maku](https://inference.sh) for agents. Create a box, run commands on it, move files, open ports, then stop or delete it.
 
 ## Safety Rules
 
-Sandboxes are disposable VMs in the user's own inference.sh account. They are isolated from the local machine and from other users.
+Sandboxes are disposable VMs in the user's own Maku account. They are isolated from the local machine and from other users.
 
 - Work only on sandboxes you created in this session or that the user named.
 - Ask the user before any step that loses data or widens access:
   - `delete`, `stop --force` and `upgrade-image` (each one discards a disk or running work)
   - `ports open --public` (anyone with the URL can reach the port)
-  - `--scopes` and `--credential` (the box gets inference.sh access or a provider login)
+  - `--scopes` and `--credential` (the box gets Maku access or a provider login)
   - `fork --count` and large sizes (each sandbox is billed)
   - `--idle-timeout 0` (the box never stops on its own)
 - Prefer private ports and the shortest idle timeout that fits the job.
@@ -27,7 +27,7 @@ Sandboxes are disposable VMs in the user's own inference.sh account. They are is
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -151,7 +151,7 @@ maku sandbox fork base --name try --count 5
 
 ## Give the Box Access
 
-Without scopes, the box only runs its own commands. Scopes let `maku` inside it call inference.sh, billed to the user. Ask the user before granting any scope or login, and grant the fewest that work.
+Without scopes, the box only runs its own commands. Scopes let `maku` inside it call Maku, billed to the user. Ask the user before granting any scope or login, and grant the fewest that work.
 
 ```bash
 maku sandbox scopes   # list what a sandbox may hold

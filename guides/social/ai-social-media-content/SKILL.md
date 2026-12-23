@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # AI Social Media Content
 
-Create social media content for all platforms via [inference.sh](https://inference.sh) CLI.
+Create social media content for all platforms via [Maku](https://inference.sh) CLI.
 
 ![AI Social Media Content](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kg2c0egyg243mnyth4y6g51q.jpeg)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

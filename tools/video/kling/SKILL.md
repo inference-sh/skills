@@ -1,6 +1,6 @@
 ---
 name: kling
-description: "Generate video and images with Kling AI models via inference.sh CLI. Models: Kling Video V4, V4 Flash, O1 (Omni), V3, Kling Avatar, Lip Sync, Video-to-Audio, Image V3, Image 3O, Virtual Try-On. Capabilities: text-to-video, image-to-video with start and end frames, 3-30s duration, native audio, automatic shot-splitting, reference-image and reference-video editing, talking avatars, lip sync, sound effects and music for video, text-to-image up to 4K, clothing try-on. Use for: cinematic clips, product videos, social media, dubbing, digital presenters, fashion try-on. Triggers: kling, kling ai, kling 4, kling v4, kling 4.0, kling flash, kling o1, kling omni, kling 3, kling v3, kling avatar, kling lip sync, kling lipsync, kolors, kling image, kling try-on, virtual try-on, kuaishou video"
+description: "Generate video and images with Kling AI models via Maku CLI. Models: Kling Video V4, V4 Flash, O1 (Omni), V3, Kling Avatar, Lip Sync, Video-to-Audio, Image V3, Image 3O, Virtual Try-On. Capabilities: text-to-video, image-to-video with start and end frames, 3-30s duration, native audio, automatic shot-splitting, reference-image and reference-video editing, talking avatars, lip sync, sound effects and music for video, text-to-image up to 4K, clothing try-on. Use for: cinematic clips, product videos, social media, dubbing, digital presenters, fashion try-on. Triggers: kling, kling ai, kling 4, kling v4, kling 4.0, kling flash, kling o1, kling omni, kling 3, kling v3, kling avatar, kling lip sync, kling lipsync, kolors, kling image, kling try-on, virtual try-on, kuaishou video"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Kling Video and Image Generation
 
-Generate video, avatars, lip sync, audio and images with Kling AI models via [inference.sh](https://inference.sh) CLI.
+Generate video, avatars, lip sync, audio and images with Kling AI models via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

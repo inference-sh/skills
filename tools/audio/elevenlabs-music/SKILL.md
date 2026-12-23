@@ -1,6 +1,6 @@
 ---
 name: elevenlabs-music
-description: "ElevenLabs AI music generation - create original music from text prompts via inference.sh CLI. Capabilities: text-to-music, custom duration up to 10 minutes, genre/mood/instrument control, royalty-free commercial use. Use for: background music, soundtracks, jingles, podcasts, video scores, game audio. Triggers: elevenlabs music, eleven labs music, ai music, generate music, music generation, compose music, ai composer, create song, soundtrack, background music, jingle, elevenlabs compose, music ai"
+description: "ElevenLabs AI music generation - create original music from text prompts via Maku CLI. Capabilities: text-to-music, custom duration up to 10 minutes, genre/mood/instrument control, royalty-free commercial use. Use for: background music, soundtracks, jingles, podcasts, video scores, game audio. Triggers: elevenlabs music, eleven labs music, ai music, generate music, music generation, compose music, ai composer, create song, soundtrack, background music, jingle, elevenlabs compose, music ai"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # ElevenLabs Music Generation
 
-Generate original music from text prompts via [inference.sh](https://inference.sh) CLI.
+Generate original music from text prompts via [Maku](https://inference.sh) CLI.
 
 ![Music Generation](https://cloud.inference.sh/u/4mg21r6ta37mpaz6ktzwtt8krr/01jz01qvx0gdcyvhvhpfjjb6s4.png)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -158,7 +158,7 @@ maku app run elevenlabs/eleven-v4 --input '{
   "voice": "george"
 }' > voice.json
 
-# 3. Mix together (no inference.sh app mixes audio; use ffmpeg locally)
+# 3. Mix together (no Maku app mixes audio; use ffmpeg locally)
 curl -L -o music.mp3 "<music-url>"
 curl -L -o voice.mp3 "<voice-url>"
 ffmpeg -i voice.mp3 -i music.mp3 -filter_complex \

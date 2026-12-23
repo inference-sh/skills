@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Book Cover Design
 
-Create genre-appropriate book covers with AI image generation via [inference.sh](https://inference.sh) CLI.
+Create genre-appropriate book covers with AI image generation via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

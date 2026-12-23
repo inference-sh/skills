@@ -1,6 +1,6 @@
 ---
 name: p-video
-description: "Generate videos with Pruna P-Video 2 and WAN models via inference.sh CLI. Models: P-Video 2, WAN-T2V, WAN-I2V. Capabilities: text-to-video, image-to-video, audio support, 720p/1080p, up to 20s, fast inference. Pruna optimizes models for speed without quality loss. Triggers: pruna video, p-video, p-video 2, pruna ai video, fast video generation, optimized video, wan t2v, wan i2v, economic video generation, cheap video generation, pruna text to video, pruna image to video"
+description: "Generate videos with Pruna P-Video 2 and WAN models via Maku CLI. Models: P-Video 2, WAN-T2V, WAN-I2V. Capabilities: text-to-video, image-to-video, audio support, 720p/1080p, up to 20s, fast inference. Pruna optimizes models for speed without quality loss. Triggers: pruna video, p-video, p-video 2, pruna ai video, fast video generation, optimized video, wan t2v, wan i2v, economic video generation, cheap video generation, pruna text to video, pruna image to video"
 allowed-tools: Bash(maku *)
 ---
 
@@ -8,13 +8,13 @@ allowed-tools: Bash(maku *)
 
 # Pruna P-Video Generation
 
-Generate videos with Pruna's optimized video models via [inference.sh](https://inference.sh) CLI.
+Generate videos with Pruna's optimized video models via [Maku](https://inference.sh) CLI.
 
 ![P-Video Generation](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kkgymcjx9g2tv51m602jssn3.jpeg)
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

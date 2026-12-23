@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Dialogue Audio
 
-Create realistic multi-speaker dialogue with Dia TTS via [inference.sh](https://inference.sh) CLI.
+Create realistic multi-speaker dialogue with Dia TTS via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login
@@ -157,7 +157,7 @@ maku app run infsh/video-audio-merger --input '{
 ### Adding Background/Music
 
 ```bash
-# Merge dialogue with background music (no inference.sh app mixes audio; use ffmpeg locally)
+# Merge dialogue with background music (no Maku app mixes audio; use ffmpeg locally)
 ffmpeg -i dialogue.mp3 -stream_loop -1 -i background-music.mp3 -filter_complex \
   "[1]volume=0.15[bg];[0][bg]amix=inputs=2:duration=first" mixed.mp3
 ```
@@ -182,7 +182,7 @@ maku app run falai/dia-tts --input '{
   "text": "[S1] Great conversation today..."
 }'
 
-# Merge all segments (no inference.sh app concatenates audio; use ffmpeg locally)
+# Merge all segments (no Maku app concatenates audio; use ffmpeg locally)
 ffmpeg -i segment1.mp3 -i segment2.mp3 -i segment3.mp3 -filter_complex \
   "[0][1][2]concat=n=3:v=0:a=1" conversation.mp3
 ```

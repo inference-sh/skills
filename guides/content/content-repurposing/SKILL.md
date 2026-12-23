@@ -8,11 +8,11 @@ allowed-tools: Bash(maku *)
 
 # Content Repurposing
 
-Turn one piece of content into many formats via [inference.sh](https://inference.sh) CLI.
+Turn one piece of content into many formats via [Maku](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires Maku CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
 maku login

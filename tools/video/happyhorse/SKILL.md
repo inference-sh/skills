@@ -4,7 +4,7 @@ description: "Generate and edit videos with Alibaba HappyHorse 1.0 models via Ma
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # HappyHorse 1.0 Video Generation
 

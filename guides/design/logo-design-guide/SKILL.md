@@ -4,7 +4,7 @@ description: "Logo design principles and AI image generation best practices for 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Logo Design Guide
 

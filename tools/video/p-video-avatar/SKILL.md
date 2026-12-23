@@ -4,7 +4,7 @@ description: "Generate talking head avatar videos with Pruna P-Video-Avatar via 
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Pruna P-Video-Avatar
 

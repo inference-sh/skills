@@ -4,7 +4,7 @@ description: "Discover and install related skills from the Maku skill registry. 
 allowed-tools: Bash(npx skills *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Related Skills Discovery
 

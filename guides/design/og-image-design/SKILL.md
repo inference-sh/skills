@@ -4,7 +4,7 @@ description: "Open Graph and social sharing image design with platform specs, te
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # OG Image Design
 

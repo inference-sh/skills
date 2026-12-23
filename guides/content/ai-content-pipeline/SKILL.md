@@ -4,7 +4,7 @@ description: "Build multi-step AI content creation pipelines combining image, vi
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Content Pipeline
 

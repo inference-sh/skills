@@ -4,7 +4,7 @@ description: "Web search and content extraction with Tavily and Exa via Maku CLI
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Web Search & Extraction
 

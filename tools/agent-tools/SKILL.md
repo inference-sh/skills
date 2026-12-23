@@ -4,7 +4,7 @@ description: "Run AI apps via Maku CLI - image generation, video creation, LLMs,
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # [Maku](https://inference.sh)
 

@@ -4,7 +4,7 @@ description: "Structured competitive analysis with feature matrices, SWOT, posit
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Competitor Teardown
 

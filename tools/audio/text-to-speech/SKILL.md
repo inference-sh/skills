@@ -4,7 +4,7 @@ description: "Convert text to natural speech with Inworld TTS, ElevenLabs, DIA T
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Text-to-Speech
 

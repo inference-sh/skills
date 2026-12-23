@@ -4,7 +4,7 @@ description: "HeyGen avatar videos, photo animation, lipsync, video translation,
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # HeyGen
 

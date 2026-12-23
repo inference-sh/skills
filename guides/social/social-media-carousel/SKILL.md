@@ -4,7 +4,7 @@ description: "Multi-slide carousel design for Instagram, LinkedIn, and Twitter/X
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Social Media Carousel
 

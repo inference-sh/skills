@@ -4,7 +4,7 @@ description: "Automate Twitter/X with posting, engagement, and user management v
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Twitter/X Automation
 

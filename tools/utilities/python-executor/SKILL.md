@@ -4,7 +4,7 @@ description: "Execute Python code in a safe sandboxed environment via [Maku](htt
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Python Code Executor
 

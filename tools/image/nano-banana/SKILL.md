@@ -4,7 +4,7 @@ description: "Generate images with Google Gemini native image models via Maku CL
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Nano Banana - Gemini Native Image Generation
 

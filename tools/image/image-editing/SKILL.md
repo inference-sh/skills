@@ -4,7 +4,7 @@ description: "Edit existing images with Bria, Reve and Phota via Maku CLI. Apps:
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Image Editing
 

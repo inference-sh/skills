@@ -4,7 +4,7 @@ description: "Create AI-powered podcasts with text-to-speech, music, and audio e
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Podcast Creation
 

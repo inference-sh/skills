@@ -4,7 +4,7 @@ description: "Generate and edit images with OpenAI GPT-Image-2.6 via Maku CLI. M
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # GPT-Image
 

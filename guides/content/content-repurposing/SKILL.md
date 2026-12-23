@@ -4,7 +4,7 @@ description: "Content atomization — turn one piece of content into many format
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Content Repurposing
 

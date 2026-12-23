@@ -4,7 +4,7 @@ description: "Generate AI images with GPT-Image-2.6, FLUX, Gemini, Grok, Seedrea
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # AI Image Generation
 

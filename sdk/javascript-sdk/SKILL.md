@@ -4,7 +4,7 @@ description: "JavaScript/TypeScript SDK for Maku - run AI apps, build agents, in
 allowed-tools: Bash(npm *), Bash(npx *), Bash(node *), Bash(pnpm *), Bash(yarn *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # JavaScript SDK
 

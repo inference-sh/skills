@@ -4,7 +4,7 @@ description: "Browser automation for AI agents via Maku. Navigate web pages, int
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Agentic Browser
 

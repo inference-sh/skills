@@ -4,7 +4,7 @@ description: "ElevenLabs voice changer - transform any voice to a different voic
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # ElevenLabs Voice Changer
 

@@ -4,7 +4,7 @@ description: "Render videos from React/Remotion component code via Maku. Pass TS
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Remotion Render
 

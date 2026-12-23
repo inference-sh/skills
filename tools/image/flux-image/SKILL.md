@@ -4,7 +4,7 @@ description: "Generate images with FLUX models (Black Forest Labs) via Maku CLI.
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # FLUX Image Generation
 

@@ -4,7 +4,7 @@ description: "Landing page conversion optimization with layout rules, hero secti
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # Landing Page Design
 

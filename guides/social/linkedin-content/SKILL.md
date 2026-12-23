@@ -4,7 +4,7 @@ description: "LinkedIn post writing with hook formulas, formatting rules, and en
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # LinkedIn Content
 

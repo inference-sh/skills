@@ -4,7 +4,7 @@ description: "Generate AI sound effects from text descriptions with ElevenLabs v
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # ElevenLabs Sound Effects
 

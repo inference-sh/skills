@@ -4,7 +4,7 @@ description: "ElevenLabs text-to-speech via Maku: Eleven v4 and v4 Turbo (newest
 allowed-tools: Bash(maku *)
 ---
 
-> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add maku-ai/skills`
 
 # ElevenLabs Text-to-Speech
 

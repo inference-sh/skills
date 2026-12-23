@@ -1,10 +1,10 @@
 ---
 name: infsh-cli
 description: "Run AI apps via inference.sh CLI - image generation, video creation, LLMs, search, 3D, Twitter automation. Models: FLUX, Veo, Gemini, Grok, Claude, Seedance, OmniHuman, Tavily, Exa, and many more. Use when running AI apps, generating images/videos, calling LLMs, web search, or automating Twitter. Triggers: inference.sh, infsh, ai model, run ai, serverless ai, ai api, flux, veo, claude api, image generation, video generation, tavily, exa search, twitter api, grok"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # [inference.sh](https://inference.sh)
 
@@ -15,14 +15,14 @@ Run AI apps in the cloud with a simple CLI. No GPU required.
 ## Install CLI
 
 ```bash
-curl -fsSL https://cli.inference.sh | sh
-belt login
+curl -fsSL https://cli.maku.ai | sh
+maku login
 ```
 
-Agents / non-interactive shells: `printf %s "$KEY" | belt login --key-stdin`, or set `INFERENCE_API_KEY` (read on every command, no login needed; older belt versions read `INFSH_API_KEY`, now deprecated).
-Without a TTY, `belt login` prints a URL; the browser then shows a claim code. Run `belt login --code <code>` on the same machine within 5 minutes.
+Agents / non-interactive shells: `printf %s "$KEY" | maku login --key-stdin`, or set `INFERENCE_API_KEY` (read on every command, no login needed; older CLI versions read `INFSH_API_KEY`, now deprecated).
+Without a TTY, `maku login` prints a URL; the browser then shows a claim code. Run `maku login --code <code>` on the same machine within 5 minutes.
 
-> **What does the installer do?** The [install script](https://cli.inference.sh) detects your OS and architecture, downloads the correct binary from `dist.inference.sh`, verifies its SHA-256 checksum, and places it in your PATH. That's it — no elevated permissions, no background processes, no telemetry. If you have [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) installed, the installer also verifies the Sigstore signature automatically.
+> **What does the installer do?** The [install script](https://cli.maku.ai) detects your OS and architecture, downloads the correct binary from `dist.maku.ai`, verifies its SHA-256 checksum, and places it in your PATH. That's it — no elevated permissions, no background processes, no telemetry. If you have [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) installed, the installer also verifies the Sigstore signature automatically.
 >
 > **Manual install** (if you prefer not to pipe to sh):
 > ```bash
@@ -40,22 +40,22 @@ Without a TTY, `belt login` prints a URL; the browser then shows a claim code. R
 
 ```bash
 # Generate an image
-belt app run falai/flux-dev-lora --input '{"prompt": "a cat astronaut"}'
+maku app run falai/flux-dev-lora --input '{"prompt": "a cat astronaut"}'
 
 # Generate a video
-belt app run google/veo-3-1-fast --input '{"prompt": "drone over mountains"}'
+maku app run google/veo-3-1-fast --input '{"prompt": "drone over mountains"}'
 
 # Call Claude
-belt app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain quantum computing"}'
+maku app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain quantum computing"}'
 
 # Web search
-belt app run tavily/search-assistant --input '{"query": "latest AI news"}'
+maku app run tavily/search-assistant --input '{"query": "latest AI news"}'
 
 # Post to Twitter
-belt app run x/post-create --input '{"text": "Hello from AI!"}'
+maku app run x/post-create --input '{"text": "Hello from AI!"}'
 
 # Generate 3D model
-belt app run infsh/rodin-3d-generator --input '{"prompt": "a wooden chair"}'
+maku app run infsh/rodin-3d-generator --input '{"prompt": "a wooden chair"}'
 ```
 
 ## Local File Uploads
@@ -64,31 +64,31 @@ The CLI automatically uploads local files when you provide a path instead of a U
 
 ```bash
 # Upscale a local image
-belt app run falai/topaz-image-upscaler --input '{"image": "/path/to/photo.jpg", "upscale_factor": 2}'
+maku app run falai/topaz-image-upscaler --input '{"image": "/path/to/photo.jpg", "upscale_factor": 2}'
 
 # Image-to-video from local file
-belt app run alibaba/wan-2-7-i2v --input '{"first_frame": "./my-image.png", "prompt": "make it move"}'
+maku app run alibaba/wan-2-7-i2v --input '{"first_frame": "./my-image.png", "prompt": "make it move"}'
 
 # Avatar with local audio and image
-belt app run bytedance/omnihuman-1-5 --input '{"audio": "/path/to/speech.mp3", "image": "/path/to/face.jpg"}'
+maku app run bytedance/omnihuman-1-5 --input '{"audio": "/path/to/speech.mp3", "image": "/path/to/face.jpg"}'
 
 # Post tweet with local media
-belt app run x/post-create --input '{"text": "Check this out!", "media": ["./screenshot.png"]}'
+maku app run x/post-create --input '{"text": "Check this out!", "media": ["./screenshot.png"]}'
 ```
 
 ## Commands
 
 | Task | Command |
 |------|---------|
-| Browse the app store | `belt app list` |
-| Search the store | `belt app search "flux"` |
-| Filter by category | `belt app list --category image` |
-| List your apps | `belt app list` |
-| Get app details | `belt app get google/veo-3-1-fast` |
-| Generate sample input | `belt app sample google/veo-3-1-fast --save input.json` |
-| Run app | `belt app run google/veo-3-1-fast --input input.json` |
-| Run without waiting | `belt app run <app> --input input.json --no-wait` |
-| Check task status | `belt task get <task-id>` |
+| Browse the app store | `maku app list` |
+| Search the store | `maku app search "flux"` |
+| Filter by category | `maku app list --category image` |
+| List your apps | `maku app list` |
+| Get app details | `maku app get google/veo-3-1-fast` |
+| Generate sample input | `maku app sample google/veo-3-1-fast --save input.json` |
+| Run app | `maku app run google/veo-3-1-fast --input input.json` |
+| Run without waiting | `maku app run <app> --input input.json --no-wait` |
+| Check task status | `maku task get <task-id>` |
 
 ## What's Available
 

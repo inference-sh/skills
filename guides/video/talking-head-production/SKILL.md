@@ -1,10 +1,10 @@
 ---
 name: talking-head-production
 description: "Talking head video production with AI avatars, lipsync, and voiceover. Recommended: P-Video-Avatar (fastest, cheapest, built-in TTS). Also covers OmniHuman, PixVerse, Fabric. Portrait requirements, audio quality, production workflows. Use for: spokesperson videos, course content, social media, presentations, demos. Triggers: talking head, avatar video, lipsync, lip sync, ai spokesperson, virtual presenter, ai presenter, omnihuman, talking avatar, video presenter, ai talking head, presenter video, ai face video, p-video-avatar"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Talking Head Production
 
@@ -12,13 +12,13 @@ Create talking head videos with AI avatars and lipsync via [inference.sh](https:
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Recommended: P-Video-Avatar (built-in TTS, fastest, cheapest)
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Welcome to our product tour. Today I will show you three features that will save you hours every week.",
   "voice": "Zephyr (Female)"
@@ -45,7 +45,7 @@ The source portrait image is critical. Poor portraits = poor video output.
 
 ```bash
 # Generate a professional portrait with P-Image
-belt app run pruna/p-image --input '{
+maku app run pruna/p-image --input '{
   "prompt": "professional headshot portrait of a friendly business person, soft studio lighting, clean grey background, head and shoulders, direct eye contact, neutral pleasant expression, photorealistic",
   "aspect_ratio": "9:16"
 }'
@@ -87,7 +87,7 @@ belt app run pruna/p-image --input '{
 No separate TTS step needed — P-Video-Avatar has built-in voices:
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Hi there! I am excited to share something with you today.",
   "voice": "Puck (Male)",
@@ -99,7 +99,7 @@ belt app run pruna/p-video-avatar --input '{
 ### With Style Control
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "This is exciting news for our community!",
   "voice": "Aoede (Female)",
@@ -115,13 +115,13 @@ Provide your own audio file:
 
 ```bash
 # P-Video-Avatar with custom audio
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "audio": "https://speech.mp3"
 }'
 
 # OmniHuman with custom audio
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://portrait.jpg",
   "audio": "https://speech.mp3"
 }'
@@ -131,13 +131,13 @@ belt app run bytedance/omnihuman-1-5 --input '{
 
 ```bash
 # 1. Generate a portrait image
-belt app run pruna/p-image --input '{
+maku app run pruna/p-image --input '{
   "prompt": "professional headshot portrait of a young woman, neutral background, looking at camera, studio lighting, photorealistic",
   "aspect_ratio": "9:16"
 }'
 
 # 2. Create avatar video with built-in TTS
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "<image-url-from-step-1>",
   "voice_script": "Hi there! Let me walk you through our latest features.",
   "voice": "Zephyr (Female)"
@@ -148,12 +148,12 @@ belt app run pruna/p-video-avatar --input '{
 
 ```bash
 # 1. Generate speech
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] Your narration script here."
 }'
 
 # 2. Create talking head
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://portrait.jpg",
   "audio": "<audio-url-from-step-1>"
 }'
@@ -165,12 +165,12 @@ OmniHuman 1.5 supports up to 2 characters:
 
 ```bash
 # 1. Generate dialogue with two speakers
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] So tell me about the new feature. [S2] Sure! We built a dashboard that shows real-time analytics. [S1] That sounds great. How long did it take? [S2] About two weeks from concept to launch."
 }'
 
 # 2. Create video with two characters
-belt app run bytedance/omnihuman-1-5 --input '{
+maku app run bytedance/omnihuman-1-5 --input '{
   "image": "https://two-person-portrait.png",
   "audio": "<audio-url>"
 }'
@@ -182,12 +182,12 @@ For content longer than ~60 seconds, split into segments:
 
 ```bash
 # Generate clips with same portrait for consistency
-belt app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment one..."}' --no-wait
-belt app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment two..."}' --no-wait
-belt app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment three..."}' --no-wait
+maku app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment one..."}' --no-wait
+maku app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment two..."}' --no-wait
+maku app run pruna/p-video-avatar --input '{"image": "https://portrait.jpg", "voice_script": "Segment three..."}' --no-wait
 
 # Merge all segments
-belt app run infsh/media-merger --input '{
+maku app run infsh/media-merger --input '{
   "media_files": [
     {"file": "segment1.mp4"},
     {"file": "segment2.mp4"},
@@ -202,7 +202,7 @@ P-Video-Avatar supports 10 languages with built-in TTS:
 
 ```bash
 # Spanish
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Bienvenidos a nuestra demostración de producto.",
   "voice": "Kore (Female)",
@@ -210,7 +210,7 @@ belt app run pruna/p-video-avatar --input '{
 }'
 
 # Japanese
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "こんにちは、製品デモへようこそ。",
   "voice": "Leda (Female)",
@@ -222,15 +222,15 @@ belt app run pruna/p-video-avatar --input '{
 
 ```bash
 # 1. Transcribe original video
-belt app run openai/gpt-transcribe --input '{"audio": "https://video.mp4"}'
+maku app run openai/gpt-transcribe --input '{"audio": "https://video.mp4"}'
 
 # 2. Translate text (manually or with LLM)
 
 # 3. Generate speech in new language
-belt app run falai/kokoro-tts --input '{"prompt": "<translated-text>"}'
+maku app run falai/kokoro-tts --input '{"prompt": "<translated-text>"}'
 
 # 4. Lipsync original video with new audio
-belt app run infsh/latentsync-1-6 --input '{
+maku app run infsh/latentsync-1-6 --input '{
   "video_path": "https://original-video.mp4",
   "audio_path": "<new-audio-url>"
 }'
@@ -302,4 +302,4 @@ npx skills add inference-sh/skills@text-to-speech
 npx skills add inference-sh/skills@ai-image-generation
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`

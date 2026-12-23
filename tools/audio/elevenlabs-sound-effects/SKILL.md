@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-sound-effects
 description: "Generate AI sound effects from text descriptions with ElevenLabs via inference.sh CLI. Capabilities: text-to-sound-effect, custom duration, royalty-free audio. Use for: video production, game audio, podcasts, films, presentations, social media. Triggers: sound effects, sfx, sound generation, ai sound effects, generate sound, foley, audio effects, sound design, text to sound, elevenlabs sound, eleven labs sfx, ambient sound, cinematic sound, game sound effects"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Sound Effects
 
@@ -14,13 +14,13 @@ Generate sound effects from text descriptions via [inference.sh](https://inferen
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a sound effect
-belt app run elevenlabs/sound-effects --input '{"text": "Thunder rumbling in the distance"}'
+maku app run elevenlabs/sound-effects --input '{"text": "Thunder rumbling in the distance"}'
 ```
 
 
@@ -38,16 +38,16 @@ belt app run elevenlabs/sound-effects --input '{"text": "Thunder rumbling in the
 
 ```bash
 # Epic trailer hit
-belt app run elevenlabs/sound-effects --input '{"text": "Cinematic braam, deep bass impact"}'
+maku app run elevenlabs/sound-effects --input '{"text": "Cinematic braam, deep bass impact"}'
 
 # Suspense drone
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Dark atmospheric drone, tension building, horror",
   "duration_seconds": 10
 }'
 
 # Whoosh transition
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Fast cinematic whoosh transition",
   "duration_seconds": 1.5
 }'
@@ -57,19 +57,19 @@ belt app run elevenlabs/sound-effects --input '{
 
 ```bash
 # Rain
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Heavy rain on a tin roof with occasional thunder",
   "duration_seconds": 15
 }'
 
 # Forest ambience
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Forest ambience with birds chirping and gentle wind",
   "duration_seconds": 20
 }'
 
 # Ocean waves
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Ocean waves crashing on a beach, calming",
   "duration_seconds": 15
 }'
@@ -79,19 +79,19 @@ belt app run elevenlabs/sound-effects --input '{
 
 ```bash
 # Power-up
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Retro game power-up sound, ascending tones",
   "duration_seconds": 1
 }'
 
 # Explosion
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Sci-fi laser explosion, futuristic",
   "duration_seconds": 3
 }'
 
 # UI click
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Soft UI button click, subtle and clean",
   "duration_seconds": 0.5
 }'
@@ -101,16 +101,16 @@ belt app run elevenlabs/sound-effects --input '{
 
 ```bash
 # Doorbell
-belt app run elevenlabs/sound-effects --input '{"text": "Classic doorbell ring"}'
+maku app run elevenlabs/sound-effects --input '{"text": "Classic doorbell ring"}'
 
 # Typing
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Mechanical keyboard typing, fast, clicky",
   "duration_seconds": 5
 }'
 
 # Notification
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Pleasant notification chime, positive",
   "duration_seconds": 1
 }'
@@ -129,13 +129,13 @@ Control how literally the model interprets your description:
 
 ```bash
 # Loose interpretation - creative result
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Magical fairy dust sparkle",
   "prompt_influence": 0.1
 }'
 
 # Literal interpretation - precise result
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Single gunshot, pistol, indoor range",
   "prompt_influence": 0.8
 }'
@@ -155,13 +155,13 @@ belt app run elevenlabs/sound-effects --input '{
 
 ```bash
 # 1. Generate sound effect
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Dramatic reveal swoosh with bass drop",
   "duration_seconds": 2
 }' > sfx.json
 
 # 2. Merge with video
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "video.mp4",
   "audio_file": "<sfx-url>",
   "preserve_original_audio": true
@@ -193,4 +193,4 @@ npx skills add inference-sh/skills@ai-music-generation
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

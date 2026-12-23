@@ -1,10 +1,10 @@
 ---
 name: explainer-video-guide
 description: "Explainer video production guide: scripting, voiceover, visuals, and assembly. Covers script formulas, pacing rules, scene planning, and multi-tool pipelines. Use for: product demos, how-it-works videos, onboarding videos, social explainers. Triggers: explainer video, how to make explainer, product video, demo video, video production, video script, animated explainer, product demo video, tutorial video, onboarding video, walkthrough video, video pipeline"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Explainer Video Guide
 
@@ -12,13 +12,13 @@ Create explainer videos from script to final cut via [inference.sh](https://infe
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate a scene for an explainer
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Clean motion graphics style animation, abstract data flowing between connected nodes, blue and white color scheme, professional corporate aesthetic, smooth transitions"
 }'
 ```
@@ -80,23 +80,23 @@ belt app run google/veo-3-1-fast --input '{
 
 ```bash
 # Product in context
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Clean product demonstration video, hands typing on a laptop showing a dashboard interface, bright modern office, soft natural lighting, professional"
 }'
 
 # Abstract concept visualization
-belt app run bytedance/seedance-2-5 --input '{
+maku app run bytedance/seedance-2-5 --input '{
   "prompt": "Abstract motion graphics, colorful data streams connecting floating geometric shapes, smooth fluid animation, dark background with glowing elements, tech aesthetic",
   "generate_audio": true
 }'
 
 # Lifestyle/outcome shot
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Happy person relaxing on couch with laptop, smiling at screen, bright airy living room, warm afternoon light, satisfied customer feeling, lifestyle commercial style"
 }'
 
 # Before/after comparison
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "Split screen comparison, left side cluttered messy desk with papers and stress, right side clean organized minimalist workspace, dramatic difference, clean design"
 }'
 ```
@@ -105,12 +105,12 @@ belt app run falai/flux-dev-lora --input '{
 
 ```bash
 # Generate a still frame first
-belt app run falai/flux-dev-lora --input '{
+maku app run falai/flux-dev-lora --input '{
   "prompt": "Professional workspace with glowing holographic interface, futuristic but clean, blue accent lighting"
 }'
 
 # Animate it
-belt app run alibaba/wan-2-7-i2v --input '{
+maku app run alibaba/wan-2-7-i2v --input '{
   "prompt": "Gentle camera push in, holographic elements subtly floating and rotating, soft ambient light shifts",
   "first_frame": "path/to/workspace-still.png"
 }'
@@ -129,7 +129,7 @@ belt app run alibaba/wan-2-7-i2v --input '{
 
 ```bash
 # Professional narration with Dia TTS
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] Tired of spending hours on reports that nobody reads? There is a better way. Meet DataFlow. It turns your raw data into visual stories... in seconds. Just connect your source, pick a template, and share. Try DataFlow free today."
 }'
 ```
@@ -155,7 +155,7 @@ belt app run falai/dia-tts --input '{
 
 ```bash
 # Generate background music
-belt app run <music-gen-app> --input '{
+maku app run <music-gen-app> --input '{
   "prompt": "upbeat corporate background music, modern electronic, 90 BPM, positive and professional, no vocals, suitable for product explainer video"
 }'
 ```
@@ -166,17 +166,17 @@ belt app run <music-gen-app> --input '{
 
 ```bash
 # 1. Generate voiceover
-belt app run falai/dia-tts --input '{
+maku app run falai/dia-tts --input '{
   "text": "[S1] Your script here..."
 }'
 
 # 2. Generate scene visuals (in parallel)
-belt app run google/veo-3-1-fast --input '{"prompt": "scene 1 description"}' --no-wait
-belt app run google/veo-3-1-fast --input '{"prompt": "scene 2 description"}' --no-wait
-belt app run google/veo-3-1-fast --input '{"prompt": "scene 3 description"}' --no-wait
+maku app run google/veo-3-1-fast --input '{"prompt": "scene 1 description"}' --no-wait
+maku app run google/veo-3-1-fast --input '{"prompt": "scene 2 description"}' --no-wait
+maku app run google/veo-3-1-fast --input '{"prompt": "scene 3 description"}' --no-wait
 
 # 3. Merge scenes into sequence
-belt app run infsh/media-merger --input '{
+maku app run infsh/media-merger --input '{
   "media_files": [
     {"file": "scene1.mp4", "transition_type": "crossfade"},
     {"file": "scene2.mp4", "transition_type": "crossfade"},
@@ -185,13 +185,13 @@ belt app run infsh/media-merger --input '{
 }'
 
 # 4. Add voiceover to video
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "merged-scenes.mp4",
   "audio_file": "voiceover.mp3"
 }'
 
 # 5. Add captions (segments are timed text, not an SRT file)
-belt app run infsh/caption-videos --input '{
+maku app run infsh/caption-videos --input '{
   "video_file": "final-with-audio.mp4",
   "segments": [
     {"start": 0.0, "end": 2.5, "text": "First caption line"},
@@ -240,5 +240,5 @@ npx skills add inference-sh/skills@text-to-speech
 npx skills add inference-sh/skills@prompt-engineering
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 

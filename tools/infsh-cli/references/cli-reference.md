@@ -3,18 +3,18 @@
 ## Installation
 
 ```bash
-curl -fsSL https://cli.inference.sh | sh
+curl -fsSL https://cli.maku.ai | sh
 ```
 
 ## Global Commands
 
 | Command | Description |
 |---------|-------------|
-| `belt help` | Show help |
-| `belt version` | Show CLI version |
-| `belt update` | Update CLI to latest |
-| `belt login` | Authenticate |
-| `belt me` | Show current user |
+| `maku help` | Show help |
+| `maku version` | Show CLI version |
+| `maku update` | Update CLI to latest |
+| `maku login` | Authenticate |
+| `maku me` | Show current user |
 
 ## App Commands
 
@@ -22,74 +22,74 @@ curl -fsSL https://cli.inference.sh | sh
 
 | Command | Description |
 |---------|-------------|
-| `belt app list` | List your deployed apps |
-| `belt app list --search <query>` | Search your apps |
-| `belt app search <query>` | Search your apps (shortcut) |
-| `belt app list -l` | Detailed table view |
+| `maku app list` | List your deployed apps |
+| `maku app list --search <query>` | Search your apps |
+| `maku app search <query>` | Search your apps (shortcut) |
+| `maku app list -l` | Detailed table view |
 
 ### Store (Public Apps)
 
 | Command | Description |
 |---------|-------------|
-| `belt app list` | Browse the public app store |
-| `belt app list --category <cat>` | Filter by category (image, video, audio, text, other) |
-| `belt app search <query>` | Search the store |
-| `belt app list --featured` | Show featured apps |
-| `belt app list --new` | Sort by newest |
-| `belt app list --page <n>` | Pagination |
-| `belt app list -l` | Detailed table view |
-| `belt app list --save <file>` | Save to JSON file |
-| `belt app get <app>` | Get app details |
-| `belt app get <app> --json` | Get app details as JSON |
+| `maku app list` | Browse the public app store |
+| `maku app list --category <cat>` | Filter by category (image, video, audio, text, other) |
+| `maku app search <query>` | Search the store |
+| `maku app list --featured` | Show featured apps |
+| `maku app list --new` | Sort by newest |
+| `maku app list --page <n>` | Pagination |
+| `maku app list -l` | Detailed table view |
+| `maku app list --save <file>` | Save to JSON file |
+| `maku app get <app>` | Get app details |
+| `maku app get <app> --json` | Get app details as JSON |
 
 ### Execution
 
 | Command | Description |
 |---------|-------------|
-| `belt app run <app> --input <file>` | Run app with input file |
-| `belt app run <app> --input '<json>'` | Run with inline JSON |
-| `belt app run <app> --input <file> --no-wait` | Run without waiting for completion |
-| `belt app sample <app>` | Show sample input |
-| `belt app sample <app> --save <file>` | Save sample to file |
+| `maku app run <app> --input <file>` | Run app with input file |
+| `maku app run <app> --input '<json>'` | Run with inline JSON |
+| `maku app run <app> --input <file> --no-wait` | Run without waiting for completion |
+| `maku app sample <app>` | Show sample input |
+| `maku app sample <app> --save <file>` | Save sample to file |
 
 ## Task Commands
 
 | Command | Description |
 |---------|-------------|
-| `belt task get <task-id>` | Get task status and result |
-| `belt task get <task-id> --json` | Get task as JSON |
-| `belt task get <task-id> --save <file>` | Save task result to file |
+| `maku task get <task-id>` | Get task status and result |
+| `maku task get <task-id> --json` | Get task as JSON |
+| `maku task get <task-id> --save <file>` | Save task result to file |
 
 ### Development
 
 | Command | Description |
 |---------|-------------|
-| `belt app init` | Create new app (interactive) |
-| `belt app init <name>` | Create new app with name |
-| `belt app test --input <file>` | Test app locally |
-| `belt app deploy` | Deploy app |
-| `belt app deploy --dry-run` | Validate without deploying |
-| `belt app pull <id>` | Pull app source |
-| `belt app pull --all` | Pull all your apps |
+| `maku app init` | Create new app (interactive) |
+| `maku app init <name>` | Create new app with name |
+| `maku app test --input <file>` | Test app locally |
+| `maku app deploy` | Deploy app |
+| `maku app deploy --dry-run` | Validate without deploying |
+| `maku app pull <id>` | Pull app source |
+| `maku app pull --all` | Pull all your apps |
 
 ## Environment Variables
 
 | Variable | Description |
 |----------|-------------|
 | `INFERENCE_API_KEY` | API key (overrides config); same variable the SDKs read |
-| `INFSH_API_KEY` | Deprecated fallback for `INFERENCE_API_KEY` (older belt versions read only this) |
+| `INFSH_API_KEY` | Deprecated fallback for `INFERENCE_API_KEY` (older CLI versions read only this) |
 
 ## Shell Completions
 
 ```bash
 # Bash
-belt completion bash > /etc/bash_completion.d/infsh
+maku completion bash > /etc/bash_completion.d/infsh
 
 # Zsh
-belt completion zsh > "${fpath[1]}/_infsh"
+maku completion zsh > "${fpath[1]}/_infsh"
 
 # Fish
-belt completion fish > ~/.config/fish/completions/infsh.fish
+maku completion fish > ~/.config/fish/completions/infsh.fish
 ```
 
 ## App Name Format

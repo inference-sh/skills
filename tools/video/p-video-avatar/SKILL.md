@@ -1,10 +1,10 @@
 ---
 name: p-video-avatar
 description: "Generate talking head avatar videos with Pruna P-Video-Avatar via inference.sh CLI. Turn a portrait image into a realistic speaking video with built-in TTS. 18x faster and 6x cheaper than competitors. Models: P-Video-Avatar, P-Image (for portrait generation). Capabilities: text-to-avatar, audio-driven avatars, 30 voices, 10 languages, 720p/1080p, built-in TTS, dynamic backgrounds, full-body control. Use for: AI presenters, product demos, explainer videos, virtual influencers, marketing, education, multilingual content, UGC, gaming avatars. Triggers: avatar video, talking head, ai avatar, p-video-avatar, pruna avatar, video avatar, ai presenter, digital human, virtual presenter, lipsync, talking avatar, ai spokesperson, heygen alternative, synthesia alternative, veed alternative, fabric alternative, omnihuman alternative"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Pruna P-Video-Avatar
 
@@ -14,13 +14,13 @@ P-Video-Avatar is the fastest and most cost-effective avatar video model availab
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate avatar from portrait + text script
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Hello, welcome to our product demo!",
   "voice": "Zephyr (Female)"
@@ -33,13 +33,13 @@ Use Pruna P-Image to generate the portrait, then P-Video-Avatar to animate it:
 
 ```bash
 # 1. Generate a portrait image with P-Image
-belt app run pruna/p-image --input '{
+maku app run pruna/p-image --input '{
   "prompt": "professional headshot portrait of a young woman, neutral background, looking at camera, studio lighting, photorealistic",
   "aspect_ratio": "9:16"
 }'
 
 # 2. Use the generated image URL to create the avatar video
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "<image-url-from-step-1>",
   "voice_script": "Hi there! Let me walk you through our latest features.",
   "voice": "Zephyr (Female)",
@@ -52,7 +52,7 @@ belt app run pruna/p-video-avatar --input '{
 ### Text Script with Voice Selection
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Welcome to our product walkthrough. Today I will show you three key features.",
   "voice": "Puck (Male)",
@@ -66,7 +66,7 @@ belt app run pruna/p-video-avatar --input '{
 Provide your own audio file instead of using built-in TTS:
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "audio": "https://speech.mp3"
 }'
@@ -77,7 +77,7 @@ When both `audio` and `voice_script` are provided, audio takes priority.
 ### 1080p with Custom Style
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "This is exciting news for our community!",
   "voice": "Aoede (Female)",
@@ -91,7 +91,7 @@ belt app run pruna/p-video-avatar --input '{
 
 ```bash
 # Spanish
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Bienvenidos a nuestra demostración de producto.",
   "voice": "Kore (Female)",
@@ -99,7 +99,7 @@ belt app run pruna/p-video-avatar --input '{
 }'
 
 # Japanese
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "こんにちは、製品デモへようこそ。",
   "voice": "Leda (Female)",
@@ -110,7 +110,7 @@ belt app run pruna/p-video-avatar --input '{
 ### Reproducible Generation
 
 ```bash
-belt app run pruna/p-video-avatar --input '{
+maku app run pruna/p-video-avatar --input '{
   "image": "https://portrait.jpg",
   "voice_script": "Consistent results every time.",
   "seed": 42
@@ -185,13 +185,13 @@ Example: 30-second 720p video = $0.75
 
 ```bash
 # Generate portrait images
-belt app run pruna/p-image --input '{"prompt": "professional headshot portrait"}'
+maku app run pruna/p-image --input '{"prompt": "professional headshot portrait"}'
 
 # General video generation
-belt app run pruna/p-video-2 --input '{"prompt": "cinematic scene"}'
+maku app run pruna/p-video-2 --input '{"prompt": "cinematic scene"}'
 
 # Image editing
-belt app run pruna/p-image-edit --input '{"prompt": "change background", "images": ["https://photo.jpg"]}'
+maku app run pruna/p-image-edit --input '{"prompt": "change background", "images": ["https://photo.jpg"]}'
 ```
 
 ## Related Skills
@@ -213,7 +213,7 @@ npx skills add inference-sh/skills@ai-video-generation
 npx skills add inference-sh/skills@ai-image-generation
 ```
 
-Browse all Pruna apps: `belt app list --search "pruna"`
+Browse all Pruna apps: `maku app list --search "pruna"`
 
 ## Documentation
 

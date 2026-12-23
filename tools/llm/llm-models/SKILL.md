@@ -1,10 +1,10 @@
 ---
 name: llm-models
 description: "Access Claude, Gemini, Kimi and GLM via inference.sh CLI. Models: Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Gemini 4 Argon, Kimi K3, GLM-5.3. One CLI and one input format for every model. Use for: AI assistants, code generation, reasoning, agents, chat, content generation. Triggers: claude api, llm api, claude sonnet, claude opus, gemini api, kimi, glm, language model, gpt alternative, anthropic api, ai model api, llm access, chat api, claude alternative, openai alternative"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # LLM Models
 
@@ -14,13 +14,13 @@ Access leading language models via [inference.sh](https://inference.sh) CLI.
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Call Claude Sonnet
-belt app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain quantum computing"}'
+maku app run anthropic/claude-sonnet-5-5 --input '{"text": "Explain quantum computing"}'
 ```
 
 
@@ -41,8 +41,8 @@ Every model takes the same input: `text`, plus optional `system_prompt`, `temper
 ## Search LLM Apps
 
 ```bash
-belt app search "claude"
-belt app search "gemini"
+maku app search "claude"
+maku app search "gemini"
 ```
 
 ## Examples
@@ -50,7 +50,7 @@ belt app search "gemini"
 ### Claude Opus (Best Quality)
 
 ```bash
-belt app run anthropic/claude-opus-5-5 --input '{
+maku app run anthropic/claude-opus-5-5 --input '{
   "text": "Write a Python function to detect palindromes with comprehensive tests"
 }'
 ```
@@ -58,7 +58,7 @@ belt app run anthropic/claude-opus-5-5 --input '{
 ### Claude Sonnet (Balanced)
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Summarize the key concepts of machine learning"
 }'
 ```
@@ -66,7 +66,7 @@ belt app run anthropic/claude-sonnet-5-5 --input '{
 ### Claude Haiku (Fast & Cheap)
 
 ```bash
-belt app run anthropic/claude-haiku-5-5 --input '{
+maku app run anthropic/claude-haiku-5-5 --input '{
   "text": "Translate this to French: Hello, how are you?"
 }'
 ```
@@ -74,7 +74,7 @@ belt app run anthropic/claude-haiku-5-5 --input '{
 ### Kimi K3 (Reasoning)
 
 ```bash
-belt app run melious/kimi-k3 --input '{
+maku app run melious/kimi-k3 --input '{
   "text": "Plan a step-by-step approach to build a web scraper"
 }'
 ```
@@ -82,7 +82,7 @@ belt app run melious/kimi-k3 --input '{
 ### With System Prompt
 
 ```bash
-belt app sample anthropic/claude-sonnet-5-5 --save input.json
+maku app sample anthropic/claude-sonnet-5-5 --save input.json
 
 # Edit input.json:
 # {
@@ -90,7 +90,7 @@ belt app sample anthropic/claude-sonnet-5-5 --save input.json
 #   "text": "How do I read a file in Python?"
 # }
 
-belt app run anthropic/claude-sonnet-5-5 --input input.json
+maku app run anthropic/claude-sonnet-5-5 --input input.json
 ```
 
 ## Use Cases
@@ -117,7 +117,7 @@ npx skills add inference-sh/skills@ai-image-generation
 npx skills add inference-sh/skills@ai-video-generation
 ```
 
-Browse all apps: `belt app list`
+Browse all apps: `maku app list`
 
 ## Documentation
 

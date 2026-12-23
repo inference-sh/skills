@@ -1,10 +1,10 @@
 ---
 name: google-veo
 description: "Generate videos with Google Veo models via inference.sh CLI. Models: Veo 3.1, Veo 3.1 Fast. Capabilities: text-to-video, cinematic output, high quality video generation. Triggers: veo, google veo, veo 3, veo 2, veo 3.1, vertex ai video, google video generation, google video ai, veo model, veo video"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # Google Veo Video Generation
 
@@ -14,12 +14,12 @@ Generate videos with Google Veo models via [inference.sh](https://inference.sh) 
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
-belt app run google/veo-3-1-fast --input '{"prompt": "drone shot over a mountain lake"}'
+maku app run google/veo-3-1-fast --input '{"prompt": "drone shot over a mountain lake"}'
 ```
 
 
@@ -33,7 +33,7 @@ belt app run google/veo-3-1-fast --input '{"prompt": "drone shot over a mountain
 ## Search Veo Apps
 
 ```bash
-belt app search "veo"
+maku app search "veo"
 ```
 
 ## Examples
@@ -41,7 +41,7 @@ belt app search "veo"
 ### Cinematic Shot
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Cinematic drone shot flying through a misty forest at sunrise, volumetric lighting"
 }'
 ```
@@ -49,7 +49,7 @@ belt app run google/veo-3-1-fast --input '{
 ### Product Demo
 
 ```bash
-belt app run google/veo-3-1 --input '{
+maku app run google/veo-3-1 --input '{
   "prompt": "Sleek smartphone rotating on a dark reflective surface, studio lighting"
 }'
 ```
@@ -57,7 +57,7 @@ belt app run google/veo-3-1 --input '{
 ### Nature Scene
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Timelapse of clouds moving over a mountain range, golden hour"
 }'
 ```
@@ -65,7 +65,7 @@ belt app run google/veo-3-1-fast --input '{
 ### Action Shot
 
 ```bash
-belt app run google/veo-3-1 --input '{
+maku app run google/veo-3-1 --input '{
   "prompt": "Slow motion water droplet splashing into a pool, macro shot"
 }'
 ```
@@ -73,7 +73,7 @@ belt app run google/veo-3-1 --input '{
 ### Urban Scene
 
 ```bash
-belt app run google/veo-3-1-fast --input '{
+maku app run google/veo-3-1-fast --input '{
   "prompt": "Busy city street at night with neon signs and rain reflections, Tokyo style"
 }'
 ```
@@ -92,11 +92,11 @@ belt app run google/veo-3-1-fast --input '{
 
 ```bash
 # 1. Generate sample input to see all options
-belt app sample google/veo-3-1-fast --save input.json
+maku app sample google/veo-3-1-fast --save input.json
 
 # 2. Edit the prompt
 # 3. Run
-belt app run google/veo-3-1-fast --input input.json
+maku app run google/veo-3-1-fast --input input.json
 ```
 
 ## Related Skills
@@ -115,7 +115,7 @@ npx skills add inference-sh/skills@ai-avatar-video
 npx skills add inference-sh/skills@ai-image-generation
 ```
 
-Browse all video apps: `belt app list --category video`
+Browse all video apps: `maku app list --category video`
 
 ## Documentation
 

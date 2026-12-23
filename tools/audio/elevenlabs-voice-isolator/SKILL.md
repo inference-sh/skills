@@ -1,10 +1,10 @@
 ---
 name: elevenlabs-voice-isolator
 description: "ElevenLabs voice isolator - remove background noise and isolate vocals from audio via inference.sh CLI. Capabilities: noise removal, voice extraction, audio cleanup, background removal. Use for: podcast cleanup, interview audio, music vocals, noisy recordings, audio restoration. Triggers: voice isolator, noise removal, background removal, isolate voice, clean audio, remove background noise, audio cleanup, voice extraction, elevenlabs isolator, eleven labs noise, vocal isolation, denoise, audio restoration, voice separation"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # ElevenLabs Voice Isolator
 
@@ -14,13 +14,13 @@ Remove background noise and isolate voices from audio via [inference.sh](https:/
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Isolate voice from noisy audio
-belt app run elevenlabs/voice-isolator --input '{"audio": "https://noisy-recording.mp3"}'
+maku app run elevenlabs/voice-isolator --input '{"audio": "https://noisy-recording.mp3"}'
 ```
 
 
@@ -40,21 +40,21 @@ belt app run elevenlabs/voice-isolator --input '{"audio": "https://noisy-recordi
 
 ```bash
 # Remove background noise from a podcast recording
-belt app run elevenlabs/voice-isolator --input '{"audio": "https://noisy-podcast.mp3"}'
+maku app run elevenlabs/voice-isolator --input '{"audio": "https://noisy-podcast.mp3"}'
 ```
 
 ### Clean Interview Audio
 
 ```bash
 # Isolate speaker from café background noise
-belt app run elevenlabs/voice-isolator --input '{"audio": "https://cafe-interview.mp3"}'
+maku app run elevenlabs/voice-isolator --input '{"audio": "https://cafe-interview.mp3"}'
 ```
 
 ### Extract Vocals from Music
 
 ```bash
 # Separate vocals from instrumental
-belt app run elevenlabs/voice-isolator --input '{"audio": "https://song.mp3"}'
+maku app run elevenlabs/voice-isolator --input '{"audio": "https://song.mp3"}'
 ```
 
 ## What It Removes
@@ -71,12 +71,12 @@ belt app run elevenlabs/voice-isolator --input '{"audio": "https://song.mp3"}'
 
 ```bash
 # 1. Isolate voice from noisy recording
-belt app run elevenlabs/voice-isolator --input '{
+maku app run elevenlabs/voice-isolator --input '{
   "audio": "https://noisy-meeting.mp3"
 }' > cleaned.json
 
 # 2. Transcribe the clean audio
-belt app run elevenlabs/stt --input '{
+maku app run elevenlabs/stt --input '{
   "audio": "<cleaned-audio-url>",
   "diarize": true
 }'
@@ -86,12 +86,12 @@ belt app run elevenlabs/stt --input '{
 
 ```bash
 # 1. Clean up the audio
-belt app run elevenlabs/voice-isolator --input '{
+maku app run elevenlabs/voice-isolator --input '{
   "audio": "https://raw-recording.mp3"
 }' > cleaned.json
 
 # 2. Transform the voice
-belt app run elevenlabs/voice-changer --input '{
+maku app run elevenlabs/voice-changer --input '{
   "audio": "<cleaned-audio-url>",
   "voice": "george"
 }'
@@ -101,12 +101,12 @@ belt app run elevenlabs/voice-changer --input '{
 
 ```bash
 # 1. Clean the voiceover
-belt app run elevenlabs/voice-isolator --input '{
+maku app run elevenlabs/voice-isolator --input '{
   "audio": "https://raw-voiceover.mp3"
 }' > cleaned.json
 
 # 2. Merge with video
-belt app run infsh/video-audio-merger --input '{
+maku app run infsh/video-audio-merger --input '{
   "video_file": "video.mp4",
   "audio_file": "<cleaned-audio-url>"
 }'
@@ -138,4 +138,4 @@ npx skills add inference-sh/skills@elevenlabs-tts
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all audio apps: `belt app list --category audio`
+Browse all audio apps: `maku app list --category audio`

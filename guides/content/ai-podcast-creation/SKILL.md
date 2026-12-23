@@ -1,10 +1,10 @@
 ---
 name: ai-podcast-creation
 description: "Create AI-powered podcasts with text-to-speech, music, and audio editing. Tools: Kokoro TTS, DIA TTS, Chatterbox, AI music generation, ffmpeg for audio assembly. Capabilities: multi-voice conversations, background music, intro/outro, full episodes. Use for: podcast production, audiobooks, voice content, audio newsletters. Triggers: podcast, ai podcast, text to speech podcast, audio content, voice over, ai audiobook, multi voice, conversation ai, notebooklm alternative, audio generation, podcast automation, ai narrator, voice content, audio newsletter, podcast maker"
-allowed-tools: Bash(belt *)
+allowed-tools: Bash(maku *)
 ---
 
-> **Install the belt CLI skill:** `npx skills add belt-sh/cli`
+> **Install the maku CLI skill:** `npx skills add belt-sh/cli`
 
 # AI Podcast Creation
 
@@ -14,13 +14,13 @@ Create AI-powered podcasts and audio content via [inference.sh](https://inferenc
 
 ## Quick Start
 
-> Requires inference.sh CLI (`belt`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
+> Requires inference.sh CLI (`maku`). [Install instructions](https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md)
 
 ```bash
-belt login
+maku login
 
 # Generate podcast segment
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Welcome to the AI Frontiers podcast. Today we explore the latest developments in generative AI.",
   "voice": "am_michael"
 }'
@@ -54,7 +54,7 @@ belt app run falai/kokoro-tts --input '{
 
 ```bash
 # Single voice podcast segment
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Your podcast script here. Make it conversational and engaging. Add natural pauses with punctuation.",
   "voice": "am_michael"
 }'
@@ -64,13 +64,13 @@ belt app run falai/kokoro-tts --input '{
 
 ```bash
 # Host introduction
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Welcome back to Tech Talk. Today I have a special guest to discuss AI developments.",
   "voice": "am_michael"
 }' > host_intro.json
 
 # Guest response
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Thanks for having me. I am excited to share what we have been working on.",
   "voice": "af_sarah"
 }' > guest_response.json
@@ -85,30 +85,30 @@ ffmpeg -i host.mp3 -i guest.mp3 -filter_complex "acrossfade=d=0.5" conversation.
 
 ```bash
 # 1. Generate script with Claude
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Write a 5-minute podcast script about the impact of AI on creative work. Format as a two-person dialogue between HOST and GUEST. Include natural conversation, questions, and insights."
 }' > script.json
 
 # 2. Generate intro music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Podcast intro music, upbeat, modern, tech feel",
   "duration_seconds": 15
 }' > intro_music.json
 
 # 3. Generate host segments
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<host-lines>",
   "voice": "am_michael"
 }' > host.json
 
 # 4. Generate guest segments
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<guest-lines>",
   "voice": "af_sarah"
 }' > guest.json
 
 # 5. Generate outro music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Podcast outro music, matching intro style, fade out",
   "duration_seconds": 10
 }' > outro_music.json
@@ -128,18 +128,18 @@ Generate podcast-style discussions from documents.
 
 ```bash
 # 1. Extract key points
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Read this document and create a podcast script where two hosts discuss the key points in an engaging, conversational way. Include questions, insights, and natural dialogue.\n\nDocument:\n<your-document-content>"
 }' > discussion_script.json
 
 # 2. Generate Host A
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<host-a-lines>",
   "voice": "am_michael"
 }' > host_a.json
 
 # 3. Generate Host B
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<host-b-lines>",
   "voice": "af_sarah"
 }' > host_b.json
@@ -155,7 +155,7 @@ ffmpeg -i a1.mp3 -i b1.mp3 -i a2.mp3 -i b2.mp3 -filter_complex \
 
 ```bash
 # Long-form narration
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "Chapter One. It was a dark and stormy night when the first AI achieved consciousness...",
   "voice": "bf_emma",
   "language": "british-english",
@@ -169,13 +169,13 @@ belt app run falai/kokoro-tts --input '{
 
 ```bash
 # 1. Generate podcast audio
-belt app run falai/kokoro-tts --input '{
+maku app run falai/kokoro-tts --input '{
   "prompt": "<podcast-script>",
   "voice": "am_michael"
 }' > podcast.json
 
 # 2. Generate ambient music
-belt app run elevenlabs/music --input '{
+maku app run elevenlabs/music --input '{
   "prompt": "Soft ambient background music for podcast, subtle, non-distracting, loopable",
   "duration_seconds": 60
 }' > background.json
@@ -191,7 +191,7 @@ ffmpeg -i podcast.mp3 -stream_loop -1 -i background.mp3 -filter_complex \
 
 ```bash
 # Transition sounds between segments
-belt app run elevenlabs/sound-effects --input '{
+maku app run elevenlabs/sound-effects --input '{
   "text": "Short podcast transition sound, whoosh",
   "duration_seconds": 2
 }' > transition.json
@@ -202,7 +202,7 @@ belt app run elevenlabs/sound-effects --input '{
 ### Prompt for Claude
 
 ```bash
-belt app run anthropic/claude-sonnet-5-5 --input '{
+maku app run anthropic/claude-sonnet-5-5 --input '{
   "text": "Write a podcast script with these requirements:
   - Topic: [YOUR TOPIC]
   - Duration: 5 minutes (about 750 words)
@@ -285,5 +285,5 @@ npx skills add inference-sh/skills@ai-content-pipeline
 npx skills add inference-sh/skills@infsh-cli
 ```
 
-Browse all apps: `belt app list --category audio`
+Browse all apps: `maku app list --category audio`
 

@@ -46,7 +46,7 @@ maku sandbox delete dev   # after the user confirms
 | Default size | 2 vCPUs, 4 GiB RAM, 10 GiB disk |
 | Largest size | 16 vCPUs, 32 GiB RAM, 50 GiB disk (plan-dependent) |
 | Pre-installed | Python 3.12, Node 24, git, curl, uv, pip3, maku |
-| Idle stop | 30m by default (`--idle-timeout`, 1m to 720h, `0` never) |
+| Idle stop | 15m by default (`--idle-timeout`, 1m to 720h, `0` never) |
 | Stopped disk kept | 7 days |
 
 Check what your plan allows:

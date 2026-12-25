@@ -394,7 +394,7 @@ Format: YAML frontmatter with stable facts, then a markdown body.
 ---
 app: my-namespace/my-app
 title: My App
-category: image            # image, video, audio, llm, 3d, social, productivity, search, other
+category: image            # store group, see below
 input_modalities: [text, image]
 output_modalities: [image]
 required_inputs: [prompt]
@@ -410,10 +410,13 @@ One sentence: what the app does.
 ```
 
 Rules:
-- Put only stable, checked facts in the frontmatter. LLM apps can add `family`, `tier`, `context_window`, `max_output`, `reasoning_efforts`, `tool_use`, `vision`, `route`.
+- Put only stable, checked facts in the frontmatter.
+- `category` is the store group: `image`, `video`, `audio`, `llm`, `3d`, `social`, `productivity`, `search`, `other`. It is separate from the API `AppCategory` enum.
+- LLM apps can add `family`, `tier`, `context_window`, `max_output`, `reasoning_efforts`, `tool_use`, `vision`, `route`.
+- The field table (names, types, sources) is in the grid repo: `scripts/app-docs/README.md`, added in inference-sh/grid#92.
 - DO NOT put prices, price ranks or cost examples in `app.md`. The site computes them from live pricing.
 - The store `readme` field is the body without the frontmatter.
-- In the grid repo, `scripts/app-docs/` generates `app.md`. A file without the generator's marker line is hand-written, and the generator does not overwrite it.
+- In the grid repo, `scripts/app-docs/` (inference-sh/grid#92) generates `app.md`. A file without the generator's marker line is hand-written, and the generator does not overwrite it.
 
 ## Reference Files
 

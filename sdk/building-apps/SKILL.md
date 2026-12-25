@@ -1,6 +1,6 @@
 ---
 name: inferencesh-app-development
-description: "Build and deploy applications on Maku. Use when getting started, understanding the platform, creating apps, configuring resources, or needing an overview of Maku app development. Supports both Python and Node.js. Triggers: inference.sh app, maku app, inf.yml, inference.py, inference.js, deploy app, app development, build app, create app, GPU app, VRAM, app resources, app secrets, app credentials, multi-function app"
+description: "Build and deploy applications on Maku. Use when getting started, understanding the platform, creating apps, configuring resources, or needing an overview of Maku app development. Supports both Python and Node.js. Triggers: inference.sh app, maku app, inf.yml, inference.py, inference.js, deploy app, app development, build app, create app, GPU app, VRAM, app resources, app secrets, app credentials, multi-function app, app.md, extended description"
 ---
 
 > **Install the maku CLI skill:** `npx skills add maku-ai/skills`
@@ -246,6 +246,7 @@ class App(BaseApp):
 ```
 my-app/
 ├── inf.yml           # Configuration
+├── app.md            # Extended description — optional
 ├── inference.py      # App logic
 ├── requirements.txt  # Python packages (pip)
 └── packages.txt      # System packages (apt) — optional
@@ -255,6 +256,7 @@ my-app/
 ```
 my-app/
 ├── inf.yml           # Configuration
+├── app.md            # Extended description — optional
 ├── src/
 │   └── inference.js  # App logic
 ├── package.json      # Node.js packages (npm/pnpm)
@@ -381,6 +383,37 @@ self.model = self.model.to(device=self.device, dtype=torch.float16)
 ```
 
 Remember to add `accelerate` to `requirements.txt`.
+
+## Extended Description (app.md)
+
+`app.md` sits next to `inf.yml`. `maku app deploy` uploads it with the version. The store page shows its body as the "Extended description". Agents and the website read it too.
+
+Format: YAML frontmatter with stable facts, then a markdown body.
+
+```markdown
+---
+app: my-namespace/my-app
+title: My App
+category: image            # image, video, audio, llm, 3d, social, productivity, search, other
+input_modalities: [text, image]
+output_modalities: [image]
+required_inputs: [prompt]
+---
+
+One sentence: what the app does.
+
+## Use cases
+## Example input
+## Choose this app when
+## Choose another app when
+## Related apps
+```
+
+Rules:
+- Put only stable, checked facts in the frontmatter. LLM apps can add `family`, `tier`, `context_window`, `max_output`, `reasoning_efforts`, `tool_use`, `vision`, `route`.
+- DO NOT put prices, price ranks or cost examples in `app.md`. The site computes them from live pricing.
+- The store `readme` field is the body without the frontmatter.
+- In the grid repo, `scripts/app-docs/` generates `app.md`. A file without the generator's marker line is hand-written, and the generator does not overwrite it.
 
 ## Reference Files
 

@@ -13,7 +13,7 @@ Sessions keep workers warm between requests, enabling:
 ## Creating a Session
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -245,7 +245,7 @@ const result = await manager.run({ action: 'process', data: '...' });
 
 ```typescript
 import { useState, useCallback, useRef } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 function useSession(app: string, timeout = 300) {
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -310,7 +310,7 @@ function BrowserAutomation() {
 
 ```typescript
 import express from 'express';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const app = express();
 const client = inference({ apiKey: process.env.INFERENCE_API_KEY });

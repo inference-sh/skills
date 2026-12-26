@@ -13,7 +13,7 @@ RECEIVED (1) → QUEUED (2) → SCHEDULED (3) → PREPARING (4)
 ## Basic Streaming
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference(api_key="inf_...")
 
@@ -93,7 +93,7 @@ for update in client.run(config, stream=True):
 ## Async Streaming
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def stream_task():
@@ -139,7 +139,7 @@ response = agent.send_message(
 ## Reconnection Handling
 
 ```python
-from inferencesh import inference, StreamingOptions
+from maku import inference, StreamingOptions
 
 client = inference(api_key="inf_...")
 
@@ -156,7 +156,7 @@ for update in client.run(config, stream=True, options=options):
 ## Multiple Streams in Parallel
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def run_parallel():

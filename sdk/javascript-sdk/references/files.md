@@ -7,7 +7,7 @@ Upload, download, and manage files with the JavaScript SDK.
 Local file paths in input are automatically uploaded (Node.js):
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -66,7 +66,7 @@ input.addEventListener('change', async (e) => {
 
 ```typescript
 import { useState } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 function FileUploader() {
   const [uploading, setUploading] = useState(false);
@@ -345,7 +345,7 @@ async function uploadWithAutoType(path: string) {
 
 ```typescript
 import { useState, useCallback } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 interface UploadState {
   uploading: boolean;
@@ -389,7 +389,7 @@ function useFileUpload() {
 ## Error Handling
 
 ```typescript
-import { FileUploadError } from '@inferencesh/sdk';
+import { FileUploadError } from '@maku-ai/sdk';
 
 try {
   const file = await client.uploadFile(largeFile);

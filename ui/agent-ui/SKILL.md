@@ -18,7 +18,7 @@ Batteries-included agent component from [ui.inference.sh](https://ui.inference.s
 npx shadcn@latest add https://ui.inference.sh/r/agent.json
 
 # Add the SDK for the proxy route
-npm install @inferencesh/sdk
+npm install @maku-ai/sdk
 ```
 
 ## Setup
@@ -27,7 +27,7 @@ npm install @inferencesh/sdk
 
 ```typescript
 // app/api/inference/proxy/route.ts
-import { route } from '@inferencesh/sdk/proxy/nextjs';
+import { route } from '@maku-ai/sdk/proxy/nextjs';
 export const { GET, POST, PUT } = route;
 ```
 

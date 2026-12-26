@@ -7,7 +7,7 @@ Common patterns for building agents with the Python SDK.
 Delegate tasks to specialized sub-agents:
 
 ```python
-from inferencesh import inference, agent_tool, string
+from maku import inference, agent_tool, string
 
 client = inference(api_key="inf_...")
 
@@ -45,7 +45,7 @@ response = orchestrator.send_message("Create a blog post about AI agents")
 Combine search with LLM responses:
 
 ```python
-from inferencesh import inference, app_tool, string
+from maku import inference, app_tool, string
 
 client = inference(api_key="inf_...")
 
@@ -75,7 +75,7 @@ response = rag_agent.send_message("What are the latest developments in quantum c
 Agents that can write and run code:
 
 ```python
-from inferencesh import inference, internal_tools
+from maku import inference, internal_tools
 
 client = inference(api_key="inf_...")
 
@@ -101,7 +101,7 @@ response = coder.send_message("Calculate the first 20 Fibonacci numbers")
 Require approval for sensitive operations:
 
 ```python
-from inferencesh import inference, tool, string
+from maku import inference, tool, string
 
 client = inference(api_key="inf_...")
 
@@ -148,7 +148,7 @@ Maintain context across sessions:
 
 ```python
 import json
-from inferencesh import inference
+from maku import inference
 
 client = inference(api_key="inf_...")
 
@@ -185,7 +185,7 @@ save_chat(agent, "conversation.json")
 Real-time updates for better UX:
 
 ```python
-from inferencesh import inference
+from maku import inference
 import sys
 
 client = inference(api_key="inf_...")
@@ -217,7 +217,7 @@ print("\n\n📊 Report complete!")
 Graceful handling of failures:
 
 ```python
-from inferencesh import inference, RequirementsNotMetException
+from maku import inference, RequirementsNotMetException
 import time
 
 client = inference(api_key="inf_...")
@@ -248,7 +248,7 @@ result = robust_run({
 Process multiple items efficiently:
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def process_batch(items):

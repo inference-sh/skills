@@ -7,7 +7,7 @@ Upload, download, and manage files with the Python SDK.
 Local file paths in input are automatically uploaded:
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference(api_key="inf_...")
 
@@ -37,7 +37,7 @@ result = client.run({
 ### Upload Options
 
 ```python
-from inferencesh import UploadFileOptions
+from maku import UploadFileOptions
 
 file = client.upload_file(
     "/path/to/document.pdf",
@@ -158,7 +158,7 @@ with open("output.png", "wb") as f:
 ## Async File Operations
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 import aiohttp
 
@@ -294,7 +294,7 @@ finally:
 ## Error Handling
 
 ```python
-from inferencesh import FileUploadError
+from maku import FileUploadError
 
 try:
     file = client.upload_file("/path/to/large_file.bin")

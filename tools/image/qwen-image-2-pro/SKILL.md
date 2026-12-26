@@ -156,7 +156,7 @@ maku app run alibaba/qwen-image-2-pro --input input.json
 ## Python SDK
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference()
 

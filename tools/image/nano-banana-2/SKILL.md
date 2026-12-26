@@ -119,7 +119,7 @@ maku app run google/gemini-nano-banana-2-1 --input input.json
 ## Python SDK
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference()
 

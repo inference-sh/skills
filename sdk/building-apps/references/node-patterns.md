@@ -13,7 +13,7 @@ import { helper } from "./helper.js"; // .js required for ESM
 ```json
 {
   "dependencies": {
-    "@inferencesh/app": "^0.1.2",
+    "@maku-ai/app": "^0.6.0",
     "zod": "^3.23.0"
   }
 }
@@ -52,10 +52,10 @@ async run(inputData) {
 
 ### Temporary Files
 
-Use `File.fromPath()` from `@inferencesh/app` for output files:
+Use `File.fromPath()` from `@maku-ai/app` for output files:
 
 ```javascript
-import { File } from "@inferencesh/app";
+import { File } from "@maku-ai/app";
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -129,7 +129,7 @@ export class App {
 Stream large files instead of loading entirely into memory:
 
 ```javascript
-import { File } from "@inferencesh/app";
+import { File } from "@maku-ai/app";
 import { createReadStream, createWriteStream } from "node:fs";
 import { pipeline } from "node:stream/promises";
 

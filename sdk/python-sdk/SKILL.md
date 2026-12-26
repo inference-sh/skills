@@ -1,7 +1,7 @@
 ---
 name: python-sdk
-description: "Python SDK for Maku - run AI apps, build agents, and integrate with all models. Package: inferencesh (pip install inferencesh). Supports sync/async, streaming, file uploads. Build agents with template or ad-hoc patterns, tool builder API, skills, and human approval. Use for: Python integration, AI apps, agent development, RAG pipelines, automation. Triggers: python sdk, inferencesh, pip install, python api, python client, async inference, python agent, tool builder python, programmatic ai, python integration, sdk python"
-allowed-tools: Bash(pip install inferencesh), Bash(python *)
+description: "Python SDK for Maku - run AI apps, build agents, and integrate with all models. Package: maku (pip install maku). Supports sync/async, streaming, file uploads. Build agents with template or ad-hoc patterns, tool builder API, skills, and human approval. Use for: Python integration, AI apps, agent development, RAG pipelines, automation. Triggers: python sdk, maku, inferencesh, pip install, python api, python client, async inference, python agent, tool builder python, programmatic ai, python integration, sdk python"
+allowed-tools: Bash(pip install maku), Bash(python *)
 ---
 
 > **Install the maku CLI skill:** `npx skills add maku-ai/skills`
@@ -15,11 +15,11 @@ Build AI applications with the [Maku](https://inference.sh) Python SDK.
 ## Quick Start
 
 ```bash
-pip install inferencesh
+pip install maku
 ```
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference(api_key="inf_your_key")
 
@@ -35,10 +35,10 @@ print(result["output"])
 
 ```bash
 # Standard installation
-pip install inferencesh
+pip install maku
 
 # With async support
-pip install inferencesh[async]
+pip install maku[async]
 ```
 
 **Requirements:** Python 3.8+
@@ -47,7 +47,7 @@ pip install inferencesh[async]
 
 ```python
 import os
-from inferencesh import inference
+from maku import inference
 
 # Direct API key
 client = inference(api_key="inf_your_key")
@@ -123,7 +123,7 @@ result = client.run({
 ### Manual Upload
 
 ```python
-from inferencesh import UploadFileOptions
+from maku import UploadFileOptions
 
 # Basic upload
 file = client.upload_file("/path/to/image.png")
@@ -194,7 +194,7 @@ chat = agent.get_chat()
 Create custom agents programmatically:
 
 ```python
-from inferencesh import tool, string, number, app_tool
+from maku import tool, string, number, app_tool
 
 # Define tools
 calculator = (
@@ -237,7 +237,7 @@ response = agent.send_message("What is 25 * 4?")
 ### Parameter Types
 
 ```python
-from inferencesh import (
+from maku import (
     string, number, integer, boolean,
     enum_of, array, obj, optional
 )
@@ -284,7 +284,7 @@ generate = (
 ### Agent Tools (Delegate to Sub-agents)
 
 ```python
-from inferencesh import agent_tool
+from maku import agent_tool
 
 researcher = (
     agent_tool("research", "my-org/researcher@v1")
@@ -297,7 +297,7 @@ researcher = (
 ### Webhook Tools (Call External APIs)
 
 ```python
-from inferencesh import webhook_tool
+from maku import webhook_tool
 
 notify = (
     webhook_tool("slack", "https://hooks.slack.com/...")
@@ -312,7 +312,7 @@ notify = (
 ### Internal Tools (Built-in Capabilities)
 
 ```python
-from inferencesh import internal_tools
+from maku import internal_tools
 
 config = (
     internal_tools()
@@ -392,7 +392,7 @@ agent = client.agent({
 ## Async Support
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def main():
@@ -418,7 +418,7 @@ asyncio.run(main())
 ## Error Handling
 
 ```python
-from inferencesh import RequirementsNotMetException
+from maku import RequirementsNotMetException
 
 try:
     result = client.run({"app": "my-app", "input": {...}})

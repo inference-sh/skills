@@ -4,10 +4,10 @@ Enable usage-based pricing by reporting what your app processes.
 
 ## Basic Structure
 
-Use the factory functions from `@inferencesh/app` and return an `output_meta` field:
+Use the factory functions from `@maku-ai/app` and return an `output_meta` field:
 
 ```javascript
-import { textMeta } from "@inferencesh/app";
+import { textMeta } from "@maku-ai/app";
 
 async run(inputData) {
   const result = await this.generate(inputData);
@@ -37,7 +37,7 @@ async run(inputData) {
 ### LLM/Text Generation
 
 ```javascript
-import { textMeta } from "@inferencesh/app";
+import { textMeta } from "@maku-ai/app";
 
 return {
   response: generatedText,
@@ -51,7 +51,7 @@ return {
 ### Image Generation
 
 ```javascript
-import { File, imageMeta } from "@inferencesh/app";
+import { File, imageMeta } from "@maku-ai/app";
 
 return {
   image: File.fromPath(outputPath),
@@ -70,7 +70,7 @@ return {
 ### Video Generation
 
 ```javascript
-import { File, videoMeta } from "@inferencesh/app";
+import { File, videoMeta } from "@maku-ai/app";
 
 return {
   video: File.fromPath(outputPath),
@@ -88,7 +88,7 @@ return {
 ### Audio Generation
 
 ```javascript
-import { File, audioMeta } from "@inferencesh/app";
+import { File, audioMeta } from "@maku-ai/app";
 
 return {
   audio: File.fromPath(outputPath),

@@ -13,7 +13,7 @@ Sessions keep workers warm between requests, enabling:
 ## Creating a Session
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference(api_key="inf_...")
 
@@ -259,7 +259,7 @@ result = manager.run({"action": "process", "data": "..."})
 ## Async Sessions
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def session_workflow():

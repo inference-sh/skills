@@ -19,7 +19,7 @@ Browser (SDK) → Your Backend (Proxy) → api.inference.sh
 ## Client Configuration
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 // Frontend code - no API key!
 const client = inference({
@@ -37,7 +37,7 @@ const result = await client.run({
 
 ```typescript
 // app/api/inference/proxy/route.ts
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -50,7 +50,7 @@ export const POST = route.POST;
 
 ```typescript
 // app/api/inference/proxy/route.ts
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 import { getServerSession } from 'next-auth';
 
 const route = createRouteHandler({
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
 
 ```typescript
 // pages/api/inference/proxy.ts
-import { createApiHandler } from '@inferencesh/sdk/proxy/nextjs-pages';
+import { createApiHandler } from '@maku-ai/sdk/proxy/nextjs-pages';
 
 export default createApiHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -85,7 +85,7 @@ export default createApiHandler({
 
 ```typescript
 import express from 'express';
-import { createProxyMiddleware } from '@inferencesh/sdk/proxy/express';
+import { createProxyMiddleware } from '@maku-ai/sdk/proxy/express';
 
 const app = express();
 
@@ -109,7 +109,7 @@ app.listen(3000);
 
 ```typescript
 import { Hono } from 'hono';
-import { createMiddleware } from '@inferencesh/sdk/proxy/hono';
+import { createMiddleware } from '@maku-ai/sdk/proxy/hono';
 
 const app = new Hono();
 
@@ -124,7 +124,7 @@ export default app;
 
 ```typescript
 import { Hono } from 'hono';
-import { createMiddleware } from '@inferencesh/sdk/proxy/hono';
+import { createMiddleware } from '@maku-ai/sdk/proxy/hono';
 
 type Bindings = {
   INFERENCE_API_KEY: string;
@@ -147,7 +147,7 @@ export default app;
 ```typescript
 // app/routes/api.inference.proxy.tsx
 import type { ActionFunctionArgs } from '@remix-run/node';
-import { createActionHandler } from '@inferencesh/sdk/proxy/remix';
+import { createActionHandler } from '@maku-ai/sdk/proxy/remix';
 
 const handler = createActionHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -162,7 +162,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 ```typescript
 // src/routes/api/inference/proxy/+server.ts
-import { createRequestHandler } from '@inferencesh/sdk/proxy/sveltekit';
+import { createRequestHandler } from '@maku-ai/sdk/proxy/sveltekit';
 import { INFERENCE_API_KEY } from '$env/static/private';
 
 const handler = createRequestHandler({
@@ -178,7 +178,7 @@ Load API keys from secrets managers:
 
 ```typescript
 // Next.js example
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 import { getSecret } from './vault';
 
 const route = createRouteHandler({
@@ -195,7 +195,7 @@ export const POST = route.POST;
 Use different keys per user/organization:
 
 ```typescript
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 import { getServerSession } from 'next-auth';
 import { db } from './db';
 
@@ -222,7 +222,7 @@ export const POST = route.POST;
 ## Rate Limiting
 
 ```typescript
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
@@ -263,7 +263,7 @@ export async function POST(req: Request) {
 ## Usage Logging
 
 ```typescript
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 import { getServerSession } from 'next-auth';
 
 const route = createRouteHandler({
@@ -299,7 +299,7 @@ export async function POST(req: Request) {
 ## Error Handling
 
 ```typescript
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -335,7 +335,7 @@ export async function POST(req: Request) {
 
 ```typescript
 // app/api/inference/proxy/route.ts
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -352,7 +352,7 @@ export const runtime = 'edge';
 If your frontend and backend are on different domains:
 
 ```typescript
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY!

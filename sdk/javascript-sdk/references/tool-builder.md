@@ -7,7 +7,7 @@ Complete guide to building tools with the JavaScript SDK.
 ### Basic Types
 
 ```typescript
-import { string, number, integer, boolean } from '@inferencesh/sdk';
+import { string, number, integer, boolean } from '@maku-ai/sdk';
 
 // String parameter
 const name = string('The user\'s full name');
@@ -25,7 +25,7 @@ const enabled = boolean('Whether feature is enabled');
 ### Enum Type
 
 ```typescript
-import { enumOf } from '@inferencesh/sdk';
+import { enumOf } from '@maku-ai/sdk';
 
 const priority = enumOf(
   ['low', 'medium', 'high', 'critical'],
@@ -36,7 +36,7 @@ const priority = enumOf(
 ### Array Type
 
 ```typescript
-import { array, string, obj, integer } from '@inferencesh/sdk';
+import { array, string, obj, integer } from '@maku-ai/sdk';
 
 // Array of strings
 const tags = array(string('Tag name'), 'List of tags');
@@ -54,7 +54,7 @@ const items = array(
 ### Object Type
 
 ```typescript
-import { obj, string, integer, optional } from '@inferencesh/sdk';
+import { obj, string, integer, optional } from '@maku-ai/sdk';
 
 const address = obj({
   street: string('Street address'),
@@ -67,7 +67,7 @@ const address = obj({
 ### Optional Parameters
 
 ```typescript
-import { optional, string } from '@inferencesh/sdk';
+import { optional, string } from '@maku-ai/sdk';
 
 // Optional string
 const nickname = optional(string('User\'s nickname'));
@@ -80,7 +80,7 @@ const nickname = optional(string('User\'s nickname'));
 Tools that execute in your code:
 
 ```typescript
-import { tool, string, integer } from '@inferencesh/sdk';
+import { tool, string, integer } from '@maku-ai/sdk';
 
 // Basic tool
 const greet = tool('greet')
@@ -105,7 +105,7 @@ const sendEmail = tool('send_email')
 Tools that call Maku apps:
 
 ```typescript
-import { appTool, string } from '@inferencesh/sdk';
+import { appTool, string } from '@maku-ai/sdk';
 
 // Basic app tool
 const generate = appTool('generate_image', 'infsh/flux-schnell@latest')
@@ -133,7 +133,7 @@ const translate = appTool('translate', 'infsh/translator@latest')
 Tools that delegate to other agents:
 
 ```typescript
-import { agentTool, string } from '@inferencesh/sdk';
+import { agentTool, string } from '@maku-ai/sdk';
 
 const researcher = agentTool('research', 'my-org/researcher@v1')
   .describe('Research a topic in depth')
@@ -153,7 +153,7 @@ const coder = agentTool('write_code', 'my-org/coder@latest')
 Tools that call external HTTP endpoints:
 
 ```typescript
-import { webhookTool, string } from '@inferencesh/sdk';
+import { webhookTool, string } from '@maku-ai/sdk';
 
 // Slack notification
 const slack = webhookTool('notify_slack', 'https://hooks.slack.com/services/...')
@@ -201,7 +201,7 @@ const github = webhookTool('create_issue', 'https://api.github.com/repos/org/rep
 Built-in capabilities you can enable:
 
 ```typescript
-import { internalTools } from '@inferencesh/sdk';
+import { internalTools } from '@maku-ai/sdk';
 
 const config = internalTools()
   .plan()                    // Task planning
@@ -314,7 +314,7 @@ import type {
   ToolCall,
   ToolResult,
   ParamType
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 // Type-safe tool definition
 const typedTool: AgentTool = tool('my_tool')
@@ -335,7 +335,7 @@ import {
   inference, tool, appTool, webhookTool,
   string, number, integer, boolean, enumOf,
   array, obj, optional, internalTools
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 

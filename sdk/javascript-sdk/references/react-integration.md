@@ -5,14 +5,14 @@ Build AI-powered React applications with the Maku SDK.
 ## Setup
 
 ```bash
-npm install @inferencesh/sdk
+npm install @maku-ai/sdk
 ```
 
 Configure proxy (keep API keys on server):
 
 ```typescript
 // app/api/inference/proxy/route.ts (Next.js)
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY!
@@ -24,7 +24,7 @@ export const POST = route.POST;
 ## Basic Client Setup
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 // Create client with proxy (no API key in browser)
 const client = inference({ proxyUrl: '/api/inference/proxy' });
@@ -36,7 +36,7 @@ Custom hook for running AI apps:
 
 ```typescript
 import { useState, useCallback } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 interface UseInferenceState<T> {
   data: T | null;
@@ -96,7 +96,7 @@ Conversational AI with streaming:
 
 ```typescript
 import { useState, useCallback, useRef } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -192,7 +192,7 @@ Stream task progress:
 
 ```typescript
 import { useState, useCallback, useRef } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 interface StreamState {
   status: string;
@@ -288,7 +288,7 @@ function VideoGenerator() {
 
 ```typescript
 import { useState, useCallback } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 function FileUpload({ onUpload }: { onUpload: (uri: string) => void }) {
   const [uploading, setUploading] = useState(false);
@@ -364,7 +364,7 @@ function ImageAnalyzer() {
 
 ```typescript
 import { useState, useCallback } from 'react';
-import { inference, tool, string } from '@inferencesh/sdk';
+import { inference, tool, string } from '@maku-ai/sdk';
 
 function AgentWithTools() {
   const [response, setResponse] = useState('');
@@ -437,7 +437,7 @@ Share client across components:
 
 ```typescript
 import { createContext, useContext, useMemo, ReactNode } from 'react';
-import { inference, type InferenceClient } from '@inferencesh/sdk';
+import { inference, type InferenceClient } from '@maku-ai/sdk';
 
 const InferenceContext = createContext<InferenceClient | null>(null);
 
@@ -484,7 +484,7 @@ function MyComponent() {
 ```typescript
 import { Suspense } from 'react';
 import { use } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ proxyUrl: '/api/inference/proxy' });
 

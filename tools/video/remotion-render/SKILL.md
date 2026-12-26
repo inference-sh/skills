@@ -131,7 +131,7 @@ maku app run infsh/remotion-render --input '{
 ## Python SDK
 
 ```python
-from inferencesh import inference
+from maku import inference
 
 client = inference()
 

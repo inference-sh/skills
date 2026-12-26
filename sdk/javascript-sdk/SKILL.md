@@ -1,6 +1,6 @@
 ---
 name: javascript-sdk
-description: "JavaScript/TypeScript SDK for Maku - run AI apps, build agents, integrate with all models. Package: @inferencesh/sdk (npm install). Full TypeScript support, streaming, file uploads. Build agents with template or ad-hoc patterns, tool builder API, skills, human approval. Use for: JavaScript integration, TypeScript, Node.js, React, Next.js, frontend apps. Triggers: javascript sdk, typescript sdk, npm install, node.js api, js client, react ai, next.js ai, frontend sdk, @inferencesh/sdk, typescript agent, browser sdk, js integration"
+description: "JavaScript/TypeScript SDK for Maku - run AI apps, build agents, integrate with all models. Package: @maku-ai/sdk (npm install). Full TypeScript support, streaming, file uploads. Build agents with template or ad-hoc patterns, tool builder API, skills, human approval. Use for: JavaScript integration, TypeScript, Node.js, React, Next.js, frontend apps. Triggers: javascript sdk, typescript sdk, npm install, node.js api, js client, react ai, next.js ai, frontend sdk, @maku-ai/sdk, typescript agent, browser sdk, js integration"
 allowed-tools: Bash(npm *), Bash(npx *), Bash(node *), Bash(pnpm *), Bash(yarn *)
 ---
 
@@ -15,11 +15,11 @@ Build AI applications with the [Maku](https://inference.sh) JavaScript/TypeScrip
 ## Quick Start
 
 ```bash
-npm install @inferencesh/sdk
+npm install @maku-ai/sdk
 ```
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_your_key' });
 
@@ -34,11 +34,11 @@ console.log(result.output);
 ## Installation
 
 ```bash
-npm install @inferencesh/sdk
+npm install @maku-ai/sdk
 # or
-yarn add @inferencesh/sdk
+yarn add @maku-ai/sdk
 # or
-pnpm add @inferencesh/sdk
+pnpm add @maku-ai/sdk
 ```
 
 **Requirements:** Node.js 18.0.0+ (or modern browser with fetch)
@@ -46,7 +46,7 @@ pnpm add @inferencesh/sdk
 ## Authentication
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 // Direct API key
 const client = inference({ apiKey: 'inf_your_key' });
@@ -202,7 +202,7 @@ const chat = await agent.getChat();
 Create custom agents programmatically:
 
 ```typescript
-import { tool, string, number, appTool } from '@inferencesh/sdk';
+import { tool, string, number, appTool } from '@maku-ai/sdk';
 
 // Define tools
 const calculator = tool('calculate')
@@ -244,7 +244,7 @@ const response = await agent.sendMessage('What is 25 * 4?');
 import {
   string, number, integer, boolean,
   enumOf, array, obj, optional
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 const name = string('User\'s name');
 const age = integer('Age in years');
@@ -284,7 +284,7 @@ const generate = appTool('generate_image', 'pruna/flux-dev@latest')
 ### Agent Tools (Delegate to Sub-agents)
 
 ```typescript
-import { agentTool } from '@inferencesh/sdk';
+import { agentTool } from '@maku-ai/sdk';
 
 const researcher = agentTool('research', 'my-org/researcher@v1')
   .describe('Research a topic')
@@ -295,7 +295,7 @@ const researcher = agentTool('research', 'my-org/researcher@v1')
 ### Webhook Tools (Call External APIs)
 
 ```typescript
-import { webhookTool } from '@inferencesh/sdk';
+import { webhookTool } from '@maku-ai/sdk';
 
 const notify = webhookTool('slack', 'https://hooks.slack.com/...')
   .describe('Send Slack notification')
@@ -308,7 +308,7 @@ const notify = webhookTool('slack', 'https://hooks.slack.com/...')
 ### Internal Tools (Built-in Capabilities)
 
 ```typescript
-import { internalTools } from '@inferencesh/sdk';
+import { internalTools } from '@maku-ai/sdk';
 
 const config = internalTools()
   .plan()
@@ -402,7 +402,7 @@ const client = inference({
 
 ```typescript
 // app/api/inference/proxy/route.ts
-import { createRouteHandler } from '@inferencesh/sdk/proxy/nextjs';
+import { createRouteHandler } from '@maku-ai/sdk/proxy/nextjs';
 
 const route = createRouteHandler({
   apiKey: process.env.INFERENCE_API_KEY
@@ -415,7 +415,7 @@ export const POST = route.POST;
 
 ```typescript
 import express from 'express';
-import { createProxyMiddleware } from '@inferencesh/sdk/proxy/express';
+import { createProxyMiddleware } from '@maku-ai/sdk/proxy/express';
 
 const app = express();
 app.use('/api/inference/proxy', createProxyMiddleware({
@@ -443,7 +443,7 @@ import type {
   AgentTool,
   TaskStatusCompleted,
   TaskStatusFailed
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 if (result.status === TaskStatusCompleted) {
   console.log('Done!');
@@ -455,7 +455,7 @@ if (result.status === TaskStatusCompleted) {
 ## Error Handling
 
 ```typescript
-import { RequirementsNotMetException, InferenceError } from '@inferencesh/sdk';
+import { RequirementsNotMetException, InferenceError } from '@maku-ai/sdk';
 
 try {
   const result = await client.run({ app: 'my-app', input: {...} });
@@ -492,7 +492,7 @@ const response = await agent.sendMessage('Delete all temp files', {
 ## CommonJS Support
 
 ```javascript
-const { inference, tool, string } = require('@inferencesh/sdk');
+const { inference, tool, string } = require('@maku-ai/sdk');
 
 const client = inference({ apiKey: 'inf_...' });
 const result = await client.run({...});

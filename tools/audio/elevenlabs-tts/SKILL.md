@@ -203,7 +203,7 @@ Up to 10 different voices. Keep one dialogue under about 2,000 characters and sp
 ```python
 # pip install "inferencesh[async]"
 import asyncio
-from inferencesh import async_inference
+from maku import async_inference
 
 async def main():
     client = async_inference(api_key="...")

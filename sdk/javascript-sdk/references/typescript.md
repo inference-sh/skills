@@ -7,7 +7,7 @@ Full type definitions and type-safe patterns.
 TypeScript definitions are included with the SDK:
 
 ```bash
-npm install @inferencesh/sdk
+npm install @maku-ai/sdk
 ```
 
 No additional `@types` package needed.
@@ -22,7 +22,7 @@ import {
   type ChatMessageDTO,
   type AgentTool,
   type TaskStatus
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 ```
 
 ## Task Types
@@ -35,7 +35,7 @@ import type {
   TaskStatusFailed,
   TaskStatusRunning,
   TaskOutput
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 // Check task status
 function handleTask(task: TaskDTO) {
@@ -52,7 +52,7 @@ function handleTask(task: TaskDTO) {
 ## Run Options Types
 
 ```typescript
-import type { RunOptions, StreamOptions } from '@inferencesh/sdk';
+import type { RunOptions, StreamOptions } from '@maku-ai/sdk';
 
 const options: RunOptions = {
   wait: true,
@@ -74,7 +74,7 @@ import type {
   AgentMessage,
   AgentToolCall,
   AgentResponse
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 // Type-safe agent config
 const config: AgentConfig = {
@@ -103,7 +103,7 @@ import {
   type AgentTool,
   type ParamType,
   type ToolCall
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 // Type-safe tool definition
 const myTool: AgentTool = tool('my_tool')
@@ -121,7 +121,7 @@ function handleToolCall(call: ToolCall) {
 ## Parameter Type Helpers
 
 ```typescript
-import type { ParamType, StringParam, NumberParam, ObjectParam } from '@inferencesh/sdk';
+import type { ParamType, StringParam, NumberParam, ObjectParam } from '@maku-ai/sdk';
 
 // String parameter
 const nameParam: ParamType = string('User name');
@@ -140,7 +140,7 @@ const addressParam: ObjectParam = obj({
 ## Generic Client
 
 ```typescript
-import { inference, type InferenceClient } from '@inferencesh/sdk';
+import { inference, type InferenceClient } from '@maku-ai/sdk';
 
 const client: InferenceClient = inference({ apiKey: 'inf_...' });
 
@@ -182,7 +182,7 @@ async function generateImage(input: MyAppInput): Promise<MyAppOutput> {
 ## Type Guards
 
 ```typescript
-import type { TaskDTO, TaskStatus } from '@inferencesh/sdk';
+import type { TaskDTO, TaskStatus } from '@maku-ai/sdk';
 
 function isCompleted(task: TaskDTO): task is TaskDTO & { status: 'completed' } {
   return task.status === 'completed';
@@ -211,7 +211,7 @@ import {
   InferenceError,
   RequirementsNotMetException,
   type RequirementError
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 try {
   await client.run({ app: 'my-app', input: {} });
@@ -230,7 +230,7 @@ try {
 ## File Types
 
 ```typescript
-import type { FileDTO, UploadOptions } from '@inferencesh/sdk';
+import type { FileDTO, UploadOptions } from '@maku-ai/sdk';
 
 const options: UploadOptions = {
   filename: 'image.png',
@@ -245,7 +245,7 @@ console.log(file.uri, file.url, file.size);
 ## Stream Types
 
 ```typescript
-import type { StreamUpdate, StreamOptions } from '@inferencesh/sdk';
+import type { StreamUpdate, StreamOptions } from '@maku-ai/sdk';
 
 async function* typedStream(config: any): AsyncGenerator<StreamUpdate> {
   const stream = await client.run(config, { stream: true });
@@ -262,7 +262,7 @@ for await (const update of typedStream({ app: 'my-app', input: {} })) {
 ## React Integration Types
 
 ```typescript
-import type { Agent, AgentMessage, ToolCall } from '@inferencesh/sdk';
+import type { Agent, AgentMessage, ToolCall } from '@maku-ai/sdk';
 
 interface ChatState {
   messages: AgentMessage[];
@@ -299,9 +299,9 @@ For strictest type checking, use these tsconfig options:
 Extend types for custom use cases:
 
 ```typescript
-import '@inferencesh/sdk';
+import '@maku-ai/sdk';
 
-declare module '@inferencesh/sdk' {
+declare module '@maku-ai/sdk' {
   interface TaskDTO {
     customField?: string;
   }
@@ -313,11 +313,11 @@ declare module '@inferencesh/sdk' {
 For JavaScript projects wanting type hints:
 
 ```javascript
-/** @type {import('@inferencesh/sdk').InferenceClient} */
+/** @type {import('@maku-ai/sdk').InferenceClient} */
 const client = inference({ apiKey: 'inf_...' });
 
 /**
- * @param {import('@inferencesh/sdk').TaskDTO} task
+ * @param {import('@maku-ai/sdk').TaskDTO} task
  */
 function handleTask(task) {
   console.log(task.status);
@@ -365,7 +365,7 @@ import {
   type AgentTool,
   type TaskDTO,
   type ToolCall
-} from '@inferencesh/sdk';
+} from '@maku-ai/sdk';
 
 // Typed client
 const client: InferenceClient = inference({

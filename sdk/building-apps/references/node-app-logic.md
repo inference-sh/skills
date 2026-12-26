@@ -6,7 +6,7 @@ The `inference.js` file contains your app's logic with setup, run, and Zod schem
 
 ```javascript
 import { z } from "zod";
-import { File, textMeta } from "@inferencesh/app";
+import { File, textMeta } from "@maku-ai/app";
 
 export const AppSetup = z.object({
   modelId: z.string().default("gpt2").describe("Model to load"),
@@ -93,10 +93,10 @@ For full `anyOf` + `x-promoted` support with automatic UI rendering, the Python 
 
 ## File Handling
 
-Use `File` from `@inferencesh/app` for input and output files. The engine uploads local paths to CDN automatically.
+Use `File` from `@maku-ai/app` for input and output files. The engine uploads local paths to CDN automatically.
 
 ```javascript
-import { File } from "@inferencesh/app";
+import { File } from "@maku-ai/app";
 import { readFileSync, writeFileSync } from "node:fs";
 
 async run(inputData) {

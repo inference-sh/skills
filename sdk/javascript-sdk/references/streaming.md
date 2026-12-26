@@ -13,7 +13,7 @@ RECEIVED (1) → QUEUED (2) → SCHEDULED (3) → PREPARING (4)
 ## Basic Streaming
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -66,7 +66,7 @@ for await (const update of stream) {
 ### Node.js CLI Progress Bar
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 function progressBar(current: number, total: number, width = 50) {
   const filled = Math.round(width * current / total);
@@ -92,7 +92,7 @@ for await (const update of stream) {
 
 ```typescript
 import { useState, useEffect } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 function ProgressDisplay({ config }: { config: any }) {
   const [status, setStatus] = useState('idle');
@@ -343,7 +343,7 @@ async function browserSSE(taskId: string) {
 
 ```typescript
 import { useState, useCallback, useRef } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 interface StreamState {
   status: string;

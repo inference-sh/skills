@@ -7,7 +7,7 @@ Complete guide to building tools with the Python SDK.
 ### Basic Types
 
 ```python
-from inferencesh import string, number, integer, boolean
+from maku import string, number, integer, boolean
 
 # String parameter
 name = string("The user's full name")
@@ -25,7 +25,7 @@ enabled = boolean("Whether feature is enabled")
 ### Enum Type
 
 ```python
-from inferencesh import enum_of
+from maku import enum_of
 
 priority = enum_of(
     ["low", "medium", "high", "critical"],
@@ -36,7 +36,7 @@ priority = enum_of(
 ### Array Type
 
 ```python
-from inferencesh import array, string
+from maku import array, string
 
 # Array of strings
 tags = array(string("Tag name"), "List of tags")
@@ -54,7 +54,7 @@ items = array(
 ### Object Type
 
 ```python
-from inferencesh import obj, string, integer, optional
+from maku import obj, string, integer, optional
 
 address = obj({
     "street": string("Street address"),
@@ -67,7 +67,7 @@ address = obj({
 ### Optional Parameters
 
 ```python
-from inferencesh import optional, string
+from maku import optional, string
 
 # Optional string
 nickname = optional(string("User's nickname"))
@@ -80,7 +80,7 @@ nickname = optional(string("User's nickname"))
 Tools that execute in your code:
 
 ```python
-from inferencesh import tool, string, integer
+from maku import tool, string, integer
 
 # Basic tool
 greet = (
@@ -109,7 +109,7 @@ send_email = (
 Tools that call Maku apps:
 
 ```python
-from inferencesh import app_tool, string
+from maku import app_tool, string
 
 # Basic app tool
 generate = (
@@ -141,7 +141,7 @@ translate = (
 Tools that delegate to other agents:
 
 ```python
-from inferencesh import agent_tool, string
+from maku import agent_tool, string
 
 researcher = (
     agent_tool("research", "my-org/researcher@v1")
@@ -165,7 +165,7 @@ coder = (
 Tools that call external HTTP endpoints:
 
 ```python
-from inferencesh import webhook_tool, string
+from maku import webhook_tool, string
 
 # Slack notification
 slack = (
@@ -217,7 +217,7 @@ github = (
 Built-in capabilities you can enable:
 
 ```python
-from inferencesh import internal_tools
+from maku import internal_tools
 
 config = (
     internal_tools()
@@ -304,7 +304,7 @@ def handle_tool(call):
 ## Complete Example
 
 ```python
-from inferencesh import (
+from maku import (
     inference, tool, app_tool, webhook_tool,
     string, number, integer, boolean, enum_of,
     array, obj, optional, internal_tools

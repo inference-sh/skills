@@ -7,7 +7,7 @@ Common patterns for building agents with the JavaScript SDK.
 Delegate tasks to specialized sub-agents:
 
 ```typescript
-import { inference, agentTool, string } from '@inferencesh/sdk';
+import { inference, agentTool, string } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -41,7 +41,7 @@ const response = await orchestrator.sendMessage('Create a blog post about AI age
 Combine search with LLM responses:
 
 ```typescript
-import { inference, appTool, string } from '@inferencesh/sdk';
+import { inference, appTool, string } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -71,7 +71,7 @@ const response = await ragAgent.sendMessage(
 Agents that can write and run code:
 
 ```typescript
-import { inference, internalTools } from '@inferencesh/sdk';
+import { inference, internalTools } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -95,7 +95,7 @@ const response = await coder.sendMessage('Calculate the first 20 Fibonacci numbe
 Require approval for sensitive operations:
 
 ```typescript
-import { inference, tool, string } from '@inferencesh/sdk';
+import { inference, tool, string } from '@maku-ai/sdk';
 import * as readline from 'readline';
 
 const client = inference({ apiKey: 'inf_...' });
@@ -149,7 +149,7 @@ const response = await agent.sendMessage('Clean up temporary files in /tmp/myapp
 Maintain context across sessions:
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 
 const client = inference({ apiKey: 'inf_...' });
@@ -186,7 +186,7 @@ saveChat(agent, 'conversation.json');
 Real-time updates for better UX:
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 const agent = client.agent('my-org/assistant@latest');
@@ -214,7 +214,7 @@ Use in React components:
 
 ```typescript
 import { useState, useCallback } from 'react';
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ proxyUrl: '/api/inference/proxy' });
 
@@ -258,7 +258,7 @@ function ChatComponent() {
 Graceful handling of failures:
 
 ```typescript
-import { inference, RequirementsNotMetException, InferenceError } from '@inferencesh/sdk';
+import { inference, RequirementsNotMetException, InferenceError } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -293,7 +293,7 @@ const result = await robustRun({
 Process multiple items efficiently:
 
 ```typescript
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: 'inf_...' });
 
@@ -348,7 +348,7 @@ Use with React Server Components:
 // app/actions.ts
 'use server';
 
-import { inference } from '@inferencesh/sdk';
+import { inference } from '@maku-ai/sdk';
 
 const client = inference({ apiKey: process.env.INFERENCE_API_KEY });
 

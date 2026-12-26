@@ -5,7 +5,7 @@ Asynchronous programming with the Python SDK.
 ## Basic Async Client
 
 ```python
-from inferencesh import async_inference
+from maku import async_inference
 import asyncio
 
 async def main():
@@ -340,7 +340,7 @@ asyncio.run(main())
 
 ```python
 from fastapi import FastAPI
-from inferencesh import async_inference
+from maku import async_inference
 
 app = FastAPI()
 client = async_inference(api_key="inf_...")
@@ -358,7 +358,7 @@ async def generate(prompt: str):
 
 ```python
 from aiohttp import web
-from inferencesh import async_inference
+from maku import async_inference
 
 client = async_inference(api_key="inf_...")
 
